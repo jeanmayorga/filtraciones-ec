@@ -21,8 +21,8 @@ test("Fuentes, cronologías y estados de las fichas iniciales", () => {
     );
   }
   assert.equal(items.filter(doc).length, 8);
-  assert.equal(items.filter((c) => c.estado === "aclaracion").length, 4);
-  assert.equal(items.filter((c) => c.estado === "sin_confirmar").length, 14);
+  assert.equal(items.filter((c) => c.estado === "aclaracion").length, 5);
+  assert.equal(items.filter((c) => c.estado === "sin_confirmar").length, 13);
   assert.equal(ficha.safeParse({ ...items[0], riesgo: "" }).success, false);
   assert.equal(ficha.safeParse({ ...items[0], fuentes: [] }).success, false);
 });
@@ -34,14 +34,14 @@ test("Búsqueda sin tildes y filtros compuestos", () => {
   );
   assert.equal(
     filtrar(items, { anio: "2026", estado: "sin_confirmar" }).length,
-    11,
+    10,
   );
   assert.equal(filtrar(items, { q: "placas", riesgo: "alto" }).length, 1);
   assert.equal(filtrar(items, { orden: "anterior" })[0].nombre, "Novaestrat");
   assert.equal(filtrar(items, { q: "NESTLE" })[0].nombre, "Nestlé Ecuador");
   assert.equal(
     filtrar(items, { q: "Registro Civil", estado: "sin_confirmar" }).length,
-    2,
+    1,
   );
   assert.ok(csv([{ ...items[2], nombre: "=2+2" }]).includes("'=2+2"));
 });
@@ -164,13 +164,15 @@ test("Incidentes, filtraciones y población tienen estados independientes", () =
   assert.equal(dec.riesgo, "critico");
   assert.deepEqual(
     filtrar(items, { riesgo: "critico", filtracion: "en_investigacion" }),
-    [dec],
+    [],
   );
   assert.match(csv([dec]), /Crítica/);
   assert.equal(ficha.safeParse({ ...dec, motivoGravedad: "" }).success, false);
   assert.equal(ficha.safeParse({ ...dec, riesgo: "inventado" }).success, false);
   assert.equal(dec.incidente.estado, "confirmado");
-  assert.equal(dec.filtracion, "en_investigacion");
+  assert.equal(dec.filtracion, "descartada_por_entidad");
+  assert.equal(dec.estado, "aclaracion");
+  assert.ok(dec.fuentes.some((f) => f.medio === "VECERT Foundation"));
   assert.equal(dec.personasAfectadas.total, null);
   assert.equal(cnt.incidente.estado, "confirmado");
   assert.equal(cnt.filtracion, "descartada_por_entidad");
@@ -178,9 +180,9 @@ test("Incidentes, filtraciones y población tienen estados independientes", () =
   assert.equal(filtrar(items, { filtracion: "sin_confirmar" }).length, 13);
   assert.deepEqual(
     filtrar(items, { incidente: "confirmado", filtracion: "en_investigacion" }),
-    [dec],
+    [],
   );
-  assert.equal(filtrar(items, { estado: "sin_confirmar" }).length, 14);
+  assert.equal(filtrar(items, { estado: "sin_confirmar" }).length, 13);
   assert.equal(
     filtrar(items, { incidente: "sin_confirmar", filtracion: "documentada" })
       .length,
@@ -215,7 +217,7 @@ test("Incidentes, filtraciones y población tienen estados independientes", () =
   const file = csv([dec, cnt]);
   assert.match(
     file,
-    /Ciberataque","Confirmado","En investigación","Por determinar",""/,
+    /Ciberataque","Confirmado","Descartada por la entidad","Sin casos verificados",""/,
   );
   assert.match(file, /Descartada por la entidad/);
 });
@@ -248,7 +250,11 @@ test("La portada separa la investigación activa de la gravedad", async () => {
   const { abierto, etiqueta, entidadSlug } = await import("../lib/shared.mjs");
   assert.deepEqual(
     items.filter((c) => abierto(c) && c.riesgo === "critico").map((c) => c.id),
-    ["registro-civil-diciembre-2026"],
+    [],
+  );
+  assert.equal(
+    abierto({ ...items[0], filtracion: "en_investigacion" }),
+    true,
   );
   assert.equal(etiqueta(items[1], items[1].fecha), "Nuevo");
   assert.equal(etiqueta(items[1], "2026-12-22"), "");

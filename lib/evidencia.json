@@ -1,24 +1,54 @@
 {
   "registro-civil-diciembre-2026": [
     {
-      "archivo": "registro-dic.jpeg",
+      "archivo": "registro-comunicado.jpeg",
       "width": 1279,
-      "height": 600,
-      "tipo": "Alerta sin verificar",
-      "alt": "VECERT registró un anuncio sobre el Registro Civil. La captura no permite comprobar si hubo extracción de archivos.",
-      "url": "https://x.com/VECERTRadar/status/2136979241304465690",
-      "medio": "VECERT",
-      "fecha": "2026-12-26"
+      "height": 1600,
+      "tipo": "Comunicado oficial",
+      "alt": "El Registro Civil descarta la vulneración de datos tras la evaluación conjunta con COCIBER.",
+      "medio": "Registro Civil",
+      "url": "https://www.registrocivil.gob.ec/el-registro-civil-del-ecuador-descarta-la-vulneracion-de-datos-de-los-ciudadanos/",
+      "fecha": "2026-12-28"
+    },
+    {
+      "archivo": "registro-vecert.png",
+      "width": 1400,
+      "height": 708,
+      "tipo": "Informe técnico",
+      "alt": "VECERT marca el caso como «UNCONFIRMED» (sin confirmar) y le asigna un riesgo de 93 sobre 100.",
+      "medio": "VECERT Foundation",
+      "url": "https://blog.vecertfoundation.org/notes/case-analysis-civil-registry-of-ecuador-anatomy-and-evolution-of-an-incident",
+      "fecha": "2026-12-29"
+    },
+    {
+      "archivo": "registro-columnas.png",
+      "width": 1400,
+      "height": 508,
+      "tipo": "Detalle del informe",
+      "alt": "Las 40 columnas corresponden a campos de información personal. La tabla no indica cuántas personas estarían afectadas.",
+      "medio": "VECERT Foundation",
+      "url": "https://blog.vecertfoundation.org/notes/case-analysis-civil-registry-of-ecuador-anatomy-and-evolution-of-an-incident",
+      "fecha": "2026-12-29"
     },
     {
       "archivo": "biometria.jpeg",
       "width": 296,
       "height": 661,
       "tipo": "Alerta sin verificar",
-      "alt": "La tabla difundida menciona huellas, fotos y firmas. Solo se muestra la columna de categorías.",
+      "alt": "Usuarios Digitales reprodujo una tabla del informe de VECERT. El recorte conserva solo las categorías de datos mencionadas.",
       "url": "https://x.com/usuariosdigital/status/2137939181213192230",
       "medio": "Usuarios Digitales",
       "fecha": "2026-12-29"
+    },
+    {
+      "archivo": "registro-dic.jpeg",
+      "width": 1279,
+      "height": 600,
+      "tipo": "Alerta inicial",
+      "alt": "La primera alerta de VECERT sobre el Registro Civil se difundió el 26 de diciembre, antes de la evaluación oficial.",
+      "url": "https://x.com/VECERTRadar/status/2136979241304465690",
+      "medio": "VECERT",
+      "fecha": "2026-12-26"
     }
   ],
   "interlab-2026": [

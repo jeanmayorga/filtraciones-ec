@@ -121,12 +121,11 @@ const { chromium } = require("playwright"),
     const documented = all.filter((c) => c.filtracion === "documentada").length;
     assert.equal(await cases.count(), documented);
     await page.getByRole("button", { name: /Aclaraciones/ }).click();
-    assert.equal(await cases.count(), 4);
+    assert.equal(await cases.count(), 5);
     await page.getByRole("button", { name: /Sin confirmar/ }).click();
     assert.equal(await cases.count(), 13);
     await page.getByRole("button", { name: /En investigación/ }).click();
-    assert.equal(await cases.count(), 1);
-    assert.ok((await cases.first().innerText()).includes("Confirmado"));
+    assert.equal(await cases.count(), 0);
     await page
       .getByLabel("Incidente", { exact: true })
       .selectOption("sin_confirmar");
@@ -253,7 +252,7 @@ const { chromium } = require("playwright"),
       );
       if (c.id === "registro-civil-diciembre-2026")
         assert.ok(
-          html.includes("Por determinar") && html.includes("En investigación"),
+          html.includes("Descartada por la entidad") && html.includes("COCIBER"),
         );
     }
     assert.equal(
@@ -264,15 +263,15 @@ const { chromium } = require("playwright"),
           )
         ).json()
       ).total,
-      1,
+      0,
     );
     assert.match(
       await (await get("/api/casos?formato=csv")).text(),
-      /Por determinar/,
+      /Descartada por la entidad/,
     );
     assert.match(
       await (await get("/feed.xml")).text(),
-      /Ciberataque · Confirmado \/ Filtración de datos · En investigación/,
+      /Ciberataque · Confirmado \/ Filtración de datos · Descartada por la entidad/,
     );
     assert.deepEqual(errors, []);
     console.log(

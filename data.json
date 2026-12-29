@@ -4,23 +4,39 @@
     "nombre": "Registro Civil",
     "sector": "Sector público",
     "fecha": "2026-12-27",
-    "estado": "sin_confirmar",
+    "estado": "aclaracion",
     "riesgo": "critico",
-    "titulo": "Ciberataque de diciembre y alerta sobre datos biométricos",
+    "titulo": "Registro Civil descarta una filtración de datos personales tras el ciberataque de diciembre",
     "datos": [
       "Huellas",
       "Rostros",
-      "Identidad"
+      "Identidad",
+      "Firmas"
     ],
-    "detalle": "La alerta menciona huellas, imágenes faciales, actos registrales y archivos relacionados con firmas digitales. El comunicado oficial no detalla archivos extraídos",
-    "resumen": "El Registro Civil confirmó un ataque la madrugada del 26 de diciembre. La interrupción afectó la emisión de cédulas y pasaportes. El 28 de diciembre, la institución seguía evaluando el alcance del incidente y recuperando sus sistemas.",
-    "alcance": "El comunicado acredita el ataque y sus efectos en los servicios. Sigue sin verificarse si alguien extrajo datos biométricos o cuántas personas estarían afectadas. No hay evidencia que vincule este incidente con la alerta de mayo.",
+    "detalle": "La alerta menciona huellas dactilares, fotografías de rostros, imágenes de firmas y datos de identificación. Se desconoce si los archivos descritos corresponden al ataque de diciembre",
+    "resumen": "El ciberataque del 26 de diciembre de 2026 interrumpió la emisión de cédulas y pasaportes en Ecuador. El 28 de diciembre, el Registro Civil informó que su equipo y el Comando de Ciberdefensa de las Fuerzas Armadas (COCIBER) no detectaron una vulneración de datos personales ni copias de las bases de datos.",
+    "alcance": "El 29 de diciembre, VECERT Foundation publicó un análisis sobre una posible extracción de datos biométricos. El propio informe clasifica la filtración como no confirmada. Hasta esa fecha no encontramos una verificación independiente de la extracción.",
     "accion": "Si te ofrecen reactivar un trámite por mensaje, consulta directamente al Registro Civil. Evita enviar selfies, fotos de tu cédula o códigos de verificación a quien te contacte.",
     "fuentes": [
       {
         "medio": "Registro Civil",
+        "titulo": "Resultado de la evaluación con el Comando de Ciberdefensa del 28 de diciembre",
+        "url": "https://www.registrocivil.gob.ec/el-registro-civil-del-ecuador-descarta-la-vulneracion-de-datos-de-los-ciudadanos/"
+      },
+      {
+        "medio": "VECERT Foundation",
+        "titulo": "Análisis del incidente del Registro Civil publicado el 29 de diciembre",
+        "url": "https://blog.vecertfoundation.org/notes/case-analysis-civil-registry-of-ecuador-anatomy-and-evolution-of-an-incident"
+      },
+      {
+        "medio": "Registro Civil",
         "titulo": "Activación de protocolos de emergencia y medidas de atención",
         "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "La ANT informa de problemas en la emisión y renovación de licencias",
+        "url": "https://www.primicias.ec/sociedad/ant-problemas-licencias-conducir-ciberataque-registro-civil-140498/"
       },
       {
         "medio": "Primicias",
@@ -41,78 +57,94 @@
     "cronologia": [
       {
         "fecha": "2026-12-26",
-        "hecho": "El ataque interrumpió la operación de los sistemas durante la madrugada. Ese día también circuló una alerta sobre una supuesta extracción de datos, sin verificación independiente.",
-        "url": "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/"
+        "hecho": "El ciberataque afectó los sistemas del Registro Civil durante la madrugada.",
+        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/",
+        "roles": [
+          "hecho"
+        ]
+      },
+      {
+        "fecha": "2026-12-26",
+        "hecho": "Circuló la primera alerta sobre una posible extracción de información biométrica.",
+        "url": "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/",
+        "roles": [
+          "aviso"
+        ]
       },
       {
         "fecha": "2026-12-27",
-        "hecho": "El Registro Civil informó de la denuncia ante Fiscalía, la suspensión de servicios y la extensión de la vigencia de las cédulas caducadas.",
-        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/"
+        "hecho": "El Registro Civil confirmó el ataque, anunció medidas de atención e informó que presentó una denuncia ante la Fiscalía.",
+        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/",
+        "roles": [
+          "respuesta",
+          "investigacion"
+        ]
       },
       {
         "fecha": "2026-12-28",
-        "hecho": "La institución informó que sus técnicos trabajaban en recuperar los sistemas y determinar el alcance del ataque.",
-        "url": "https://www.primicias.ec/sociedad/ciberataque-registro-civil-tramites-cedulas-firma-electronica-matrimonios-140401/"
+        "hecho": "Tras la evaluación conjunta con COCIBER, el Registro Civil descartó que se hubieran vulnerado datos personales.",
+        "url": "https://www.registrocivil.gob.ec/el-registro-civil-del-ecuador-descarta-la-vulneracion-de-datos-de-los-ciudadanos/",
+        "roles": [
+          "medida"
+        ]
+      },
+      {
+        "fecha": "2026-12-29",
+        "hecho": "VECERT publicó su análisis de la alerta y mantuvo la clasificación de caso no confirmado.",
+        "url": "https://blog.vecertfoundation.org/notes/case-analysis-civil-registry-of-ecuador-anatomy-and-evolution-of-an-incident"
+      },
+      {
+        "fecha": "2026-12-29",
+        "hecho": "La ANT informó de problemas en dos trámites de licencias por la interrupción de la conexión con el Registro Civil.",
+        "url": "https://www.primicias.ec/sociedad/ant-problemas-licencias-conducir-ciberataque-registro-civil-140498/"
       }
     ],
-    "revision": "2026-12-28",
+    "revision": "2026-12-29",
     "incidente": {
       "tipo": "Ciberataque",
       "estado": "confirmado"
     },
-    "filtracion": "en_investigacion",
+    "filtracion": "descartada_por_entidad",
     "personasAfectadas": {
       "total": null,
-      "nota": "El Registro Civil no publicó un recuento de afectados. Ninguna de las cifras que circulan permite identificar cuántas personas distintas estarían involucradas."
+      "nota": "No hay una cifra verificada de personas cuyos datos hayan quedado expuestos. Una misma persona puede tener varias huellas y fotografías registradas."
     },
     "analisis": [
       {
-        "titulo": "Qué interrumpió el ataque",
-        "texto": "El ataque de la madrugada del 26 de diciembre afectó los sistemas que sostienen la atención en Ecuador y en los consulados. El día 27, la Dirección General de Registro Civil, Identificación y Cedulación (DIGERCIC) informó que había denunciado el hecho ante la Fiscalía. Sus equipos trabajaban en recuperar los servicios y en determinar si también se había comprometido información.",
+        "titulo": "Qué sostiene el Registro Civil y qué reporta VECERT",
+        "texto": "El Registro Civil basó su conclusión en la evaluación de sus sistemas junto con COCIBER. También anunció que entregaría a la Fiscalía información sobre los posibles responsables del ataque. VECERT analizó una publicación fechada el 27 de diciembre, anterior al pronunciamiento oficial. Su informe plantea que una vulnerabilidad conocida desde 2021 pudo facilitar el acceso. Esa hipótesis no acredita que alguien copiara los archivos.",
         "referencias": [
-          "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/"
+          "https://www.registrocivil.gob.ec/el-registro-civil-del-ecuador-descarta-la-vulneracion-de-datos-de-los-ciudadanos/",
+          "https://blog.vecertfoundation.org/notes/case-analysis-civil-registry-of-ecuador-anatomy-and-evolution-of-an-incident"
         ]
       },
       {
-        "titulo": "Qué pasó con los documentos vencidos",
-        "texto": "La institución extendió hasta el 31 de enero de 2027 la vigencia de las cédulas caducadas. El comunicado no anunció una extensión equivalente para pasaportes. La Agencia Virtual quedó inhabilitada, pero se mantuvieron las inscripciones de nacimientos y defunciones.",
+        "titulo": "Cómo leer las cifras del informe",
+        "texto": "VECERT asignó al caso un riesgo de 93 sobre 100. Esa puntuación no representa la probabilidad de que se haya producido una filtración. El informe también señala 40 columnas de información personal. Son campos de datos, no un recuento de víctimas.",
+        "referencias": [
+          "https://blog.vecertfoundation.org/notes/case-analysis-civil-registry-of-ecuador-anatomy-and-evolution-of-an-incident"
+        ]
+      },
+      {
+        "titulo": "De dónde salen las cifras de huellas y fotografías",
+        "texto": "Los primeros avisos atribuían al supuesto responsable la afirmación de que obtuvo cerca de 16,7 millones de imágenes faciales y 166,7 millones de registros de huellas. Esas cantidades no han sido corroboradas. Tampoco hay evidencia que vincule este ataque con la alerta de mayo.",
+        "referencias": [
+          "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html",
+          "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/",
+          "https://www.registrocivil.gob.ec/el-registro-civil-del-ecuador-descarta-la-vulneracion-de-datos-de-los-ciudadanos/"
+        ]
+      },
+      {
+        "titulo": "Qué trámites se vieron afectados",
+        "texto": "El Registro Civil suspendió temporalmente la emisión de cédulas y pasaportes y anunció que las cédulas caducadas seguirían vigentes hasta el 31 de enero de 2027. El 29 de diciembre, la Agencia Nacional de Tránsito informó que la interrupción también afectó la renovación presencial de licencias y la emisión por primera vez. La renovación en línea se mantuvo disponible.",
         "referencias": [
           "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/",
-          "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html"
-        ]
-      },
-      {
-        "titulo": "Por qué hubo problemas fuera del Registro Civil",
-        "texto": "Otras instituciones dependen del Registro para validar identidades. El Banco Central y la Cooperativa de la Policía Nacional advirtieron de restricciones en servicios digitales. Primicias recogió también testimonios sobre dificultades para reservar citas médicas y presentar reclamos ante Arcotel, además de problemas con matrimonios programados para el 28.",
-        "referencias": [
-          "https://www.primicias.ec/sociedad/ciberataque-registro-civil-tramites-cedulas-firma-electronica-matrimonios-140401/"
-        ]
-      },
-      {
-        "titulo": "De dónde salen las cifras que circulan",
-        "texto": "Daily Dark Web difundió una afirmación atribuida al alias GordonFreeman1. La publicación hablaba de 16.745.976 imágenes faciales, unos 166,7 millones de registros de huellas y registros civiles de más de 23 millones de personas. Son cantidades alegadas, sin verificación independiente. Una persona puede generar varios registros biométricos y aparecer en más de una categoría.",
-        "referencias": [
-          "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html",
-          "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/"
-        ]
-      },
-      {
-        "titulo": "Qué pudo comprobarse sobre los archivos",
-        "texto": "Según Extra, VECERT recogió la misma versión, que también aludía a 43 máquinas virtuales y a componentes de almacenamiento y certificación digital. El material que analizó no incluía archivos comprobables ni las nueve capturas mencionadas. La repetición del relato en dos alertas no constituye una segunda comprobación.",
-        "referencias": [
-          "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html"
-        ]
-      },
-      {
-        "titulo": "Qué implicaría una exposición biométrica",
-        "texto": "Una foto vinculada a datos de identidad podría dar credibilidad a una suplantación. A diferencia de una clave, una huella no se puede reemplazar a voluntad. El riesgo dependería del formato y la calidad de los archivos y de los controles de cada servicio. Las fuentes no demuestran que alguien haya logrado superar esos controles ni que haya borrado información.",
-        "referencias": [
-          "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html",
-          "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/"
+          "https://www.primicias.ec/sociedad/ciberataque-registro-civil-tramites-cedulas-firma-electronica-matrimonios-140401/",
+          "https://www.primicias.ec/sociedad/ant-problemas-licencias-conducir-ciberataque-registro-civil-140498/"
         ]
       }
     ],
-    "motivoGravedad": "Si se hubieran extraído huellas y rostros vinculados a la identidad, el daño podría durar toda la vida. Una persona puede cambiar una contraseña, pero difícilmente puede sustituir sus rasgos biométricos. La extracción sigue en investigación."
+    "motivoGravedad": "La gravedad potencial es crítica porque una huella o un rostro, a diferencia de una contraseña, no se pueden cambiar fácilmente. Esta valoración describe el daño que podría causar una exposición de esos datos."
   },
   {
     "id": "nestle-ecuador-2026",
