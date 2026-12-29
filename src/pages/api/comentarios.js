@@ -3,8 +3,18 @@ import { incidentesRegistro } from "../../../lib/avisos.mjs";
 import { reply, read, limit } from "../../../lib/server.mjs";
 import { comentarioSchema } from "../../../lib/gestion.mjs";
 import { slug } from "../../../lib/validate.mjs";
-const existe = async (id) =>
-  (await incidentesRegistro(await fichas())).some((a) => a.id === id);
+async function existe(id) {
+  if (process.env.DATABASE_URL) {
+    const [row] =
+      await db()`select exists(select 1 from casos where id=${id} and visible union all select 1 from incidentes where id=${id} and visible) as visible`;
+    return row.visible;
+  }
+  const rows = await fichas();
+  return (
+    rows.some((c) => c.id === id) ||
+    (await incidentesRegistro(rows)).some((a) => a.id === id)
+  );
+}
 export async function GET({ url }) {
   const id = url.searchParams.get("incidente");
   if (!slug.safeParse(id).success || !(await existe(id)))
@@ -32,6 +42,7 @@ export async function POST({ request }) {
     return reply({ error: "Demasiados envíos. Intenta más tarde." }, 429);
   if (!(await existe(incidente)))
     return reply({ error: "Aviso no disponible." }, 404);
-  await sql`insert into comentarios (incidente,alias,texto) values (${incidente},${alias},${texto})`;
-  return reply({ ok: true }, 202);
+  const [comentario] =
+    await sql`insert into comentarios (incidente,alias,texto,estado) values (${incidente},${alias},${texto},'aprobado') returning id,alias,texto,creado`;
+  return reply(comentario, 201);
 }

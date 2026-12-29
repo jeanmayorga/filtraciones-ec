@@ -304,12 +304,7 @@ export default function Panel({ children }) {
               <Icon size={17} />
               {label}
               {id === "comentarios" && (
-                <span>
-                  {
-                    state.comentarios.filter((c) => c.estado === "pendiente")
-                      .length
-                  }
-                </span>
+                <span>{state.totales.aprobado ?? 0}</span>
               )}
               {id === "aportes" && <span>{state.aportes.length}</span>}
             </button>
@@ -322,7 +317,7 @@ export default function Panel({ children }) {
         )}
 
         {section === "comentarios" && (
-          <Moderacion {...{ state, update, busy }} />
+          <Moderacion {...{ state, update, busy, action }} />
         )}
         {section === "vistas" && <Vistas action={action} casos={state.casos} />}
         {section === "monitor" && (

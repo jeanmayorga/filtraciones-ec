@@ -252,27 +252,52 @@ export function GestionAvisos({ state, update, busy, start, fuente }) {
     </section>
   );
 }
-export function Moderacion({ state, update, busy }) {
-  const [filtro, set] = useState("pendiente");
-  const lista = state.comentarios.filter((c) => c.estado === filtro);
+export function Moderacion({ state, update, busy, action }) {
+  const [filtro, set] = useState("aprobado");
+  const [pagina, cambiar] = useState(0);
+  const [lista, mostrar] = useState([]);
+  const [error, avisar] = useState("");
+  const total = state.totales[filtro] ?? 0;
+  const actual = Math.min(pagina, Math.max(0, Math.ceil(total / 50) - 1));
+  useEffect(() => {
+    let activo = true;
+    mostrar(null);
+    avisar("");
+    action({ accion: "comentarios", estado: filtro, pagina: actual })
+      .then((rows) => {
+        if (activo) mostrar(rows);
+      })
+      .catch((e) => {
+        if (activo) avisar(e.message);
+      });
+    return () => {
+      activo = false;
+    };
+  }, [state, filtro, actual, action]);
   return (
     <section className="gestion">
       <h2>Comentarios</h2>
       <p>
-        Rechaza datos personales, acusaciones sin respaldo y enlaces a material
-        filtrado.
+        Los comentarios se publican de inmediato. Puedes ocultarlos
+        temporalmente o eliminarlos de forma permanente.
       </p>
       <select
         aria-label="Estado del comentario"
         value={filtro}
-        onChange={(e) => set(e.target.value)}
+        onChange={(e) => {
+          cambiar(0);
+          set(e.target.value);
+        }}
       >
-        <option value="pendiente">Pendientes</option>
+        {(state.totales.pendiente || filtro === "pendiente") && (
+          <option value="pendiente">Pendientes anteriores</option>
+        )}
         <option value="aprobado">Publicados</option>
-        <option value="rechazado">Rechazados</option>
+        <option value="rechazado">Ocultos</option>
       </select>
-      {!lista.length && <p>No hay comentarios en esta categoría.</p>}
-      {lista.map((c) => (
+      {error && <p role="alert">{error}</p>}
+      {lista?.length === 0 && <p>No hay comentarios en esta categoría.</p>}
+      {lista?.map((c) => (
         <article className="panel" key={c.id}>
           <b>
             {c.alias} · {c.incidente}
@@ -298,16 +323,55 @@ export function Moderacion({ state, update, busy }) {
                     )
                   }
                 >
-                  {estado === "aprobado"
-                    ? "Aprobar y publicar"
-                    : filtro === "aprobado"
-                      ? "Retirar"
-                      : "Rechazar"}
+                  {estado === "aprobado" ? "Publicar" : "Ocultar"}
                 </button>
               ))}
+            <button
+              className="btn"
+              disabled={busy}
+              onClick={() => {
+                if (
+                  confirm(
+                    "¿Eliminar definitivamente este comentario? Esta acción no se puede deshacer.",
+                  )
+                )
+                  update(
+                    {
+                      accion: "moderar",
+                      id: c.id,
+                      anterior: c.estado,
+                      estado: "eliminar",
+                    },
+                    "Comentario eliminado.",
+                  );
+              }}
+            >
+              Eliminar
+            </button>
           </div>
         </article>
       ))}
+      {total > 50 && (
+        <div className="actions">
+          <button
+            className="btn"
+            disabled={!actual}
+            onClick={() => cambiar(actual - 1)}
+          >
+            Anterior
+          </button>
+          <span>
+            {actual + 1} de {Math.ceil(total / 50)}
+          </span>
+          <button
+            className="btn"
+            disabled={(actual + 1) * 50 >= total}
+            onClick={() => cambiar(actual + 1)}
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
     </section>
   );
 }

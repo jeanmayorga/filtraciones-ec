@@ -18,20 +18,33 @@ export async function POST({ request: req }) {
     if (b?.accion === "presencia") return reply({ total: await enLinea(sql) });
     if (b?.accion === "vistas") return reply(await resumenVistas(sql));
     if (b?.accion === "monitor") return reply(await scan(sql));
+    if (b.accion === "comentarios") {
+      if (
+        !["aprobado", "rechazado", "pendiente"].includes(b.estado) ||
+        !Number.isSafeInteger(b.pagina) ||
+        b.pagina < 0 ||
+        b.pagina > 1000000
+      )
+        return reply({ error: "Página o estado inválido." }, 400);
+      return reply(
+        await sql`select id,incidente,alias,texto,creado,estado from comentarios where estado=${b.estado} order by creado desc,id desc limit 50 offset ${b.pagina * 50}`,
+      );
+    }
     if (b?.accion === "leer") {
-      const comentarios =
-        await sql`select id,incidente,alias,texto,creado,estado from comentarios order by (estado='pendiente') desc, creado desc limit 200`;
-      const [aportes, casos, estadoMonitor, avisos, monitorX] =
+      const [aportes, casos, estadoMonitor, avisos, monitorX, comentarios] =
         await Promise.all([
           sql`select id,url,origen,creado,caso from aportes where not revisado order by creado desc limit 100`,
           sql`select ficha,visible,version from casos order by actualizado desc`,
           sql`select resumen from monitor_estado where id=1`,
           sql`select aviso,visible,version from incidentes order by actualizado desc`,
           sql`select * from monitor_x order by cuenta`,
+          sql`select estado,count(*)::int as total from comentarios group by estado`,
         ]);
       return reply({
         aportes,
-        comentarios,
+        totales: Object.fromEntries(
+          comentarios.map((c) => [c.estado, c.total]),
+        ),
         avisos,
         monitorX,
         casos,

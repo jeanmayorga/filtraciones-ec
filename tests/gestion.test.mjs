@@ -32,3 +32,17 @@ test("Los comentarios admiten alias y rechazan enlaces y datos de contacto", () 
   ])
     assert.ok(!comentarioSchema.safeParse({ ...c, texto }).success);
 });
+
+test("Los comentarios están disponibles en fichas y avisos públicos", async (t) => {
+  if (process.env.DATABASE_URL) return t.skip("Usa el catálogo local");
+  const { GET } = await import("../src/pages/api/comentarios.js");
+  for (const [id, status] of [
+    ["registro-civil-diciembre-2026", 200],
+    ["codigo-postal-2026", 200],
+    ["data593-2026", 200],
+    ["no-existe", 404],
+  ]) {
+    const url = new URL("https://filtraciones.ec/api/comentarios?incidente=" + id);
+    assert.equal((await GET({ url })).status, status, id);
+  }
+});

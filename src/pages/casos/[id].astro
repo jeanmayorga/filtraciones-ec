@@ -105,6 +105,7 @@ const json = schemaGraph([
     <Summary c={c} />
     {c.analisis?.length > 0 && (
       <nav class="caseNav" aria-label="Contenido de la ficha">
+        <a href="#comentarios">Comentar</a>
         <a href="#analisis">Análisis</a>
         <a href="#seguimiento">Seguimiento</a>
         <a href="#acciones">Qué hacer</a>
@@ -134,6 +135,7 @@ const json = schemaGraph([
             {/[.!?]$/.test(c.detalle) ? "" : "."}
           </p>
         </section>
+        <div id="comentarios"><Comentarios client:load id={c.id} /></div>
         <Evidencia id={c.id} />
         {c.analisis?.length > 0 && (
           <div id="analisis">
@@ -167,7 +169,6 @@ const json = schemaGraph([
           </div>
         )}
         <Seguimiento {c} {historial} />
-        {alerta && <Comentarios client:visible id={c.id} />}
         <section class="tip" id="acciones">
           <h2>
             <ShieldCheck /> ¿Qué puedes hacer?
