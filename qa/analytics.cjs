@@ -68,12 +68,20 @@ const { chromium } = require("playwright"),
     assert.equal(hits.length, 3);
     await p.clock.fastForward(29000);
     assert.equal(pulses.length, 1);
-    const nextPulse = ctx.waitForEvent("request", (r) =>
+    const nextPulse = ctx.waitForEvent("response", (r) =>
       r.url().endsWith("/api/presencia"),
     );
     await p.clock.fastForward(1000);
-    assert.equal((await nextPulse).postDataJSON().id, pulses[0].body.id);
-    await tab.waitForLoadState("networkidle");
+    assert.equal(
+      (await nextPulse).request().postDataJSON().id,
+      pulses[0].body.id,
+    );
+    // Cualquiera de las pestañas puede enviar la señal. Esperar a que guarde
+    // la respuesta antes de cerrarla o avanzar el reloj.
+    await p.waitForFunction(() => {
+      const saved = JSON.parse(localStorage.getItem("presencia-v1"));
+      return saved?.time === Date.now() && saved.total === 25;
+    });
     await tab.close();
     assert.equal(hits.length, 3);
     await p.evaluate(() => {
@@ -85,12 +93,15 @@ const { chromium } = require("playwright"),
     });
     await p.clock.fastForward(91000);
     assert.equal(pulses.length, 2);
-    const resumed = p.waitForRequest("**/api/presencia");
+    const resumed = p.waitForResponse("**/api/presencia");
     await p.evaluate(() => {
       delete document.visibilityState;
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    assert.notEqual((await resumed).postDataJSON().id, pulses[0].body.id);
+    assert.notEqual(
+      (await resumed).request().postDataJSON().id,
+      pulses[0].body.id,
+    );
     await p.clock.resume();
     await p.goto("/editor", { waitUntil: "networkidle" });
     assert.equal(hits.length, 3);
@@ -128,7 +139,7 @@ const { chromium } = require("playwright"),
     await p.getByLabel("Clave de edición").fill("test");
     await p.getByText("Entrar", { exact: true }).click();
     await p.getByText("Usuarios en línea").waitFor();
-    assert.equal(await p.locator(".presencia strong").innerText(), "7");
+    await p.locator(".presencia strong").filter({ hasText: /^7$/ }).waitFor();
     await p.getByRole("button", { name: "Estadísticas", exact: true }).click();
     await p.getByText("Directo o desconocido").waitFor();
     await p.getByText("Ver evolución por hora y día").click();
