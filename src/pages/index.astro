@@ -21,6 +21,11 @@ const todas = await fichas(true);
 const rows = todas.filter((c) => !esIncidente(c));
 const investigaciones = rows.filter(abierto);
 const alertas = investigaciones.filter((c) => c.riesgo === "critico");
+const registroCivil = rows.find(
+  (c) =>
+    c.id === "registro-civil-diciembre-2026" &&
+    c.filtracion === "descartada_por_entidad",
+);
 const otrasInvestigaciones = investigaciones.filter(
   (c) => c.riesgo !== "critico",
 );
@@ -62,7 +67,7 @@ const json = schemaGraph([
           title="Estimación de navegadores activos en los últimos 90 segundos"></span>
       </div>
     </section>
-    <Observatorio {alertas} />
+    <Observatorio {alertas} {registroCivil} />
     <Graves featured={featured} dias={diasDestacados} />
     {otrasInvestigaciones.length > 0 && (
       <section class="pulse">

@@ -1,35 +1,34 @@
 ---
 import { ArrowRight } from "lucide-react";
 import { fecha } from "../../lib/shared.mjs";
-const { alertas } = Astro.props;
+const { alertas, registroCivil } = Astro.props;
+const destacadas = registroCivil ? [registroCivil, ...alertas] : alertas;
 ---
 
-{alertas.length > 0 && (
+{destacadas.length > 0 && (
   <div class="investigations">
-    {alertas.map((c) => {
+    {destacadas.map((c) => {
       const ultimo = c.cronologia.at(-1);
-      const fechaNota = ultimo?.fecha ?? c.fecha;
-      // La edición de portada caduca cuando se publica un nuevo avance.
-      const registroCivil =
-        c.id === "registro-civil-diciembre-2026" && fechaNota === "2026-12-28";
+      const enSeguimiento = c === registroCivil;
+      const fechaNota = (enSeguimiento && c.revision) || ultimo?.fecha || c.fecha;
       return (
         <a class="lead-story" href={"/casos/" + c.id}>
           <div class="byline">
-            <span>En investigación</span>
+            <span>{enSeguimiento ? "En seguimiento" : "En investigación"}</span>
             <time datetime={fechaNota}>{fecha(fechaNota, true)}</time>
           </div>
           <h2>
-            {registroCivil
-              ? "Ciberataque al Registro Civil: sigue sin confirmarse la filtración de datos biométricos"
+            {enSeguimiento
+              ? "Registro Civil descarta la filtración, pero persisten dudas sobre los datos biométricos"
               : c.nombre + ": " + c.titulo}
           </h2>
           <p>
-            {registroCivil
-              ? "El ataque interrumpió la emisión de cédulas y pasaportes. La institución trabaja para restablecer sus sistemas."
+            {enSeguimiento
+              ? "La institución asegura que no se vulneraron los datos personales de los ecuatorianos. Sin embargo, un informe de VECERT plantea una posible extracción de información biométrica que aún no ha podido verificarse de manera independiente."
               : ultimo?.hecho ?? c.resumen}
           </p>
           <span class="read-more">
-            Ver investigación <ArrowRight size={16} aria-hidden="true" />
+            {enSeguimiento ? "Ver evidencia y cronología" : "Ver investigación"} <ArrowRight size={16} aria-hidden="true" />
           </span>
         </a>
       );
