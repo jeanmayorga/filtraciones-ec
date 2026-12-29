@@ -1,0 +1,294 @@
+{
+  "registro-civil-diciembre-2026": [
+    {
+      "archivo": "registro-dic.jpeg",
+      "width": 1279,
+      "height": 600,
+      "tipo": "Alerta sin verificar",
+      "alt": "VECERT registró un anuncio sobre el Registro Civil. La captura no permite comprobar si hubo extracción de archivos.",
+      "url": "https://x.com/VECERTRadar/status/2136979241304465690",
+      "medio": "VECERT",
+      "fecha": "2026-12-26"
+    },
+    {
+      "archivo": "biometria.jpeg",
+      "width": 296,
+      "height": 661,
+      "tipo": "Alerta sin verificar",
+      "alt": "La tabla difundida menciona huellas, fotos y firmas. Solo se muestra la columna de categorías.",
+      "url": "https://x.com/usuariosdigital/status/2137939181213192230",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-12-29"
+    }
+  ],
+  "interlab-2026": [
+    {
+      "archivo": "interlab.png",
+      "width": 346,
+      "height": 331,
+      "tipo": "Comunicado",
+      "alt": "Interlab enumera los datos de identificación, salud y facturación de los sistemas afectados.",
+      "medio": "Interlab",
+      "url": "https://resultadosgye.interlab.com.ec/comunicado.html",
+      "fecha": "2026-12"
+    },
+    {
+      "archivo": "interlab-aviso.jpeg",
+      "width": 1055,
+      "height": 284,
+      "tipo": "Anuncio de terceros",
+      "alt": "El anuncio de extorsión menciona a Interlab. El contador no acredita el volumen de información extraída.",
+      "url": "https://x.com/usuariosdigital/status/2135393173820051593",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-12-22"
+    }
+  ],
+  "saludsa-diciembre-2026": [
+    {
+      "archivo": "saludsa.png",
+      "width": 362,
+      "height": 340,
+      "tipo": "Comunicado",
+      "alt": "Saludsa detalla qué datos personales, financieros y de salud estaban en los sistemas afectados.",
+      "medio": "Saludsa",
+      "url": "https://www.saludsa.com/notificacion",
+      "fecha": "2026-12-23"
+    },
+    {
+      "archivo": "saludsa-documentos.jpeg",
+      "width": 1075,
+      "height": 486,
+      "tipo": "Anuncio de terceros",
+      "alt": "La cifra de 100 GB aparece en un anuncio difundido por Usuarios Digitales. Saludsa no confirmó esa cifra.",
+      "url": "https://x.com/usuariosdigital/status/2136882878365528214",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-12-26"
+    }
+  ],
+  "ecu-911-octubre-2026": [
+    {
+      "archivo": "ecu911.jpeg",
+      "width": 1173,
+      "height": 930,
+      "tipo": "Alerta sin verificar",
+      "alt": "El reporte de VECERT reproduce dos pantallas atribuidas al ECU 911. Su origen sigue sin verificarse.",
+      "url": "https://x.com/VECERTRadar/status/2109633584654905420",
+      "medio": "VECERT",
+      "fecha": "2026-10-12"
+    },
+    {
+      "archivo": "llamadas.jpeg",
+      "width": 310,
+      "height": 305,
+      "tipo": "Alerta sin verificar",
+      "alt": "Mensaje sobre supuestas llamadas policiales. La captura no demuestra que existan grabaciones filtradas.",
+      "url": "https://x.com/usuariosdigital/status/2109656122873241614",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-10-12"
+    }
+  ],
+  "cne-padron-2026": [
+    {
+      "archivo": "cne.jpeg",
+      "width": 1174,
+      "height": 796,
+      "tipo": "Alerta sin verificar",
+      "alt": "El reporte muestra un anuncio sobre el padrón electoral. El CNE negó que su plataforma hubiera sido vulnerada.",
+      "url": "https://x.com/VECERTRadar/status/2062682644119216200",
+      "medio": "VECERT",
+      "fecha": "2026-06-04"
+    }
+  ],
+  "cooperativas-2026": [
+    {
+      "archivo": "cooperativas.jpeg",
+      "width": 1179,
+      "height": 691,
+      "tipo": "Alerta sin verificar",
+      "alt": "VECERT recogió un anuncio sobre software financiero. La captura no identifica qué cooperativas resultaron afectadas.",
+      "url": "https://x.com/VECERTRadar/status/2056048459791094088",
+      "medio": "VECERT",
+      "fecha": "2026-05-17"
+    },
+    {
+      "archivo": "vimasistem.jpeg",
+      "width": 605,
+      "height": 680,
+      "tipo": "Comunicado",
+      "alt": "En el comunicado difundido por Usuarios Digitales, VIMASISTEM señala que no encontró evidencia técnica de una intrusión.",
+      "url": "https://x.com/usuariosdigital/status/2056390056869236813",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-05-18"
+    }
+  ],
+  "banco-de-machala-2026": [
+    {
+      "archivo": "machala.jpeg",
+      "width": 1279,
+      "height": 621,
+      "tipo": "Alerta sin verificar",
+      "alt": "VECERT documentó un anuncio que menciona al Banco de Machala. El origen de los datos sigue en revisión.",
+      "url": "https://x.com/VECERTRadar/status/2050568915185467770",
+      "medio": "VECERT",
+      "fecha": "2026-05-02"
+    }
+  ],
+  "cacpe-pastaza-2026": [
+    {
+      "archivo": "cacpe.png",
+      "width": 355,
+      "height": 348,
+      "tipo": "Comunicado",
+      "alt": "La cooperativa rechazó la atribución de los archivos. Se muestra el texto de su respuesta.",
+      "medio": "CACPE Pastaza",
+      "url": "https://es.linkedin.com/posts/cacpe-pastaza-cooperativa-de-ahorro-y-cr%C3%A9dito_cacpe-pastaza-ltda-informa-que-tras-las-activity-7457984047261048832-ZpLV",
+      "fecha": "2026-05-06"
+    }
+  ],
+  "registro-civil-2026": [
+    {
+      "archivo": "registro-anuncio.jpeg",
+      "width": 1087,
+      "height": 422,
+      "tipo": "Alerta sin verificar",
+      "alt": "El anuncio usa el logotipo del Registro Civil. Su presencia no demuestra que los datos salieran de la institución.",
+      "url": "https://x.com/usuariosdigital/status/2051663738277675128",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-05-05"
+    },
+    {
+      "archivo": "registro-mayo.jpeg",
+      "width": 1279,
+      "height": 603,
+      "tipo": "Alerta sin verificar",
+      "alt": "Ficha de VECERT sobre el anuncio de mayo, anterior al ataque de diciembre.",
+      "url": "https://x.com/VECERTRadar/status/2051481361928909210",
+      "medio": "VECERT",
+      "fecha": "2026-05-04"
+    },
+    {
+      "archivo": "registro.png",
+      "width": 400,
+      "height": 225,
+      "tipo": "Imagen de prensa",
+      "alt": "Primicias reprodujo esta foto del supuesto archivo. Se difuminaron los rostros y los registros.",
+      "medio": "Primicias",
+      "fecha": "2026-05-05",
+      "url": "https://www.primicias.ec/ciencia-tecnologia/filtracion-registro-civil-ecuador-fotos-cedula-datos-biometricos-122005/"
+    }
+  ],
+  "ant-2026": [
+    {
+      "archivo": "ant.jpeg",
+      "width": 1279,
+      "height": 604,
+      "tipo": "Alerta sin verificar",
+      "alt": "Reporte sobre un supuesto registro de vehículos y motocicletas. La ANT descartó un acceso directo a sus sistemas.",
+      "url": "https://x.com/VECERTRadar/status/2040178734007820518",
+      "medio": "VECERT",
+      "fecha": "2026-04-03"
+    },
+    {
+      "archivo": "falso-pago.jpeg",
+      "width": 765,
+      "height": 656,
+      "tipo": "Alerta de fraude",
+      "alt": "Formulario falso de pago de multas. La campaña no demuestra que se haya vulnerado la ANT.",
+      "url": "https://x.com/usuariosdigital/status/2048859139229573205",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-04-27"
+    }
+  ],
+  "cedhu-2024": [
+    {
+      "archivo": "cedhu.jpeg",
+      "width": 1080,
+      "height": 547,
+      "tipo": "Denuncia pública",
+      "alt": "Usuarios Digitales reprodujo el aviso de la CEDHU sobre el acceso a sus cuentas de correo.",
+      "url": "https://x.com/usuariosdigital/status/1866549707658645685",
+      "medio": "Usuarios Digitales",
+      "fecha": "2024-12-10"
+    }
+  ],
+  "novaestrat-2019": [
+    {
+      "archivo": "identidad.png",
+      "width": 219,
+      "height": 524,
+      "tipo": "Informe técnico",
+      "alt": "Identificación, nacimiento, estado civil y domicilio. Se conservan solo los nombres de los campos.",
+      "medio": "vpnMentor",
+      "fecha": "2019-09-16",
+      "url": "https://www.vpnmentor.com/blog/report-ecuador-leak/"
+    },
+    {
+      "archivo": "credito.png",
+      "width": 191,
+      "height": 487,
+      "tipo": "Informe técnico",
+      "alt": "Monto financiado, saldo y plazo del crédito. Se conservan solo los nombres de los campos.",
+      "medio": "vpnMentor",
+      "fecha": "2019-09-16",
+      "url": "https://www.vpnmentor.com/blog/report-ecuador-leak/"
+    },
+    {
+      "archivo": "familia.png",
+      "width": 191,
+      "height": 345,
+      "tipo": "Informe técnico",
+      "alt": "Identificación de madre, padre y cónyuge. Se conservan solo los nombres de los campos.",
+      "medio": "vpnMentor",
+      "fecha": "2019-09-16",
+      "url": "https://www.vpnmentor.com/blog/report-ecuador-leak/"
+    }
+  ],
+  "codigo-postal-2026": [
+    {
+      "archivo": "codigo-postal.jpeg",
+      "width": 464,
+      "height": 389,
+      "tipo": "Alerta de fraude",
+      "alt": "La falsa verificación dice que copió un código. Si aparece, cierra la página sin ejecutar instrucciones.",
+      "url": "https://x.com/usuariosdigital/status/2137927085704310918",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-12-29"
+    }
+  ],
+  "data593-2026": [
+    {
+      "archivo": "data593.jpeg",
+      "width": 1080,
+      "height": 982,
+      "tipo": "Comunicado",
+      "alt": "La Dirección Nacional de Registros Públicos informó de demoras en DATA593 por intermitencias entre sistemas.",
+      "url": "https://x.com/usuariosdigital/status/2137706654254977280",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-12-28"
+    }
+  ],
+  "agrocalidad-2026": [
+    {
+      "archivo": "agrocalidad.jpeg",
+      "width": 1279,
+      "height": 581,
+      "tipo": "Alerta sin verificar",
+      "alt": "La ficha de VECERT recoge una posible exposición de datos. Sigue pendiente verificar su procedencia.",
+      "url": "https://x.com/VECERTRadar/status/2137709118307602605",
+      "medio": "VECERT",
+      "fecha": "2026-12-28"
+    }
+  ],
+  "otavalo-2026": [
+    {
+      "archivo": "otavalo.jpeg",
+      "width": 379,
+      "height": 213,
+      "tipo": "Alerta sin verificar",
+      "alt": "Detalle del portal municipal que aparece en el aviso. La imagen por sí sola no demuestra acceso a datos personales.",
+      "url": "https://x.com/usuariosdigital/status/2137638698447687853",
+      "medio": "Usuarios Digitales",
+      "fecha": "2026-12-28"
+    }
+  ]
+}

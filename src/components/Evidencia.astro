@@ -1,85 +1,298 @@
 ---
-import { External } from "./ui";
-
-// Solo capturas revisadas y censuradas antes de entrar en public/.
-const casos = {
-  "novaestrat-2019": {
-    medio: "vpnMentor",
-    url: "https://www.vpnmentor.com/blog/report-ecuador-leak/",
-    fecha: "16 sep 2019",
-    texto: "El informe técnico muestra cómo se organizaban los registros de identidad, créditos y parentesco. Conservamos solo los nombres de los campos.",
-    fotos: [
-      ["identidad", 219, 524, "Campos de cédula, nacimiento, estado civil y domicilio"],
-      ["credito", 191, 487, "Campos de monto financiado, saldo y plazo del crédito"],
-      ["familia", 191, 345, "Campos de identificación de madre, padre y cónyuge"],
-    ],
-  },
-  "registro-civil-2026": {
-    medio: "Primicias",
-    url: "https://www.primicias.ec/ciencia-tecnologia/filtracion-registro-civil-ecuador-fotos-cedula-datos-biometricos-122005/",
-    fecha: "5 may 2026",
-    texto: "Primicias reprodujo esta imagen de un anuncio del 4 de mayo. La imagen no confirma el origen de los archivos. Difuminamos los rostros y el texto.",
-    fotos: [["registro", 400, 225, "Vista difuminada de una cuadrícula de fotografías y una tabla"]],
-  },
-  "cacpe-pastaza-2026": {
-    medio: "CACPE Pastaza",
-    url: "https://es.linkedin.com/posts/cacpe-pastaza-cooperativa-de-ahorro-y-cr%C3%A9dito_cacpe-pastaza-ltda-informa-que-tras-las-activity-7457984047261048832-ZpLV",
-    fecha: "6 may 2026",
-    texto: "La cooperativa negó que los archivos difundidos le pertenecieran. Ocultamos la parte del comunicado que reproducía el anuncio.",
-    fotos: [["cacpe", 800, 571, "Comunicado de CACPE Pastaza que desmiente la atribución de los archivos"]],
-  },
-  "interlab-2026": {
-    medio: "Interlab",
-    url: "https://resultadosgye.interlab.com.ec/comunicado.html",
-    fecha: "dic 2026",
-    texto: "La notificación de Interlab enumera los tipos de datos y documentos que contenían los sistemas afectados.",
-    fotos: [["interlab", 660, 236, "Listado de datos de identificación, contacto, salud, documentos y respaldos"]],
-  },
-  "saludsa-diciembre-2026": {
-    medio: "Saludsa",
-    url: "https://www.saludsa.com/notificacion",
-    fecha: "23 dic 2026",
-    texto: "Saludsa detalla qué información de clientes, beneficiarios y prestadores médicos pudo quedar expuesta.",
-    fotos: [["saludsa", 880, 199, "Listado de datos personales, financieros y de salud en la notificación de Saludsa"]],
-  },
-};
-const evidencia = casos[Astro.props.id];
+import {
+  ArrowUpRight,
+  Expand,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import casos from "../../lib/evidencia.json";
+import { fecha } from "../../lib/shared.mjs";
+interface Props {
+  id: string;
+  compacto?: boolean;
+}
+const { id, compacto } = Astro.props;
+const fotos = casos[id as keyof typeof casos];
+const Titulo = compacto ? "h4" : "h2";
 ---
-{evidencia && (
-  <section id="evidencia">
-    <h2>Evidencia visual</h2>
-    <p>{evidencia.texto}</p>
-    <figure>
-      <div class="capturas">
-        {evidencia.fotos.map(([nombre, width, height, alt]) => (
-          <a href={`/evidencia/${nombre}.png`} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar en otra pestaña. ${alt}`}>
-            <img src={`/evidencia/${nombre}.png`} {width} {height} {alt} loading="lazy" />
+
+{fotos && (
+  <section
+    id={compacto ? "evidencia-" + id : "evidencia"}
+    class:list={["galeria", { compacto }]}
+  >
+    <Titulo>Evidencia visual</Titulo>
+    <div class="fotos">
+      {fotos.map((foto) => (
+        <figure>
+          <a
+            class="vista"
+            href={"/evidencia/" + foto.archivo}
+            aria-label={"Ampliar imagen. " + foto.alt}
+          >
+            <img
+              src={"/evidencia/" + foto.archivo}
+              width={foto.width}
+              height={foto.height}
+              alt={foto.alt}
+              loading="lazy"
+            />
+            <span>
+              <Expand size={15} /> Ampliar
+            </span>
           </a>
-        ))}
+          <figcaption>
+            <strong>{foto.tipo}</strong>
+            <div>{foto.alt}</div>
+            <div class="fuente">
+              <a href={foto.url} target="_blank" rel="noopener noreferrer">
+                {foto.medio} <ArrowUpRight size={14} />
+              </a>
+              <time datetime={foto.fecha}>
+                {foto.fecha.length === 7
+                  ? fecha(foto.fecha + "-01").slice(2)
+                  : fecha(foto.fecha)}
+              </time>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <dialog aria-label="Evidencia visual">
+      <div class="barra">
+        {fotos.length > 1 && (
+          <button data-paso="-1" aria-label="Anterior">
+            <ChevronLeft />
+          </button>
+        )}
+        <output></output>
+        {fotos.length > 1 && (
+          <button data-paso="1" aria-label="Siguiente">
+            <ChevronRight />
+          </button>
+        )}
+        <button class="zoom" aria-pressed="false">
+          Acercar
+        </button>
+        <button class="cerrar" aria-label="Cerrar">
+          <X />
+        </button>
       </div>
-      <figcaption>
-        <External href={evidencia.url}>{evidencia.medio}</External>
-        <span>{evidencia.fecha}</span>
-        <span>Selecciona la imagen para ampliarla</span>
-      </figcaption>
-    </figure>
+      <div class="visor" tabindex="0" aria-label="Imagen ampliada"></div>
+      <figure class="pie"></figure>
+    </dialog>
   </section>
 )}
+<script>
+  for (const galeria of document.querySelectorAll<HTMLElement>(".galeria")) {
+    const dialog = galeria.querySelector("dialog")!;
+    const enlaces = [...galeria.querySelectorAll<HTMLAnchorElement>(".vista")];
+    const visor = dialog.querySelector<HTMLElement>(".visor")!;
+    const zoom = dialog.querySelector<HTMLButtonElement>(".zoom")!;
+    let actual = 0;
+    function acercar(activo: boolean) {
+      visor.classList.toggle("grande", activo);
+      zoom.setAttribute("aria-pressed", String(activo));
+      zoom.textContent = activo ? "Ajustar" : "Acercar";
+      visor.scrollTo(0, 0);
+    }
+    function mostrar(i: number) {
+      actual = (i + enlaces.length) % enlaces.length;
+      const enlace = enlaces[actual];
+      const img = enlace.querySelector("img")!.cloneNode() as HTMLImageElement;
+      img.loading = "eager";
+      visor.replaceChildren(img);
+      dialog
+        .querySelector(".pie")!
+        .replaceChildren(enlace.nextElementSibling!.cloneNode(true));
+      dialog.querySelector("output")!.textContent =
+        actual + 1 + " de " + enlaces.length;
+      acercar(false);
+    }
+    enlaces.forEach((enlace, i) =>
+      enlace.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        mostrar(i);
+        dialog.showModal();
+      }),
+    );
+    for (const button of dialog.querySelectorAll<HTMLButtonElement>(
+      "[data-paso]",
+    )) {
+      button.onclick = () => mostrar(actual + Number(button.dataset.paso));
+    }
+    dialog.onkeydown = (e) => {
+      if (visor.classList.contains("grande") || enlaces.length < 2) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        mostrar(actual + (e.key === "ArrowLeft" ? -1 : 1));
+      }
+    };
+    zoom.onclick = () => acercar(!visor.classList.contains("grande"));
+    dialog.querySelector<HTMLButtonElement>(".cerrar")!.onclick = () =>
+      dialog.close();
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+  }
+</script>
 <style>
-  figure { margin: 18px 0 0; }
-  .capturas {
+  .galeria {
+    scroll-margin-top: 6rem;
+  }
+  .compacto {
+    margin-top: 1.2rem;
+  }
+  h4 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .fotos {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+    margin-top: 14px;
+  }
+  .fotos > figure {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 10px;
+    flex-direction: column;
+    min-width: 0;
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 12px;
-    background: #f5f7fa;
+    overflow: hidden;
   }
-  .capturas a { cursor: zoom-in; max-width: 100%; }
-  .capturas img { display: block; max-width: 100%; height: auto; }
-  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; font-size: 13px; }
-  figcaption span:last-child { margin-left: auto; }
+  .vista {
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    cursor: zoom-in;
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .vista:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+  }
+  .vista img {
+    display: block;
+    width: 100%;
+    height: 264px;
+    object-fit: contain;
+  }
+  .fotos > figure:only-child img {
+    height: auto;
+    max-height: 340px;
+  }
+  .vista span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #101c37ed;
+    color: white;
+    font: 600 13px/1.4 system-ui;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    padding: 14px 16px;
+    font: 15px/1.5 system-ui;
+    color: var(--ink);
+  }
+  strong {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .fuente {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .fuente a {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  dialog {
+    border: 0;
+    padding: 0;
+    border-radius: 16px;
+    width: min(940px, 96vw);
+    max-width: 96vw;
+    max-height: 94dvh;
+    color: var(--ink);
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: min(850px, 94dvh);
+  }
+  dialog::backdrop {
+    background: #081225da;
+  }
+  :global(body:has(.galeria dialog[open])) {
+    overflow: hidden;
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    font: 600 14px system-ui;
+  }
+  .barra button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--light);
+  }
+  .barra button:hover {
+    background: #e4edff;
+  }
+  .zoom {
+    margin-left: auto;
+    padding-inline: 12px;
+  }
+  .visor {
+    overflow: auto;
+    background: #111b2b;
+  }
+  .visor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .visor.grande img {
+    width: max(160%, 800px);
+    max-width: none;
+    height: auto;
+  }
+  .pie {
+    max-height: 30dvh;
+    overflow: auto;
+  }
+  @media (max-width: 560px) {
+    .vista img {
+      height: auto;
+      max-height: 350px;
+    }
+  }
 </style>
