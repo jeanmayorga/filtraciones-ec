@@ -1,0 +1,192 @@
+---
+import Layout from "../components/Layout.astro";
+import { Intro, External, More } from "../components/ui";
+import { fecha } from "../../lib/shared.mjs";
+import { fichas, esIncidente } from "../../lib/store.mjs";
+import { meta } from "../../lib/seo.mjs";
+import { ShieldAlert, Search } from "lucide-react";
+
+const metadata = meta(
+  "Incidentes y alertas en Ecuador",
+  "Avisos de seguridad, interrupciones de servicios y posibles exposiciones de datos en Ecuador pendientes de verificación.",
+  "/incidentes",
+);
+const rows = await fichas();
+const grupos = [
+  {
+    titulo: "Seguridad y disponibilidad",
+    icono: ShieldAlert,
+    avisos: [
+      ...rows.filter(esIncidente).map((c) => ({
+        nombre: c.nombre,
+        dia: c.fecha,
+        tipo: c.incidente.tipo,
+        texto: c.resumen,
+        consejo: c.accion,
+        fuentes: c.fuentes.slice(0, 2),
+        detalle: "/casos/" + c.id,
+      })),
+      {
+        nombre: "DATA593",
+        dia: "2026-12-28",
+        tipo: "Interrupción del servicio",
+        texto:
+          "Usuarios reportaron problemas de acceso a la aplicación. La Dirección Nacional de Registros Públicos informó de intermitencias en la conexión entre sistemas. El aviso no establece una relación con el ataque al Registro Civil.",
+        fuentes: [
+          {
+            medio: "DINARP",
+            url: "https://x.com/DinarpEc/status/2137693655087333419",
+          },
+          {
+            medio: "Usuarios Digitales",
+            url: "https://x.com/usuariosdigital/status/2137706654254977280",
+          },
+        ],
+      },
+    ].sort((a, b) => b.dia.localeCompare(a.dia)),
+  },
+  {
+    titulo: "Posibles exposiciones en revisión",
+    icono: Search,
+    avisos: [
+      {
+        id: "agrocalidad-2026",
+        nombre: "Agrocalidad",
+        dia: "2026-12-28",
+        tipo: "Origen sin verificar",
+        texto:
+          "VECERT reportó una posible filtración de nombres, identificaciones y datos de contacto. Usuarios Digitales difundió ese mismo reporte. Se desconoce si los datos proceden de la entidad y cuántas personas estarían afectadas.",
+        fuentes: [
+          {
+            medio: "VECERT",
+            url: "https://x.com/VECERTRadar/status/2137709118307602605",
+          },
+          {
+            medio: "Usuarios Digitales",
+            url: "https://x.com/usuariosdigital/status/2137725101173035448",
+          },
+        ],
+      },
+      {
+        id: "otavalo-2026",
+        nombre: "Municipio de Otavalo",
+        dia: "2026-12-28",
+        tipo: "Posible acceso sin autorización",
+        texto:
+          "Usuarios Digitales advirtió que un sistema municipal podría permitir consultar datos personales sin iniciar sesión. Falta corroborar el aviso y determinar si alguien accedió a esos datos.",
+        fuentes: [
+          {
+            medio: "Usuarios Digitales",
+            url: "https://x.com/usuariosdigital/status/2137638698447687853",
+          },
+        ],
+      },
+    ].filter((aviso) => !rows.some((c) => c.id === aviso.id)),
+  },
+];
+---
+
+<Layout {metadata}>
+  <Intro kicker="Ecuador" title="Incidentes y alertas">
+    Estos avisos quedan fuera de las estadísticas de filtraciones. Una caída del
+    servicio o un intento de engaño por sí solos no demuestran que se hayan
+    expuesto datos personales.
+  </Intro>
+  <div class="wrap block">
+    {grupos.map(
+      ({ titulo, icono: Icon, avisos }) =>
+        avisos.length > 0 && (
+          <section>
+            <h2>
+              <Icon size={23} aria-hidden="true" />
+              {titulo}
+            </h2>
+            {avisos.map((aviso) => (
+              <article>
+                <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
+                <div>
+                  <span>{aviso.tipo}</span>
+                  <h3>{aviso.nombre}</h3>
+                  <p>{aviso.texto}</p>
+                  {aviso.consejo && (
+                    <p class="consejo">
+                      <strong>Qué hacer. </strong>
+                      {aviso.consejo}
+                    </p>
+                  )}
+                  <div class="links">
+                    {aviso.detalle && (
+                      <More href={aviso.detalle}>Ver ficha</More>
+                    )}
+                    {aviso.fuentes.map((f) => (
+                      <External href={f.url}>{f.medio}</External>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </section>
+        ),
+    )}
+    <More href="/filtraciones">Consultar el registro de filtraciones</More>
+  </div>
+</Layout>
+<style>
+  section {
+    margin-bottom: 2.5rem;
+  }
+  h2,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  h2 {
+    margin-bottom: 1rem;
+  }
+  h2 :global(svg) {
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+  article {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 0;
+  }
+  time,
+  span {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  span {
+    color: var(--amber);
+  }
+  h3 {
+    font-size: 1.3rem;
+    margin: 0.22rem 0 0.5rem;
+  }
+  p {
+    max-width: 72ch;
+  }
+  .consejo {
+    margin-top: 0.9rem;
+    padding: 0.8rem 1rem;
+    background: var(--light);
+    border-left: 3px solid var(--blue);
+    color: var(--ink);
+  }
+  .links {
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+  @media (max-width: 640px) {
+    article {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

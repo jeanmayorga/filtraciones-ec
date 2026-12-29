@@ -3,6 +3,7 @@ import {
   FileChartColumn,
   Scale,
   Bell,
+  ShieldAlert,
   LockOpen,
   Building2,
   Landmark,
@@ -25,6 +26,7 @@ const groups = [
     "Registro",
     [
       ["/filtraciones", "Filtraciones", LockOpen],
+      ["/incidentes", "Incidentes y alertas", ShieldAlert],
       ["/empresas", "Empresas", Building2],
       ["/instituciones", "Instituciones", Landmark],
       ["/2026", "Informe 2026", FileChartColumn],
@@ -56,7 +58,10 @@ const groups = [
     ],
   ],
 ];
-const path = Astro.url.pathname;
+import incidentes from "../../lib/incidentes.json";
+const path = incidentes.some((c) => Astro.url.pathname === "/casos/" + c.id)
+  ? "/incidentes"
+  : Astro.url.pathname;
 ---
 
 <nav aria-label="Principal">

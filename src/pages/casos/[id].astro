@@ -5,7 +5,7 @@ import Seguimiento from "../../components/Seguimiento.astro";
 import { cambios } from "../../../lib/store.mjs";
 import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
 import Layout from "../../components/Layout.astro";
-import { casos } from "../../../lib/store.mjs";
+import { fichas, esIncidente } from "../../../lib/store.mjs";
 import { meta, schemaGraph } from "../../../lib/seo.mjs";
 import {
   absolute,
@@ -25,9 +25,12 @@ import {
   FileText,
   CalendarDays,
 } from "lucide-react";
-const rows = await casos();
+const rows = await fichas();
 const c = rows.find((x) => x.id === Astro.params.id);
 if (!c) return Astro.rewrite("/404");
+const alerta = esIncidente(c);
+const section = alerta ? "Incidentes y alertas" : "Filtraciones";
+const href = alerta ? "/incidentes" : "/filtraciones";
 const historial = await cambios(c.id);
 const fuentes = new Map(
   c.fuentes.map((f, i) => [f.url, { ...f, numero: i + 1 }]),
@@ -43,7 +46,7 @@ const metadata = meta(
     " · " +
     fecha(c.fecha) +
     " · " +
-    ("Filtración de datos · " + filtraciones[c.filtracion]),
+    (alerta ? "Alerta de seguridad" : "Filtración de datos · " + filtraciones[c.filtracion]),
   summary.length <= 158
     ? summary
     : summary.slice(0, 157).replace(/\s+\S*$/, "") + "…",
@@ -74,8 +77,8 @@ const json = schemaGraph([
       {
         "@type": "ListItem",
         position: 1,
-        name: "Filtraciones",
-        item: absolute("/filtraciones"),
+        name: section,
+        item: absolute(href),
       },
       { "@type": "ListItem", position: 2, name: c.nombre, item: url },
     ],
@@ -86,7 +89,7 @@ const json = schemaGraph([
 <Layout {metadata} image={"/social/" + c.id + ".png"}>
   <article class="wrap">
     <script type="application/ld+json" set:html={json} />
-    <Crumbs href="/filtraciones" section="Filtraciones" label={c.nombre} />
+    <Crumbs {href} {section} label={c.nombre} />
     <div class="caseTitle">
       <div>
         <div class="casehead">
@@ -206,7 +209,7 @@ const json = schemaGraph([
             <span>Última revisión</span>
             <b>{fecha(c.revision)}</b>
           </div>
-          {c.sector !== "Comunidad" && (
+          {!alerta && c.sector !== "Comunidad" && (
             <More href={rutaHistorial(c)}>
               Historial de la entidad
             </More>

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "codigo-postal-2026",
+    "nombre": "Código Postal Ecuador",
+    "sector": "Sector público",
+    "fecha": "2026-12-29",
+    "estado": "sin_confirmar",
+    "riesgo": "alto",
+    "titulo": "Alerta de verificación falsa en el portal de Código Postal",
+    "datos": [
+      "Sin datos expuestos confirmados"
+    ],
+    "detalle": "La captura muestra una solicitud para ejecutar instrucciones en el equipo. No identifica datos extraídos.",
+    "resumen": "Usuarios Digitales alertó sobre una pantalla que aparecía al consultar codigopostal.gob.ec y pedía ejecutar instrucciones en PowerShell para continuar. La organización identificó este engaño como ClickFix.",
+    "alcance": "La alerta se basa en el reporte de un usuario. La captura no permite establecer el origen de la pantalla, si el portal fue comprometido ni si alguien ejecutó las instrucciones o perdió información.",
+    "accion": "Cierra la página sin pegar ni ejecutar instrucciones. Si ya las ejecutaste, desconecta el equipo de la red y pide ayuda técnica. Usa otro dispositivo de confianza para cambiar tus contraseñas y cerrar las sesiones abiertas.",
+    "fuentes": [
+      {
+        "medio": "Usuarios Digitales",
+        "titulo": "Alerta sobre ClickFix en el portal de Código Postal",
+        "url": "https://x.com/usuariosdigital/status/2137927085704310918"
+      },
+      {
+        "medio": "@AxronM",
+        "titulo": "Reporte original de la pantalla de verificación",
+        "url": "https://x.com/AxronM/status/2137734937948352711"
+      },
+      {
+        "medio": "Microsoft",
+        "titulo": "Cómo funciona el engaño ClickFix en Windows",
+        "url": "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Behavior%3AWin32%2FClickFix"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-12-28",
+        "hecho": "Un usuario compartió la pantalla de verificación que encontró al consultar el código postal desde una computadora.",
+        "url": "https://x.com/AxronM/status/2137734937948352711"
+      },
+      {
+        "fecha": "2026-12-29",
+        "hecho": "Usuarios Digitales difundió la captura y advirtió del riesgo de instalar software malicioso al seguir las instrucciones.",
+        "url": "https://x.com/usuariosdigital/status/2137927085704310918"
+      }
+    ],
+    "revision": "2026-12-29",
+    "incidente": {
+      "tipo": "Alerta de ClickFix",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Se desconoce cuántos visitantes vieron la pantalla o siguieron los pasos. No hay un recuento de infecciones."
+    },
+    "analisis": [
+      {
+        "titulo": "Qué pedía la pantalla",
+        "texto": "La supuesta verificación indicaba que ya se había copiado un código y pedía usar la terminal de Windows. Consultar un código postal no requiere ejecutar comandos.",
+        "referencias": [
+          "https://x.com/AxronM/status/2137734937948352711",
+          "https://x.com/usuariosdigital/status/2137927085704310918"
+        ]
+      },
+      {
+        "titulo": "Por qué es peligroso",
+        "texto": "ClickFix presenta una instrucción como si fuera una comprobación de seguridad. Al ejecutarla, la persona puede iniciar la descarga de software malicioso en su propio equipo.",
+        "referencias": [
+          "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Behavior%3AWin32%2FClickFix"
+        ]
+      },
+      {
+        "titulo": "Qué falta verificar",
+        "texto": "Usuarios Digitales citó el reporte original. Ambas publicaciones describen la misma observación. La explicación de Microsoft describe la técnica en general y no acredita una intrusión en el portal ecuatoriano.",
+        "referencias": [
+          "https://x.com/AxronM/status/2137734937948352711",
+          "https://x.com/usuariosdigital/status/2137927085704310918",
+          "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Behavior%3AWin32%2FClickFix"
+        ]
+      }
+    ],
+    "motivoGravedad": "El riesgo es alto porque ejecutar instrucciones de origen desconocido puede permitir que software malicioso acceda a archivos y credenciales del equipo."
+  }
+]

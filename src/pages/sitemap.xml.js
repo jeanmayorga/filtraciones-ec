@@ -1,13 +1,14 @@
-import { casos } from "../../lib/store.mjs";
+import { fichas, esIncidente } from "../../lib/store.mjs";
 import { historial } from "../../lib/directorios.mjs";
 import { absolute, ultima } from "../../lib/shared.mjs";
 import { guides } from "../../lib/guias.mjs";
 async function sitemap() {
-  const data = await casos();
+  const data = await fichas();
   return [
     ...[
       "/",
       "/filtraciones",
+      "/incidentes",
       "/estadisticas",
       "/2026",
       "/empresas",
@@ -19,7 +20,7 @@ async function sitemap() {
     ...[
       "/criterios",
       "/derechos",
-      ...new Set(data.filter((c) => c.sector !== "Comunidad").map(historial)),
+      ...new Set(data.filter((c) => !esIncidente(c) && c.sector !== "Comunidad").map(historial)),
       "/guias",
       "/alertas",
       "/conectar",
