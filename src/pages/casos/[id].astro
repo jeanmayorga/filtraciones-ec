@@ -2,6 +2,7 @@
 import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
 import NavegacionFicha from "../../components/NavegacionFicha.astro";
+import AlcanceRegistroCivil from "../../components/AlcanceRegistroCivil.astro";
 import Evidencia from "../../components/Evidencia.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
 import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
@@ -36,6 +37,11 @@ const href = alerta ? "/incidentes" : "/filtraciones";
 const fuentes = new Map(
   c.fuentes.map((f, i) => [f.url, { ...f, numero: i + 1 }]),
 );
+const informeRegistro =
+  c.id === "registro-civil-diciembre-2026" &&
+  c.filtracion === "descartada_por_entidad" &&
+  c.personasAfectadas.total === null &&
+  c.fuentes.find((f) => f.medio === "VECERT Foundation");
 const summary =
   resumenEstados(c) +
   ". Personas afectadas · " +
@@ -110,23 +116,29 @@ const json = schemaGraph([
         <section id="resumen">
           <h2>¿Qué se sabe?</h2>
           <p>{c.resumen}</p>
-          <p>{c.alcance}</p>
+          {informeRegistro ? (
+            <AlcanceRegistroCivil fuente={informeRegistro.url} />
+          ) : (
+            <p>{c.alcance}</p>
+          )}
           <h3 class="scope-title">¿A cuántas personas afecta?</h3>
           <p>{c.personasAfectadas.nota}</p>
         </section>
-        <section>
-          <h2>
-            {doc(c)
-              ? "Datos expuestos"
-              : aclaracion(c)
-                ? "Información mencionada"
-                : "Datos mencionados en la alerta"}
-          </h2>
-          <p>
-            {c.detalle}
-            {/[.!?]$/.test(c.detalle) ? "" : "."}
-          </p>
-        </section>
+        {!informeRegistro && (
+          <section>
+            <h2>
+              {doc(c)
+                ? "Datos expuestos"
+                : aclaracion(c)
+                  ? "Información mencionada"
+                  : "Datos mencionados en la alerta"}
+            </h2>
+            <p>
+              {c.detalle}
+              {/[.!?]$/.test(c.detalle) ? "" : "."}
+            </p>
+          </section>
+        )}
         <div id="comentarios"><Comentarios client:load id={c.id} /></div>
         {c.analisis?.length > 0 && (
           <div id="analisis">
