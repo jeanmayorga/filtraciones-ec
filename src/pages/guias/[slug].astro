@@ -10,7 +10,10 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import "../../styles/guias.css";
 const g = guides.find((x) => x.id === Astro.params.slug);
 if (!g) return Astro.rewrite("/404");
-const related = (await casos()).filter((c) => mencionaDatos(c, g));
+// La guía sigue disponible sin conexión con el registro.
+const related = (await casos().catch(() => [])).filter((c) =>
+  mencionaDatos(c, g),
+);
 const metadata = meta(g.title, g.summary, "/guias/" + g.id);
 ---
 

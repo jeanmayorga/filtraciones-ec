@@ -257,6 +257,51 @@ test("La portada separa la investigación activa de la gravedad", async () => {
     "agencia-nacional-de-transito-ant",
   );
 });
+test("La API responde 503 y el MCP un error JSON-RPC cuando la base no está disponible", async () => {
+  const { GET: lista } = await import("../src/pages/api/casos.js");
+  const { GET: detalle } = await import("../src/pages/api/casos/[id].js");
+  const { POST: mcp } = await import("../src/pages/api/mcp.js");
+  const old = process.env.DATABASE_URL;
+  const fetchReal = global.fetch;
+  try {
+    process.env.DATABASE_URL = "postgresql://u:p@db.invalid/x";
+    global.fetch = async () => {
+      throw Error("sin conexión");
+    };
+    for (const r of [
+      await lista({ request: new Request("https://ejemplo.org/api/casos") }),
+      await lista({
+        request: new Request("https://ejemplo.org/api/casos?formato=csv"),
+      }),
+      await detalle({ params: { id: "cnt-2021" } }),
+    ]) {
+      assert.equal(r.status, 503);
+      assert.equal(r.headers.get("cache-control"), "no-store");
+      assert.equal(r.headers.get("access-control-allow-origin"), "*");
+      assert.ok((await r.json()).error);
+    }
+    const r = await mcp({
+      request: new Request("https://ejemplo.org/api/mcp", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 7,
+          method: "tools/call",
+          params: { name: "buscar_casos" },
+        }),
+      }),
+    });
+    assert.equal(r.status, 200);
+    const { id, error } = await r.json();
+    assert.equal(id, 7);
+    assert.equal(error.code, -32603);
+  } finally {
+    global.fetch = fetchReal;
+    if (old === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = old;
+  }
+});
 test("Las suscripciones admiten solo destinos de proveedores push", async () => {
   const { validSubscription } = await import("../lib/push.mjs");
   const keys = { auth: "A".repeat(22), p256dh: "B".repeat(87) };

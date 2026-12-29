@@ -77,7 +77,13 @@ export async function POST({ request: req }) {
         (a.anio && !/^\d{4}$/.test(a.anio))
       )
         return fail(-32602, "Parámetros inválidos");
-      const rows = filtrar(await casos(), a)
+      let all;
+      try {
+        all = await casos();
+      } catch {
+        return fail(-32603, "El registro no está disponible");
+      }
+      const rows = filtrar(all, a)
         .slice(0, 30)
         .map((c) => ({ ...c, url: absolute("/casos/" + c.id) }));
       return send({ content: [{ type: "text", text: JSON.stringify(rows) }] });

@@ -16,7 +16,8 @@ import { guides, mencionaDatos } from "../../lib/guias.mjs";
 import { casos } from "../../lib/store.mjs";
 import { meta } from "../../lib/seo.mjs";
 import "../styles/guias.css";
-const rows = await casos();
+// Las guías no dependen del registro. Sin conexión se muestran sin el conteo.
+const rows = await casos().catch(() => []);
 const icons = {
   cedula: IdCard,
   "telefono-y-correo": Mail,
