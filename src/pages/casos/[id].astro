@@ -1,6 +1,7 @@
 ---
 import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
+import Evidencia from "../../components/Evidencia.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
 import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
 import Comentarios from "../../components/Comentarios";
@@ -133,6 +134,7 @@ const json = schemaGraph([
             {/[.!?]$/.test(c.detalle) ? "" : "."}
           </p>
         </section>
+        <Evidencia id={c.id} />
         {c.analisis?.length > 0 && (
           <div id="analisis">
             {c.analisis.map((b) => (

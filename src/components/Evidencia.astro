@@ -1,0 +1,85 @@
+---
+import { External } from "./ui";
+
+// Solo capturas revisadas y censuradas antes de entrar en public/.
+const casos = {
+  "novaestrat-2019": {
+    medio: "vpnMentor",
+    url: "https://www.vpnmentor.com/blog/report-ecuador-leak/",
+    fecha: "16 sep 2019",
+    texto: "El informe técnico muestra cómo se organizaban los registros de identidad, créditos y parentesco. Conservamos solo los nombres de los campos.",
+    fotos: [
+      ["identidad", 219, 524, "Campos de cédula, nacimiento, estado civil y domicilio"],
+      ["credito", 191, 487, "Campos de monto financiado, saldo y plazo del crédito"],
+      ["familia", 191, 345, "Campos de identificación de madre, padre y cónyuge"],
+    ],
+  },
+  "registro-civil-2026": {
+    medio: "Primicias",
+    url: "https://www.primicias.ec/ciencia-tecnologia/filtracion-registro-civil-ecuador-fotos-cedula-datos-biometricos-122005/",
+    fecha: "5 may 2026",
+    texto: "Primicias reprodujo esta imagen de un anuncio del 4 de mayo. La imagen no confirma el origen de los archivos. Difuminamos los rostros y el texto.",
+    fotos: [["registro", 400, 225, "Vista difuminada de una cuadrícula de fotografías y una tabla"]],
+  },
+  "cacpe-pastaza-2026": {
+    medio: "CACPE Pastaza",
+    url: "https://es.linkedin.com/posts/cacpe-pastaza-cooperativa-de-ahorro-y-cr%C3%A9dito_cacpe-pastaza-ltda-informa-que-tras-las-activity-7457984047261048832-ZpLV",
+    fecha: "6 may 2026",
+    texto: "La cooperativa negó que los archivos difundidos le pertenecieran. Ocultamos la parte del comunicado que reproducía el anuncio.",
+    fotos: [["cacpe", 800, 571, "Comunicado de CACPE Pastaza que desmiente la atribución de los archivos"]],
+  },
+  "interlab-2026": {
+    medio: "Interlab",
+    url: "https://resultadosgye.interlab.com.ec/comunicado.html",
+    fecha: "dic 2026",
+    texto: "La notificación de Interlab enumera los tipos de datos y documentos que contenían los sistemas afectados.",
+    fotos: [["interlab", 660, 236, "Listado de datos de identificación, contacto, salud, documentos y respaldos"]],
+  },
+  "saludsa-diciembre-2026": {
+    medio: "Saludsa",
+    url: "https://www.saludsa.com/notificacion",
+    fecha: "23 dic 2026",
+    texto: "Saludsa detalla qué información de clientes, beneficiarios y prestadores médicos pudo quedar expuesta.",
+    fotos: [["saludsa", 880, 199, "Listado de datos personales, financieros y de salud en la notificación de Saludsa"]],
+  },
+};
+const evidencia = casos[Astro.props.id];
+---
+{evidencia && (
+  <section id="evidencia">
+    <h2>Evidencia visual</h2>
+    <p>{evidencia.texto}</p>
+    <figure>
+      <div class="capturas">
+        {evidencia.fotos.map(([nombre, width, height, alt]) => (
+          <a href={`/evidencia/${nombre}.png`} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar en otra pestaña. ${alt}`}>
+            <img src={`/evidencia/${nombre}.png`} {width} {height} {alt} loading="lazy" />
+          </a>
+        ))}
+      </div>
+      <figcaption>
+        <External href={evidencia.url}>{evidencia.medio}</External>
+        <span>{evidencia.fecha}</span>
+        <span>Selecciona la imagen para ampliarla</span>
+      </figcaption>
+    </figure>
+  </section>
+)}
+<style>
+  figure { margin: 18px 0 0; }
+  .capturas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    background: #f5f7fa;
+  }
+  .capturas a { cursor: zoom-in; max-width: 100%; }
+  .capturas img { display: block; max-width: 100%; height: auto; }
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; font-size: 13px; }
+  figcaption span:last-child { margin-left: auto; }
+</style>
