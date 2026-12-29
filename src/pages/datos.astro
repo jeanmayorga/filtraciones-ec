@@ -30,6 +30,11 @@ const metadata = meta(
     <section>
       <h2>API pública</h2>
       <p>
+        Usa <code>categoria=incidente</code> para consultar solo los avisos de
+        seguridad. El campo <code>href</code> lleva al aviso o a su ficha.
+        Estos avisos quedan fuera de los totales de filtraciones.
+      </p>
+      <p>
         Consulta por institución o categoría con <code>q</code>. Filtra por
         <code>estado</code> (documentada, sin_confirmar o aclaracion),
         <code>anio</code>, <code>sector</code> y <code>riesgo</code>. No envíes
@@ -57,6 +62,7 @@ const metadata = meta(
       </p>
       {[
         "/api/casos",
+        "/api/casos?categoria=incidente",
         "/api/casos?estado=documentada&anio=2021",
         "/api/casos?incidente=confirmado&filtracion=en_investigacion",
         "/api/casos?q=cedula",

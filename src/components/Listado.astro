@@ -2,7 +2,7 @@
 import Registro from "./Registro";
 import { directorios } from "../../lib/directorios.mjs";
 import { etiqueta } from "../../lib/shared.mjs";
-const { rows, preview = false } = Astro.props;
+const { rows, avisos, preview = false } = Astro.props;
 const data = rows.map(
   ({
     analisis,
@@ -25,4 +25,11 @@ const data = rows.map(
 );
 ---
 
-<Registro client:load {preview} rows={data} counts={directorios(rows).counts} />
+<Registro
+  client:load
+  {avisos}
+  inicial={Astro.url.searchParams.get("categoria") === "incidente"}
+  {preview}
+  rows={data}
+  counts={directorios(rows).counts}
+/>

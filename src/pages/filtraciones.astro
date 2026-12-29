@@ -2,7 +2,8 @@
 import Layout from "../components/Layout.astro";
 import Listado from "../components/Listado.astro";
 import { Crumbs } from "../components/ui";
-import { casos } from "../../lib/store.mjs";
+import { incidentesRegistro } from "../../lib/avisos.mjs";
+import { fichas, esIncidente } from "../../lib/store.mjs";
 import { absolute, ultima } from "../../lib/shared.mjs";
 import { meta, schemaGraph } from "../../lib/seo.mjs";
 
@@ -13,11 +14,14 @@ const metadata = meta(
 );
 const annual = Astro.url.searchParams.get("anio") === "2026";
 const sector = annual && Astro.url.searchParams.get("sector");
-const rows = (await casos(true)).filter(
-  (c) =>
-    !annual ||
-    (c.fecha.startsWith("2026-") && (!sector || sector === c.sector)),
-);
+const todas = await fichas(true);
+const rows = todas
+  .filter((c) => !esIncidente(c))
+  .filter(
+    (c) =>
+      !annual ||
+      (c.fecha.startsWith("2026-") && (!sector || sector === c.sector)),
+  );
 const json = schemaGraph([
   {
     "@type": "ItemList",
@@ -47,7 +51,12 @@ const json = schemaGraph([
         <a href="/filtraciones">Ver todo el registro</a>
       </p>
     )}
-    <Listado rows={rows} />
+    <Listado
+      avisos={incidentesRegistro(todas).filter(
+        (a) => !sector || a.sector === sector,
+      )}
+      rows={rows}
+    />
   </div>
 </Layout>
 

@@ -2,7 +2,8 @@
 import Observatorio from "../components/Observatorio.astro";
 import { abierto, diasEC } from "../../lib/shared.mjs";
 import Layout from "../components/Layout.astro";
-import { casos } from "../../lib/store.mjs";
+import { incidentesRegistro } from "../../lib/avisos.mjs";
+import { fichas, esIncidente } from "../../lib/store.mjs";
 import { meta, schemaGraph } from "../../lib/seo.mjs";
 import {
   absolute,
@@ -15,7 +16,8 @@ import { ArrowRight } from "lucide-react";
 import { Help } from "../components/ui";
 import Listado from "../components/Listado.astro";
 const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
-const rows = await casos(true);
+const todas = await fichas(true);
+const rows = todas.filter(c=>!esIncidente(c));
 const investigaciones = rows.filter(abierto);
 const alertas = investigaciones.filter((c) => c.riesgo === "critico");
 const otrasInvestigaciones = investigaciones.filter(
@@ -78,7 +80,7 @@ const json = schemaGraph([
         ))}
       </section>
     )}
-    <Listado rows={rows} preview />
+    <Listado avisos={incidentesRegistro(todas)} rows={rows} preview />
     <p class="updated">
       Actualizado el {fecha(ultima(rows))} ·
       <a href="/criterios">Cómo verificamos</a>

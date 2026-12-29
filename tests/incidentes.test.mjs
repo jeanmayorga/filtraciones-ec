@@ -13,3 +13,24 @@ test("Las alertas de seguridad conservan su ficha sin sumarse a las filtraciones
   assert.ok(registro.some((c) => c.id === "registro-civil-diciembre-2026"));
   assert.ok(!esIncidente({ ...postal, filtracion: "documentada" }));
 });
+
+test("El filtro de seguridad separa los avisos y exporta enlaces válidos", async () => {
+  const { GET } = await import("../src/pages/api/casos.js");
+  const consulta = (params) =>
+    GET({
+      request: new Request(
+        "https://filtraciones.ec/api/casos?categoria=incidente" + params,
+      ),
+    });
+  const { casos: avisos } = await (await consulta("")).json();
+  assert.equal(avisos.length, 4);
+  assert.ok(avisos.every((a) => a.categoria === "incidente"));
+  assert.equal(
+    (await (await consulta("&q=codigo&riesgo=alto")).json()).total,
+    1,
+  );
+  const csv = await (await consulta("&formato=csv&q=otavalo")).text();
+  assert.match(csv, /Incidente de seguridad/);
+  assert.match(csv, /incidentes#otavalo-2026/);
+  assert.doesNotMatch(csv, /DATA593/);
+});

@@ -2,7 +2,8 @@
 import Layout from "../components/Layout.astro";
 import { Intro, External, More } from "../components/ui";
 import { fecha } from "../../lib/shared.mjs";
-import { fichas, esIncidente } from "../../lib/store.mjs";
+import { gruposIncidentes } from "../../lib/avisos.mjs";
+import { fichas } from "../../lib/store.mjs";
 import { meta } from "../../lib/seo.mjs";
 import { ShieldAlert, Search } from "lucide-react";
 
@@ -12,78 +13,10 @@ const metadata = meta(
   "/incidentes",
 );
 const rows = await fichas();
-const grupos = [
-  {
-    titulo: "Seguridad y disponibilidad",
-    icono: ShieldAlert,
-    avisos: [
-      ...rows.filter(esIncidente).map((c) => ({
-        nombre: c.nombre,
-        dia: c.fecha,
-        tipo: c.incidente.tipo,
-        texto: c.resumen,
-        consejo: c.accion,
-        fuentes: c.fuentes.slice(0, 2),
-        detalle: "/casos/" + c.id,
-      })),
-      {
-        nombre: "DATA593",
-        dia: "2026-12-28",
-        tipo: "Interrupción del servicio",
-        texto:
-          "Usuarios reportaron problemas de acceso a la aplicación. La Dirección Nacional de Registros Públicos informó de intermitencias en la conexión entre sistemas. El aviso no establece una relación con el ataque al Registro Civil.",
-        fuentes: [
-          {
-            medio: "DINARP",
-            url: "https://x.com/DinarpEc/status/2137693655087333419",
-          },
-          {
-            medio: "Usuarios Digitales",
-            url: "https://x.com/usuariosdigital/status/2137706654254977280",
-          },
-        ],
-      },
-    ].sort((a, b) => b.dia.localeCompare(a.dia)),
-  },
-  {
-    titulo: "Posibles exposiciones en revisión",
-    icono: Search,
-    avisos: [
-      {
-        id: "agrocalidad-2026",
-        nombre: "Agrocalidad",
-        dia: "2026-12-28",
-        tipo: "Origen sin verificar",
-        texto:
-          "VECERT reportó una posible filtración de nombres, identificaciones y datos de contacto. Usuarios Digitales difundió ese mismo reporte. Se desconoce si los datos proceden de la entidad y cuántas personas estarían afectadas.",
-        fuentes: [
-          {
-            medio: "VECERT",
-            url: "https://x.com/VECERTRadar/status/2137709118307602605",
-          },
-          {
-            medio: "Usuarios Digitales",
-            url: "https://x.com/usuariosdigital/status/2137725101173035448",
-          },
-        ],
-      },
-      {
-        id: "otavalo-2026",
-        nombre: "Municipio de Otavalo",
-        dia: "2026-12-28",
-        tipo: "Posible acceso sin autorización",
-        texto:
-          "Usuarios Digitales advirtió que un sistema municipal podría permitir consultar datos personales sin iniciar sesión. Falta corroborar el aviso y determinar si alguien accedió a esos datos.",
-        fuentes: [
-          {
-            medio: "Usuarios Digitales",
-            url: "https://x.com/usuariosdigital/status/2137638698447687853",
-          },
-        ],
-      },
-    ].filter((aviso) => !rows.some((c) => c.id === aviso.id)),
-  },
-];
+const grupos = gruposIncidentes(rows);
+const filtro = Astro.url.searchParams.get("tipo");
+
+const actual = grupos.find((g) => g.clave === filtro);
 ---
 
 <Layout {metadata}>
@@ -93,18 +26,41 @@ const grupos = [
     expuesto datos personales.
   </Intro>
   <div class="wrap block">
-    {grupos.map(
-      ({ titulo, icono: Icon, avisos }) =>
+    <nav class="categorias" aria-label="Filtrar por tipo de aviso">
+      <a href="/incidentes" aria-current={!actual ? "page" : undefined}>
+        Todos ({grupos.reduce((total, g) => total + g.avisos.length, 0)})
+      </a>
+      {grupos.map((g) => (
+        <a
+          href={"/incidentes?tipo=" + g.clave}
+          aria-current={actual === g ? "page" : undefined}
+        >
+          {g.titulo} ({g.avisos.length})
+        </a>
+      ))}
+    </nav>
+    {(actual ? [actual] : grupos).map(
+      ({ titulo, clave, avisos }) =>
         avisos.length > 0 && (
           <section>
             <h2>
-              <Icon size={23} aria-hidden="true" />
+              {clave === "seguridad" ? (
+                <ShieldAlert size={23} aria-hidden="true" />
+              ) : (
+                <Search size={23} aria-hidden="true" />
+              )}
               {titulo}
             </h2>
             {avisos.map((aviso) => (
-              <article>
+              <article id={aviso.id}>
                 <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
                 <div>
+                  <a
+                    class="incidentTag"
+                    href="/filtraciones?categoria=incidente"
+                  >
+                    Incidente de seguridad
+                  </a>{" "}
                   <span>{aviso.tipo}</span>
                   <h3>{aviso.nombre}</h3>
                   <p>{aviso.texto}</p>
@@ -132,6 +88,27 @@ const grupos = [
   </div>
 </Layout>
 <style>
+  .categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .categorias a {
+    border-radius: 2rem;
+    border: 1px solid var(--line);
+    padding: 0.4rem 0.85rem;
+    font-weight: 550;
+    font-size: 0.88rem;
+  }
+  .categorias a[aria-current],
+  .categorias a:hover {
+    background: var(--ink);
+    color: var(--light);
+  }
+  article {
+    scroll-margin-top: 5rem;
+  }
   section {
     margin-bottom: 2.5rem;
   }

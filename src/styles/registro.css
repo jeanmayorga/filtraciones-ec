@@ -1112,3 +1112,24 @@ footer {
     justify-content: space-around;
   }
 }
+
+.incidentTag {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  border-radius: 999px;
+  background: #fff0db;
+  color: #8f4207;
+  font-size: .78rem;
+  font-weight: 650;
+  padding: .2em .7em;
+  white-space: nowrap;
+}
+.incidentTag::before {
+  content: "";
+  background: #ed780c;
+  border-radius: 50%;
+  width: .62em;
+  height: .62em;
+}
+a.incidentTag:hover { text-decoration: underline; }

@@ -96,6 +96,7 @@ const json = schemaGraph([
           <Entity nombre={c.nombre} />
 
           <span>{c.sector}</span>
+{alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">Incidente de seguridad</a>}
         </div>
         <h1>{c.nombre}</h1>
         <p>{c.titulo}</p>

@@ -38,8 +38,9 @@ function Select({ label, value, set, options, icon: Icon }) {
     </label>
   );
 }
-export default function Registro({ rows, counts, preview }) {
-  const [expanded, toggle] = useState(false);
+export default function Registro({ rows, counts, preview, avisos, inicial }) {
+  const [seguridad, setSeguridad] = useState(inicial);
+  const [expanded, toggle] = useState(inicial);
   const [q, setQ] = useState(""),
     [filtracion, setStatus] = useState(""),
     [incidente, setIncidente] = useState(""),
@@ -68,7 +69,17 @@ export default function Registro({ rows, counts, preview }) {
     document.addEventListener("keydown", shortcut);
     return () => document.removeEventListener("keydown", shortcut);
   }, []);
+  function categoria(activa) {
+    setSeguridad(activa);
+    setStatus("");
+    setIncidente("");
+    const url = new URL(location.href);
+    if (activa) url.searchParams.set("categoria", "incidente");
+    else url.searchParams.delete("categoria");
+    history.replaceState(history.state, "", url);
+  }
   function clear() {
+    categoria(false);
     setQ("");
     setStatus("");
     setIncidente("");
@@ -76,7 +87,10 @@ export default function Registro({ rows, counts, preview }) {
     setA("");
     setOrder("reciente");
   }
-  const base = filtrar(rows, { q, riesgo, anio, orden, incidente }),
+  const alertas = filtrar(avisos, { q, riesgo, anio, orden });
+  const base = seguridad
+      ? alertas
+      : filtrar(rows, { q, riesgo, anio, orden, incidente }),
     list = base.filter((c) => !filtracion || filtracion === c.filtracion);
   useEffect(() => {
     if (!q.trim()) return;
@@ -89,21 +103,21 @@ export default function Registro({ rows, counts, preview }) {
   function download() {
     window.gtag?.("event", "download_csv");
     const a = document.createElement("a");
-    a.download = "filtraciones-ec.csv";
+    a.download = seguridad ? "incidentes-ec.csv" : "filtraciones-ec.csv";
     a.href = URL.createObjectURL(
       new Blob([csv(list)], { type: "text/csv;charset=utf-8;" }),
     );
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   }
-  const activeCount = [anio, incidente, riesgo, filtracion].filter(
+  const activeCount = [anio, incidente, riesgo, filtracion, seguridad].filter(
     Boolean,
   ).length;
   const visible =
     preview && !q.trim() && !activeCount && orden === "reciente"
       ? list.slice(0, 10)
       : list;
-  const yr = [...new Set(rows.map((c) => c.fecha.slice(0, 4)))]
+  const yr = [...new Set([...rows, ...avisos].map((c) => c.fecha.slice(0, 4)))]
     .sort()
     .reverse();
   const names = rows.reduce(
@@ -162,6 +176,16 @@ export default function Registro({ rows, counts, preview }) {
         </div>
       </div>
       <div id="caseFilters" hidden={!expanded}>
+        <div className="row tabs" role="group" aria-label="Categoría">
+          <button aria-pressed={!seguridad} onClick={() => categoria(false)}>
+            Filtraciones{" "}
+            <span>{filtrar(rows, { q, riesgo, anio }).length}</span>
+          </button>
+          <button aria-pressed={seguridad} onClick={() => categoria(true)}>
+            <b className="incidentTag">Incidente de seguridad</b>{" "}
+            <span>{alertas.length}</span>
+          </button>
+        </div>
         <div className="filters">
           <Select
             label="Todos los años"
@@ -170,17 +194,19 @@ export default function Registro({ rows, counts, preview }) {
             options={yr.map((y) => [y, y])}
             icon={CalendarDays}
           />
-          <Select
-            label="Incidente"
-            value={incidente}
-            set={setIncidente}
-            icon={Shield}
-            options={[
-              ["confirmado", "Confirmado"],
-              ["sin_confirmar", "Sin confirmar"],
-              ["descartado_por_entidad", "Descartado"],
-            ]}
-          />
+          {!seguridad && (
+            <Select
+              label="Incidente"
+              value={incidente}
+              set={setIncidente}
+              icon={Shield}
+              options={[
+                ["confirmado", "Confirmado"],
+                ["sin_confirmar", "Sin confirmar"],
+                ["descartado_por_entidad", "Descartado"],
+              ]}
+            />
+          )}
           <Select
             label="Gravedad potencial"
             value={riesgo}
@@ -189,21 +215,26 @@ export default function Registro({ rows, counts, preview }) {
             icon={SlidersHorizontal}
           />
         </div>
-        <div className="facetTitle">Filtración de datos</div>
+        {!seguridad && <div className="facetTitle">Filtración de datos</div>}
         <div
           className="row tabs"
           role="group"
-          aria-label="Filtrar por estado de la filtración de datos"
+          aria-label={
+            seguridad
+              ? "Ordenar incidentes"
+              : "Filtrar por estado de la filtración de datos"
+          }
         >
-          {tabs.map(([k, n, count]) => (
-            <button
-              key={k}
-              aria-pressed={filtracion === k}
-              onClick={() => setStatus(k)}
-            >
-              {n} <span>{count}</span>
-            </button>
-          ))}
+          {!seguridad &&
+            tabs.map(([k, n, count]) => (
+              <button
+                key={k}
+                aria-pressed={filtracion === k}
+                onClick={() => setStatus(k)}
+              >
+                {n} <span>{count}</span>
+              </button>
+            ))}
           <label className="order">
             <ArrowUpDown size={15} />
             {orden === "nombre"
@@ -260,11 +291,15 @@ export default function Registro({ rows, counts, preview }) {
                 <ArrowUpDown size={13} />
               )}
             </button>
-            <span>Datos mencionados</span>
+            <span>{seguridad ? "Tipo de aviso" : "Datos mencionados"}</span>
             <span>Gravedad potencial</span>
           </div>
           {visible.map((c) => (
-            <a href={"/casos/" + c.id} className="grid item" key={c.id}>
+            <a
+              href={c.href ?? "/casos/" + c.id}
+              className="grid item"
+              key={c.id}
+            >
               <time dateTime={c.fecha}>{fecha(c.fecha)}</time>
               <div className="who">
                 <Entity nombre={c.nombre} />
@@ -277,12 +312,23 @@ export default function Registro({ rows, counts, preview }) {
                 </div>
               </div>
               <div className="details">
-                <span>{c.datos.join(", ")}</span>
-                <div>
-                  <span>{c.incidente.tipo} </span>
-                  <Status c={c} tipo="incidente" /> · Filtración{" "}
-                  <Status c={c} />
-                </div>
+                {seguridad ? (
+                  <>
+                    <span>{c.incidente.tipo}</span>
+                    <div>
+                      <b className="incidentTag">Incidente de seguridad</b>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <span>{c.datos.join(", ")}</span>
+                    <div>
+                      <span>{c.incidente.tipo} </span>
+                      <Status c={c} tipo="incidente" /> · Filtración{" "}
+                      <Status c={c} />
+                    </div>
+                  </>
+                )}
               </div>
               <Risk c={c} />
             </a>
@@ -298,7 +344,7 @@ export default function Registro({ rows, counts, preview }) {
           </button>
         </div>
       )}
-      {preview && (
+      {preview && !seguridad && (
         <div className="allCases">
           <a className="btn primary" href="/filtraciones">
             Ver todas las filtraciones <ArrowRight size={17} />
