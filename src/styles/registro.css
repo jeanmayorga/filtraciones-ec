@@ -1,7 +1,7 @@
 /* Adaptado de midudev/brechas.es. Licencias en public/brechas-LICENSE.txt y public/fonts/OFL.txt */
 @font-face {
   font-family: RegistroSerif;
-  src: url("/fonts/RegistroSerif.woff2") format("woff2");
+  src: url("../assets/RegistroSerif.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }
@@ -15,7 +15,7 @@
 }
 @font-face {
   font-family: RegistroSans;
-  src: url("/fonts/RegistroSans.woff2") format("woff2");
+  src: url("../assets/RegistroSans.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -420,11 +420,6 @@ body:has(#menu[open]) {
 .grave strong > span {
   min-width: 0;
 }
-.grave img {
-  flex-shrink: 0;
-  object-fit: contain;
-  border-radius: 5px;
-}
 .grave .etiquetas {
   vertical-align: -4px;
 }
@@ -599,6 +594,14 @@ body:has(#menu[open]) {
   flex: none;
   object-fit: contain;
   border-radius: 5px;
+}
+.logoEntidad {
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  background-image: url("../assets/entidades.webp");
+  background-size: 100% auto;
+  background-repeat: no-repeat;
 }
 .allCases {
   margin: 24px 0;
@@ -969,7 +972,7 @@ footer {
 .citations a {
   gap: 5px;
 }
-.citations span {
+.citations span:not(.orgLogo) {
   display: grid;
   place-items: center;
   width: 21px;

@@ -1,5 +1,6 @@
 ---
 import { Globe } from "lucide-react";
+import { Logo } from "./ui";
 
 const logos: Record<string, string> = {
   "comunicacion.gob.ec": "fuentes/comunicacion.gob.ec.png",
@@ -33,13 +34,7 @@ const logo = medio === "CACPE Pastaza" ? "cacpe-pastaza.png" : logos[domain];
 ---
 
 {logo ? (
-  <img
-    class="orgLogo"
-    src={"/logos/" + logo}
-    width={size}
-    height={size}
-    alt=""
-  />
+  <Logo archivo={logo} size={size} />
 ) : (
   <Globe size={size} aria-hidden="true" />
 )}

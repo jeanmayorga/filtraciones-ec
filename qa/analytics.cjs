@@ -5,24 +5,25 @@ const { chromium } = require("playwright"),
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME_BIN });
   try {
-    const p = await b.newPage({
+    const ctx = await b.newContext({
       baseURL: "http://127.0.0.1:3417",
       viewport: { width: 320, height: 700 },
     });
-    p.setDefaultTimeout(4500);
+    ctx.setDefaultTimeout(4500);
+    const p = await ctx.newPage();
     const external = [];
     const hits = [];
     const pulses = [];
-    await p.route("**/api/presencia", (route) => {
+    await ctx.route("**/api/presencia", (route) => {
       const req = route.request();
       pulses.push({ body: req.postDataJSON(), ref: req.headers().referer });
       return route.fulfill({ json: { total: 25 } });
     });
-    await p.route(/^https?:\/\/(?!127\.0\.0\.1:3417\/)/, (route) => {
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:3417\/)/, (route) => {
       external.push(route.request().url());
       return route.abort();
     });
-    await p.route("**/api/vista", (route) => {
+    await ctx.route("**/api/vista", (route) => {
       hits.push(route.request().postDataJSON());
       return route.fulfill({ status: 204 });
     });
@@ -33,7 +34,9 @@ const { chromium } = require("playwright"),
         url: "http://127.0.0.1:3417/",
       })),
     );
-    await p.clock.install();
+    const start = new Date("2026-12-29T12:00:00Z");
+    await p.clock.install({ time: start });
+    await p.clock.pauseAt(new Date(start.getTime() + 1000));
     await p.goto("/privacidad?q=private#private", {
       referer: "https://t.co/private",
     });
@@ -57,16 +60,41 @@ const { chromium } = require("playwright"),
       0,
     );
     assert.equal(await p.evaluate(() => typeof window.gtag), "undefined");
+    await p.clock.fastForward(30000);
     await p.reload({ waitUntil: "networkidle" });
     assert.equal(hits.length, 2);
+    const tab = await ctx.newPage();
+    await tab.goto("/criterios", { waitUntil: "networkidle" });
+    assert.equal(hits.length, 3);
+    await p.clock.fastForward(29000);
     assert.equal(pulses.length, 1);
-    const nextPulse = p.waitForRequest("**/api/presencia");
-    await p.clock.fastForward(30000);
+    const nextPulse = ctx.waitForEvent("request", (r) =>
+      r.url().endsWith("/api/presencia"),
+    );
+    await p.clock.fastForward(1000);
     assert.equal((await nextPulse).postDataJSON().id, pulses[0].body.id);
-    assert.equal(hits.length, 2);
-    await p.goto("/editor", { waitUntil: "networkidle" });
-    assert.equal(hits.length, 2);
+    await tab.waitForLoadState("networkidle");
+    await tab.close();
+    assert.equal(hits.length, 3);
+    await p.evaluate(() => {
+      Object.defineProperty(document, "visibilityState", {
+        value: "hidden",
+        configurable: true,
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await p.clock.fastForward(91000);
     assert.equal(pulses.length, 2);
+    const resumed = p.waitForRequest("**/api/presencia");
+    await p.evaluate(() => {
+      delete document.visibilityState;
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    assert.notEqual((await resumed).postDataJSON().id, pulses[0].body.id);
+    await p.clock.resume();
+    await p.goto("/editor", { waitUntil: "networkidle" });
+    assert.equal(hits.length, 3);
+    assert.equal(pulses.length, 3);
     assert.deepEqual(external, []);
     assert.equal(
       (

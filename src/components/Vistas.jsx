@@ -100,7 +100,7 @@ export function Presencia({ action }) {
       }
     }
     refresh();
-    const timer = setInterval(refresh, 30000);
+    const timer = setInterval(refresh, 60000);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       active = false;

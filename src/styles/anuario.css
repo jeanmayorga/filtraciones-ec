@@ -1,13 +1,13 @@
 /* Adaptado de midudev/brechas.es (MIT, public/brechas-LICENSE.txt) */
 @font-face {
   font-family: RegistroSans;
-  src: url(/fonts/RegistroSans.woff2);
+  src: url(../assets/RegistroSans.woff2);
   font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
   font-family: RegistroSerif;
-  src: url(/fonts/RegistroSerif.woff2);
+  src: url(../assets/RegistroSerif.woff2);
   font-weight: 400 600;
   font-display: swap;
 }

@@ -107,6 +107,8 @@ bun run qa/browser.cjs
 
 La prueba usa `http://127.0.0.1:3000` por defecto. Puedes cambiar el destino con `URL` y la ruta del navegador con `CHROME_BIN`. Comprueba interacciones, tamaños de pantalla, accesibilidad, fichas, API y mapa del sitio.
 
+Los logos de entidades se descargan en una sola imagen. Si cambias [la lista de logos](lib/logos.mjs), su orden o alguno de los originales en [public/logos](public/logos/), ejecuta `bun run qa/logos.mjs` con Chromium instalado. Incluye [la imagen regenerada](src/assets/entidades.webp) en el mismo cambio y verifica que cada fila de `/filtraciones` muestre la entidad correcta.
+
 </details>
 
 ## Configuración opcional

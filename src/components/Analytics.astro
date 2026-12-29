@@ -71,16 +71,29 @@ const token =
       const label = total === 1 ? "1 usuario en línea" : total.toLocaleString("es-EC") + " usuarios en línea";
       if (pill.textContent !== label) pill.textContent = label;
     }
-    let session;
+    const interval = 60000;
+    const retry = 20000;
+    let session, timer;
     function pulse() {
+      // Dos pestañas visibles pueden despertar a la vez. Serializar solo la
+      // lectura y reserva del turno, sin esperar la respuesta de la red.
+      if (navigator.locks) navigator.locks.request(key, reserve).catch(reserve);
+      else reserve();
+    }
+    function reserve() {
+      clearTimeout(timer);
       if (document.visibilityState !== "visible") return;
       const now = Date.now();
       try {
-        session = JSON.parse(localStorage.getItem(key)) ?? session;
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (saved && (!session || saved.time >= session.time)) session = saved;
       } catch {}
       const age = now - session?.time;
-      if (age >= 0 && age < 15000 && (!pill || session.total)) {
-        showTotal(session.total);
+      // Al navegar, esperar solo el tiempo restante. El registro caduca a los 90 s.
+      const delay = session?.total ? interval : retry;
+      if (age >= 0 && age < delay) {
+        if (session.total) showTotal(session.total);
+        timer = setTimeout(pulse, delay - age);
         return;
       }
       const id = age >= 0 && age < 90000 ? session.id : crypto.randomUUID();
@@ -88,6 +101,8 @@ const token =
       try {
         localStorage.setItem(key, JSON.stringify(session));
       } catch {}
+      // Si se interrumpe la petición, reintentar antes de que venza la presencia.
+      timer = setTimeout(pulse, retry);
       fetch("/api/presencia", {
         method: "POST",
         credentials: "omit",
@@ -98,25 +113,27 @@ const token =
       })
         .then((response) => response.ok ? response.json() : {})
         .then(({ total }) => {
+          if (session.time !== now || session.id !== id) return;
           showTotal(total);
+          session.total = total;
           try {
             const saved = JSON.parse(localStorage.getItem(key));
             if (saved?.time === now && saved.id === id)
               localStorage.setItem(key, JSON.stringify({ ...saved, total }));
           } catch {}
+          if (total && document.visibilityState === "visible") {
+            clearTimeout(timer);
+            timer = setTimeout(pulse, Math.max(0, now + interval - Date.now()));
+          }
         })
         .catch(() => showTotal(null));
     }
-    let timer;
-    function sync() {
-      clearInterval(timer);
-      if (document.visibilityState !== "visible") return;
-      pulse();
-      timer = setInterval(pulse, 30000);
-    }
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("pagehide", () => clearInterval(timer));
-    window.addEventListener("pageshow", sync);
-    sync();
+    document.addEventListener("visibilitychange", pulse);
+    window.addEventListener("pagehide", () => clearTimeout(timer));
+    window.addEventListener("pageshow", pulse);
+    window.addEventListener("storage", (event) => {
+      if (event.key === key && event.newValue) pulse();
+    });
+    pulse();
   })();
 </script>

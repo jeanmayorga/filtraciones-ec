@@ -323,7 +323,7 @@
   color: #81e7bd;
 }
 [data-theme="oscuro"] .orgLogo {
-  background: white;
+  background-color: white;
 }
 [data-theme="oscuro"] .intro {
   background: #20232a;

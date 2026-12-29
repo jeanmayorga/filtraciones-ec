@@ -28,24 +28,35 @@ import {
   personas,
   gravedad,
 } from "../../lib/shared.mjs";
-// Associate the mark with the organization across all its cases and dates.
-const logos = {
-  "Mercado Mayorista de Ambato": "mercado-mayorista-ambato.png",
-  "Banco de Machala": "banco-de-machala.png",
-  "Universidad Agraria del Ecuador": "universidad-agraria.ico",
-  "Segura EP": "segura-ep.png",
-  "Corporación Nacional de Telecomunicaciones (CNT)": "cnt.ico",
-  "CACPE Pastaza": "cacpe-pastaza.png",
-  "Registro Civil": "registro.png",
-  "Nestlé Ecuador": "nestle.png",
-  IESS: "iess.ico",
-  "Consejo Nacional Electoral (CNE)": "cne.png",
-  Facebook: "facebook.png",
-  WhatsApp: "whatsapp.webp",
-  Interlab: "interlab.png",
-  Saludsa: "saludsa.png",
-  "Comisión Ecuménica de Derechos Humanos (CEDHU)": "cedhu.png",
-};
+import { logos } from "../../lib/logos.mjs";
+
+const archivos = Object.values(logos);
+
+export function Logo({ archivo, size }) {
+  const index = archivos.indexOf(archivo);
+  if (index === -1)
+    return (
+      <img
+        className="orgLogo"
+        src={"/logos/" + archivo}
+        loading="lazy"
+        decoding="async"
+        width={size}
+        height={size}
+        alt=""
+      />
+    );
+  return (
+    <span
+      aria-hidden="true"
+      className="orgLogo logoEntidad"
+      style={{
+        "--size": size + "px",
+        backgroundPositionY: (100 * index) / (archivos.length - 1) + "%",
+      }}
+    />
+  );
+}
 
 // Avoid attributing a customer's logo to its supplier or reusing the
 // national coat of arms for unrelated agencies with identical favicons.
@@ -64,15 +75,7 @@ const icons = {
 };
 export function Entity({ nombre }) {
   if (Object.hasOwn(logos, nombre))
-    return (
-      <img
-        className="orgLogo"
-        src={"/logos/" + logos[nombre]}
-        width="24"
-        height="24"
-        alt=""
-      />
-    );
+    return <Logo archivo={logos[nombre]} size={24} />;
   const RenderIcon = Object.hasOwn(icons, nombre) ? icons[nombre] : Building2;
   return (
     <span aria-hidden="true" className={"entity e-" + entidadSlug(nombre)}>
