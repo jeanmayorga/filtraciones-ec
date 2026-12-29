@@ -52,7 +52,7 @@ const json = schemaGraph([
       </p>
     )}
     <Listado
-      avisos={incidentesRegistro(todas).filter(
+      avisos={(await incidentesRegistro(todas)).filter(
         (a) => !sector || a.sector === sector,
       )}
       rows={rows}

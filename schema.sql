@@ -24,3 +24,16 @@ CREATE TABLE IF NOT EXISTS presencia (
   vence timestamptz NOT NULL
 );
 CREATE INDEX IF NOT EXISTS presencia_vence ON presencia (vence);
+CREATE TABLE IF NOT EXISTS incidentes (
+ id text PRIMARY KEY CHECK (id = aviso->>'id'), aviso jsonb NOT NULL,
+ visible boolean NOT NULL DEFAULT false, version integer NOT NULL DEFAULT 1,
+ actualizado timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS monitor_x (
+ cuenta text PRIMARY KEY, ultima_consulta timestamptz NOT NULL DEFAULT now(),
+ ultimo_id text, estado text NOT NULL, nuevos integer NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS comentarios (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, incidente text NOT NULL, alias text NOT NULL, texto text NOT NULL, creado timestamptz NOT NULL DEFAULT now(), estado text NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente','aprobado','rechazado')), revisado timestamptz
+);
+CREATE INDEX IF NOT EXISTS comentarios_aviso ON comentarios (incidente,estado,creado DESC);

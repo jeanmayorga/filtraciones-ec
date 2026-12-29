@@ -1,4 +1,6 @@
 import {
+  ShieldAlert,
+  MessagesSquare,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -15,6 +17,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { GestionAvisos, Moderacion } from "./Gestion";
 import Vistas, { Presencia } from "./Vistas";
 import { roles } from "../../lib/observatorio.mjs";
 import { useState, useRef, useEffect, useCallback } from "react";
@@ -55,6 +58,8 @@ const template = () => ({
 });
 const sections = [
   ["casos", "Fichas", BookOpen],
+  ["avisos", "Incidentes", ShieldAlert],
+  ["comentarios", "Comentarios", MessagesSquare],
   ["aportes", "Fuentes", Inbox],
   ["monitor", "Monitor", Radio],
   ["vistas", "Estadísticas", ChartColumn],
@@ -118,6 +123,7 @@ function Login({ children, busy, error, enter }) {
 
 export default function Panel({ children }) {
   const [section, select] = useState("casos");
+  const [fuente, setFuente] = useState(null);
   const [query, search] = useState("");
   const [filter, filterBy] = useState("");
   const original = useRef("");
@@ -182,10 +188,13 @@ export default function Panel({ children }) {
               : out.nuevos + " enlaces nuevos en Fuentes.";
         }
       }
-      show(await action({ accion: "leer" }));
+      const next = await action({ accion: "leer" });
+
+      show(next);
       open(null);
       say(message);
       window.scrollTo(0, 0);
+      return true;
     } catch (e) {
       warn(e.message);
     } finally {
@@ -286,6 +295,7 @@ export default function Panel({ children }) {
               key={id}
               aria-current={section === id ? "page" : undefined}
               onClick={() => {
+                setFuente(null);
                 select(id);
                 warn("");
                 say("");
@@ -293,12 +303,27 @@ export default function Panel({ children }) {
             >
               <Icon size={17} />
               {label}
+              {id === "comentarios" && (
+                <span>
+                  {
+                    state.comentarios.filter((c) => c.estado === "pendiente")
+                      .length
+                  }
+                </span>
+              )}
               {id === "aportes" && <span>{state.aportes.length}</span>}
             </button>
           ))}
         </nav>
         {error && <p role="alert">{error}</p>}
         {msg && <p role="status">{msg}</p>}
+        {section === "avisos" && (
+          <GestionAvisos {...{ state, update, busy, start, fuente }} />
+        )}
+
+        {section === "comentarios" && (
+          <Moderacion {...{ state, update, busy }} />
+        )}
         {section === "vistas" && <Vistas action={action} casos={state.casos} />}
         {section === "monitor" && (
           <section>
@@ -317,6 +342,23 @@ export default function Panel({ children }) {
               Se ejecuta a las 07:30 y 14:30 de Ecuador continental. Los enlaces
               pasan por revisión antes de publicar.
             </p>
+            <h3>Seguimiento de X · T3</h3>
+            <p>
+              Revisión diaria a las 08:00 de Ecuador continental. Los resultados
+              se guardan en Fuentes.
+            </p>
+            {!state.monitorX.length && (
+              <p>Sin revisiones registradas todavía.</p>
+            )}
+            {state.monitorX.map((x) => (
+              <p key={x.cuenta}>
+                @{x.cuenta} ·{" "}
+                {new Date(x.ultima_consulta).toLocaleString("es-EC", {
+                  timeZone: "America/Guayaquil",
+                })}{" "}
+                · {x.estado} · {x.nuevos} enlaces nuevos
+              </p>
+            ))}
             <details>
               <summary>Fuentes de consulta manual</summary>
               <p>
@@ -407,6 +449,15 @@ export default function Panel({ children }) {
                     }}
                   >
                     Preparar ficha
+                  </button>
+                  <button
+                    className="btn"
+                    onClick={() => {
+                      setFuente(a);
+                      select("avisos");
+                    }}
+                  >
+                    Preparar incidente
                   </button>
                   <button
                     className="btn"

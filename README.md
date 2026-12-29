@@ -177,3 +177,11 @@ El código de Filtraciones EC se distribuye bajo la [licencia MIT](LICENSE).
 La navegación, la portada, la huella y los estilos adaptan el trabajo de [midudev en brechas.es](https://github.com/midudev/brechas.es/tree/7a4daeb47cda37109e5d737d9a7017900a6ffb73), distribuido bajo [licencia MIT](public/brechas-LICENSE.txt). Brechas México también inspiró el proyecto.
 
 RegistroSerif y RegistroSans se distribuyen bajo la [SIL Open Font License](public/fonts/OFL.txt). Los logotipos de Nestlé y Facebook proceden de brechas.es. Los demás iconos provienen de los sitios oficiales de las organizaciones y se usan para identificarlas. Cada ficha acredita sus fuentes.
+
+### Incidentes y comentarios
+
+Entra en `/admin` o `/editor` con la misma clave de edición. En **Fuentes**, elige **Preparar incidente** para reutilizar un enlace. En **Incidentes** puedes guardar un borrador, publicarlo o volver a ocultarlo. Los avisos breves se guardan en la tabla `incidentes`. Si se publica una ficha con el mismo identificador, el aviso breve deja de aparecer por separado.
+
+Los visitantes comentan con un alias, sin cuenta. En **Comentarios**, revisa el texto y el alias antes de aprobarlos. También puedes retirar un mensaje publicado. El sitio muestra los 50 mensajes aprobados más recientes de cada incidente. El límite de envíos se comparte con los aportes ciudadanos.
+
+La tarea de T3 de las 08:00 de Ecuador continental usa `bun scripts/revisar-x.mjs`. El script consulta publicaciones y respuestas públicas de las últimas 48 horas mediante Nitter. Emite propuestas de SQL con enlaces de X y el estado de cada consulta. La tarea verifica estas propuestas y usa Neon para registrar enlaces únicos en **Fuentes** y la cobertura en **Monitor**. No publica avisos. El proceso requiere que el entorno de T3 pueda ejecutar la tarea y tenga acceso a Neon. El monitor web de Vercel se ejecuta por separado.

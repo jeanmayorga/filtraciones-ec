@@ -7,7 +7,9 @@ export async function GET({ request: req }) {
   if ((p.q || "").length > 100)
     return api({ error: "Consulta demasiado larga" }, 400);
   const seguridad = p.categoria === "incidente";
-  const all = seguridad ? incidentesRegistro(await fichas()) : await casos(),
+  const all = seguridad
+      ? await incidentesRegistro(await fichas())
+      : await casos(),
     items = filtrar(all, p);
   if (p.formato === "csv")
     return new Response(csv(items, p.categoria), {

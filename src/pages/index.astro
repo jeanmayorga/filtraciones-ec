@@ -24,7 +24,8 @@ const alertas = investigaciones.filter((c) => c.riesgo === "critico");
 const otrasInvestigaciones = investigaciones.filter(
   (c) => c.riesgo !== "critico",
 );
-const avisos = incidentesRegistro(todas);
+const avisos = await incidentesRegistro(todas);
+const actualizado = ultima([...rows, ...avisos]);
 const diasDestacados = 30;
 const featured = incidentesRecientes(avisos, diasEC(), diasDestacados);
 import Huella from "../components/Huella.astro";
@@ -40,7 +41,7 @@ const json = schemaGraph([
 ]);
 ---
 
-<Layout {metadata} updated={ultima(rows)}>
+<Layout {metadata} updated={actualizado}>
   <script type="application/ld+json" set:html={json}></script>
   <div class="wrap home">
     <section class="portada">
@@ -75,7 +76,7 @@ const json = schemaGraph([
     )}
     <Listado {avisos} rows={rows} preview />
     <p class="updated">
-      Actualizado el {fecha(ultima(rows))} ·
+      Actualizado el {fecha(actualizado)} ·
       <a href="/criterios">Cómo verificamos</a>
     </p>
     <section class="pulse">

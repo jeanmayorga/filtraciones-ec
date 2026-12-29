@@ -1,7 +1,7 @@
 ---
 import Layout from "../components/Layout.astro";
 import { meta } from "../../lib/seo.mjs";
-import { casos } from "../../lib/store.mjs";
+import { fichas } from "../../lib/store.mjs";
 import { External } from "../components/ui";
 import { spdp } from "../../lib/shared.mjs";
 import Form from "../components/Form";
@@ -10,7 +10,7 @@ const metadata = meta(
   "Envía un enlace a una fuente pública para que el equipo revise un posible incidente en Ecuador.",
   "/reportar",
 );
-const list = (await casos()).map(({ id, nombre, fecha }) => ({
+const list = (await fichas()).map(({ id, nombre, fecha }) => ({
   id,
   nombre,
   fecha,

@@ -1,0 +1,71 @@
+.gestion {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gestion .par {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+.gestion label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 550;
+}
+.gestion :is(input, select, textarea) {
+  border: 1px solid var(--line);
+  background: var(--light);
+  color: var(--ink);
+  border-radius: 0.5rem;
+  padding: 0.7rem;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+}
+.gestion .linea {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+.gestion .linea > div {
+  flex: 1;
+  min-width: 10rem;
+}
+.gestion small {
+  color: var(--muted);
+}
+.gestion > .btn {
+  justify-self: start;
+}
+.comentarios {
+  margin-top: 1rem;
+  max-width: 74ch;
+}
+.comentarios summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-weight: 550;
+  color: var(--ink);
+}
+.comentarios summary::after {
+  content: "+";
+}
+.comentarios[open] summary::after {
+  content: "−";
+}
+.comentarios > .gestion {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}

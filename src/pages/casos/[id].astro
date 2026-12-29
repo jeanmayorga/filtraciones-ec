@@ -3,6 +3,7 @@ import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
 import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
+import Comentarios from "../../components/Comentarios";
 import Layout from "../../components/Layout.astro";
 import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
 import { meta, schemaGraph } from "../../../lib/seo.mjs";
@@ -164,6 +165,7 @@ const json = schemaGraph([
           </div>
         )}
         <Seguimiento {c} {historial} />
+        {alerta && <Comentarios client:visible id={c.id} />}
         <section class="tip" id="acciones">
           <h2>
             <ShieldCheck /> ¿Qué puedes hacer?
