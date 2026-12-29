@@ -1,4 +1,6 @@
 ---
+import TablaAlcance from "../components/TablaAlcance.astro";
+import { avisosBreves } from "../../lib/alcances.mjs";
 import Evidencia from "../components/Evidencia.astro";
 import Comentarios from "../components/Comentarios";
 import Layout from "../components/Layout.astro";
@@ -73,6 +75,9 @@ const actual = grupos.find((g) => g.clave === filtro);
                 </div>
                 <div class="contenido">
                   <p>{aviso.texto}</p>
+                  {avisosBreves[aviso.id] && (
+                    <TablaAlcance filas={avisosBreves[aviso.id]} />
+                  )}
                   {aviso.consejo && (
                     <p class="consejo">
                       <strong>Qué hacer. </strong>

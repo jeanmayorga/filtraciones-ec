@@ -2,6 +2,8 @@
 import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
 import NavegacionFicha from "../../components/NavegacionFicha.astro";
+import TablaAlcance from "../../components/TablaAlcance.astro";
+import { alcanceFicha } from "../../../lib/alcances.mjs";
 import AlcanceRegistroCivil from "../../components/AlcanceRegistroCivil.astro";
 import Evidencia from "../../components/Evidencia.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
@@ -14,11 +16,9 @@ import {
   absolute,
   marca,
   fecha,
-  doc,
   resumenEstados,
   filtraciones,
   personas,
-  aclaracion,
 } from "../../../lib/shared.mjs";
 import { Summary, Crumbs, Entity, More, External } from "../../components/ui";
 import Share from "../../components/Share.astro";
@@ -42,6 +42,7 @@ const informeRegistro =
   c.filtracion === "descartada_por_entidad" &&
   c.personasAfectadas.total === null &&
   c.fuentes.find((f) => f.medio === "VECERT Foundation");
+const alcance = alcanceFicha(c);
 const summary =
   resumenEstados(c) +
   ". Personas afectadas · " +
@@ -117,28 +118,21 @@ const json = schemaGraph([
           <h2>¿Qué se sabe?</h2>
           <p>{c.resumen}</p>
           {informeRegistro ? (
-            <AlcanceRegistroCivil fuente={informeRegistro.url} />
+            <>
+              <AlcanceRegistroCivil fuente={informeRegistro.url} />
+              <h3 class="scope-title">¿A cuántas personas afecta?</h3>
+              <p>{c.personasAfectadas.nota}</p>
+            </>
           ) : (
-            <p>{c.alcance}</p>
+            <div id="alcance">
+              <h3 class="scope-title">
+                {alerta ? "¿Qué alcance tuvo el incidente?" : "¿Qué datos se mencionan y en qué cantidad?"}
+              </h3>
+              <TablaAlcance filas={alcance.filas} fuente={alcance.fuente} />
+              {alcance.contexto && <p>{alcance.contexto}</p>}
+            </div>
           )}
-          <h3 class="scope-title">¿A cuántas personas afecta?</h3>
-          <p>{c.personasAfectadas.nota}</p>
         </section>
-        {!informeRegistro && (
-          <section>
-            <h2>
-              {doc(c)
-                ? "Datos expuestos"
-                : aclaracion(c)
-                  ? "Información mencionada"
-                  : "Datos mencionados en la alerta"}
-            </h2>
-            <p>
-              {c.detalle}
-              {/[.!?]$/.test(c.detalle) ? "" : "."}
-            </p>
-          </section>
-        )}
         <div id="comentarios"><Comentarios client:load id={c.id} /></div>
         {c.analisis?.length > 0 && (
           <div id="analisis">

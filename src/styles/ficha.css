@@ -145,7 +145,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.caseNav ~ .split :is(#resumen, #comentarios, #evidencia, #analisis, #seguimiento, #acciones, #cronologia, #fuentes) {
+.caseNav ~ .split :is(#resumen, #alcance, #comentarios, #evidencia, #analisis, #seguimiento, #acciones, #cronologia, #fuentes) {
   scroll-margin-top: 5rem;
 }
 .evidence {

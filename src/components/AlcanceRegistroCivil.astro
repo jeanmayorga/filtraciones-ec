@@ -1,4 +1,5 @@
 ---
+import TablaAlcance from "./TablaAlcance.astro";
 const { fuente } = Astro.props;
 ---
 
@@ -15,49 +16,18 @@ const { fuente } = Astro.props;
     La tabla muestra cuántos registros habría en las bases de datos. Por sí
     solas, estas cifras no demuestran que alguien los haya copiado.
   </p>
-  <table>
-    <thead>
-      <tr><th scope="col">Tipo de dato</th><th scope="col">Registros descritos</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Huellas dactilares</th>
-        <td>199,4 millones y 265,2 millones históricos</td>
-      </tr>
-      <tr>
-        <th scope="row">Registros faciales</th>
-        <td>20 millones y 26,2 millones históricos</td>
-      </tr>
-      <tr>
-        <th scope="row">Imágenes de firmas</th>
-        <td>20 millones y 26,1 millones históricos</td>
-      </tr>
-      <tr>
-        <th scope="row">Identidad y contacto</th>
-        <td>23,38 millones por categoría. Incluyen cédula, nombres, fecha de nacimiento, teléfono y correo</td>
-      </tr>
-    </tbody>
-  </table>
+  <TablaAlcance
+    columnas={["Tipo de dato", "Registros descritos"]}
+    filas={[
+      ["Huellas dactilares", "199,4 millones y 265,2 millones históricos"],
+      ["Registros faciales", "20 millones y 26,2 millones históricos"],
+      ["Imágenes de firmas", "20 millones y 26,1 millones históricos"],
+      ["Identidad y contacto", "23,38 millones por categoría. Incluyen cédula, nombres, fecha de nacimiento, teléfono y correo"],
+    ]}
+  />
 </div>
 
 <style>
   #alcance { scroll-margin-top: 6rem; }
   a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  table {
-    width: 100%;
-    margin-top: 16px;
-    border-collapse: collapse;
-    font: 14px/1.5 var(--sans);
-    font-variant-numeric: tabular-nums;
-  }
-  th, td {
-    padding: 11px 0;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-    white-space: normal;
-  }
-  th { font-weight: 600; }
-  th:first-child { width: 36%; padding-right: 12px; }
-  thead th { font-size: 13px; color: var(--muted); }
 </style>
