@@ -17,18 +17,25 @@ import {
   Info,
 } from "lucide-react";
 import { Entity, Status, Risk } from "./ui";
-function Select({ label, value, set, options, icon: Icon }) {
+function Select({
+  label,
+  value,
+  set,
+  options,
+  icon: Icon,
+  defaultLabel = label,
+}) {
   return (
     <label className={"select" + (value ? " active" : "")}>
       <Icon size={16} />
-      {options.find((o) => o[0] === value)?.[1] || label}
+      {options.find((o) => o[0] === value)?.[1] || defaultLabel}
       <ChevronDown size={15} />
       <select
         aria-label={label}
         value={value}
         onChange={(e) => set(e.target.value)}
       >
-        <option value="">{label}</option>
+        <option value="">{defaultLabel}</option>
         {options.map(([k, n]) => (
           <option value={k} key={k}>
             {n}
@@ -176,17 +183,17 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
         </div>
       </div>
       <div id="caseFilters" hidden={!expanded}>
-        <div className="row tabs" role="group" aria-label="Categoría">
-          <button aria-pressed={!seguridad} onClick={() => categoria(false)}>
-            Filtraciones{" "}
-            <span>{filtrar(rows, { q, riesgo, anio }).length}</span>
-          </button>
-          <button aria-pressed={seguridad} onClick={() => categoria(true)}>
-            <b className="incidentTag">Incidente de seguridad</b>{" "}
-            <span>{alertas.length}</span>
-          </button>
-        </div>
         <div className="filters">
+          <Select
+            label="Categoría"
+            value={seguridad ? "incidente" : ""}
+            set={(value) => categoria(value === "incidente")}
+            icon={SlidersHorizontal}
+            options={[
+              ["incidente", "Incidente de seguridad (" + alertas.length + ")"],
+            ]}
+            defaultLabel="Filtraciones"
+          />
           <Select
             label="Todos los años"
             value={anio}

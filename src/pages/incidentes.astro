@@ -26,19 +26,19 @@ const actual = grupos.find((g) => g.clave === filtro);
     expuesto datos personales.
   </Intro>
   <div class="wrap block">
-    <nav class="categorias" aria-label="Filtrar por tipo de aviso">
-      <a href="/incidentes" aria-current={!actual ? "page" : undefined}>
-        Todos ({grupos.reduce((total, g) => total + g.avisos.length, 0)})
-      </a>
-      {grupos.map((g) => (
-        <a
-          href={"/incidentes?tipo=" + g.clave}
-          aria-current={actual === g ? "page" : undefined}
-        >
-          {g.titulo} ({g.avisos.length})
-        </a>
-      ))}
-    </nav>
+    <label class="tipoAviso">
+      Tipo de aviso
+      <select onchange="location.assign(this.value)">
+        <option value="/incidentes" selected={!actual}>
+          Todos ({grupos.reduce((total, g) => total + g.avisos.length, 0)})
+        </option>
+        {grupos.map((g) => (
+          <option value={"/incidentes?tipo=" + g.clave} selected={actual === g}>
+            {g.titulo} ({g.avisos.length})
+          </option>
+        ))}
+      </select>
+    </label>
     {(actual ? [actual] : grupos).map(
       ({ titulo, clave, avisos }) =>
         avisos.length > 0 && (
@@ -88,23 +88,22 @@ const actual = grupos.find((g) => g.clave === filtro);
   </div>
 </Layout>
 <style>
-  .categorias {
+  .tipoAviso {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
     margin-bottom: 2rem;
   }
-  .categorias a {
-    border-radius: 2rem;
+  .tipoAviso select {
+    max-width: 100%;
+    padding: 0.55rem 0.75rem;
+    color: var(--ink);
+    background: var(--light);
     border: 1px solid var(--line);
-    padding: 0.4rem 0.85rem;
-    font-weight: 550;
-    font-size: 0.88rem;
-  }
-  .categorias a[aria-current],
-  .categorias a:hover {
-    background: var(--ink);
-    color: var(--light);
+    border-radius: 8px;
   }
   article {
     scroll-margin-top: 5rem;

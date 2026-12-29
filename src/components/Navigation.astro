@@ -84,6 +84,7 @@ const path = incidentes.some((c) => Astro.url.pathname === "/casos/" + c.id)
         >
           <Icon size={19} strokeWidth={1.6} />
           {label}
+          {href === "/incidentes" && <span class="newBadge">Nuevo</span>}
         </a>
       ))}
     </div>

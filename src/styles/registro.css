@@ -1133,3 +1133,24 @@ footer {
   height: .62em;
 }
 a.incidentTag:hover { text-decoration: underline; }
+
+.lateral nav a[href="/incidentes"] {
+  padding-right: 3px;
+  font-size: 14px;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.newBadge {
+  margin-left: -6px;
+  letter-spacing: normal;
+  border-radius: 6px;
+  padding: 3px 5px;
+  background: #ffebd4;
+  color: #8a3d04;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+#caseFilters .filters {
+  flex-wrap: wrap;
+}
