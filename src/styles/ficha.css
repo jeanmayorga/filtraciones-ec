@@ -135,30 +135,18 @@
   height: 44px;
   width: 44px;
 }
-.caseNav,
 .citations,
 .citations a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
 }
-.caseNav {
-  gap: 12px 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 550;
-}
-.caseNav a:hover,
 .citations a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-#analisis,
-#acciones,
-#cronologia,
-#fuentes {
-  scroll-margin-top: 24px;
+.caseNav ~ .split :is(#resumen, #comentarios, #evidencia, #analisis, #seguimiento, #acciones, #cronologia, #fuentes) {
+  scroll-margin-top: 5rem;
 }
 .evidence {
   border-top: 1px solid var(--line);

@@ -1,0 +1,119 @@
+---
+import evidencia from "../../lib/evidencia.json";
+const { c } = Astro.props;
+---
+
+<nav class="caseNav" aria-label="Contenido de la ficha">
+  <a href="#resumen">Resumen</a>
+  <a href="#comentarios">Comentar</a>
+  {Object.hasOwn(evidencia, c.id) && <a href="#evidencia">Evidencia</a>}
+  {c.analisis?.length > 0 && <a href="#analisis">Análisis</a>}
+  <a href="#seguimiento">Seguimiento</a>
+  <a href="#acciones">Qué hacer</a>
+  {c.cronologia.length > 0 && <a href="#cronologia">Cronología</a>}
+  <a href="#fuentes">Fuentes ({c.fuentes.length})</a>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".caseNav")!;
+  const secciones = [...nav.querySelectorAll("a")].map((link) => ({
+    link,
+    destino: document.getElementById(link.hash.slice(1))!,
+  }));
+  const columnas = matchMedia("(min-width: 801px)");
+  let activa: HTMLAnchorElement | undefined;
+
+  function actualizar() {
+    const limite = nav.offsetHeight + 32;
+    let actual = secciones[0].link;
+    for (const { link, destino } of secciones) {
+      const y = destino.getBoundingClientRect().top;
+      // En escritorio las fuentes están al costado del resumen.
+      if (link.hash === "#fuentes" && columnas.matches) {
+        if (location.hash === link.hash && y > 0 && y <= limite) actual = link;
+      } else if (y <= limite) actual = link;
+    }
+    if (actual === activa) return;
+    activa?.removeAttribute("aria-current");
+    activa = actual;
+    activa.setAttribute("aria-current", "location");
+    nav.scrollLeft =
+      activa.offsetLeft - (nav.clientWidth - activa.offsetWidth) / 2;
+  }
+  actualizar();
+  window.addEventListener("scroll", actualizar, { passive: true });
+  window.addEventListener("hashchange", actualizar);
+  window.addEventListener("resize", actualizar);
+  new ResizeObserver(actualizar).observe(nav.closest("article")!);
+</script>
+
+<style>
+  .caseNav {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    gap: 8px;
+    padding: 12px 0;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-padding-inline: 6px;
+  }
+  .caseNav a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--light);
+    font-size: 14px;
+    font-weight: 550;
+    white-space: nowrap;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+  .caseNav a:hover {
+    border-color: var(--muted);
+  }
+  .caseNav a[aria-current] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--light);
+  }
+  .caseNav a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: -3px;
+  }
+  @media (min-width: 761px) and (max-width: 960px) {
+    .caseNav {
+      gap: 5px;
+    }
+    .caseNav a {
+      font-size: 13px;
+      padding: 0 10px;
+    }
+  }
+  @media (max-width: 760px) {
+    .caseNav {
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 10px var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    .caseNav a {
+      min-height: 42px;
+      padding: 0 14px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .caseNav {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

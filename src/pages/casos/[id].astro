@@ -1,6 +1,7 @@
 ---
 import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
+import NavegacionFicha from "../../components/NavegacionFicha.astro";
 import Evidencia from "../../components/Evidencia.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
 import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
@@ -103,19 +104,10 @@ const json = schemaGraph([
       <Share />
     </div>
     <Summary c={c} />
-    {c.analisis?.length > 0 && (
-      <nav class="caseNav" aria-label="Contenido de la ficha">
-        <a href="#comentarios">Comentar</a>
-        <a href="#analisis">Análisis</a>
-        <a href="#seguimiento">Seguimiento</a>
-        <a href="#acciones">Qué hacer</a>
-        {c.cronologia.length > 0 && <a href="#cronologia">Cronología</a>}
-        <a href="#fuentes">Fuentes ({c.fuentes.length})</a>
-      </nav>
-    )}
+    <NavegacionFicha {c} />
     <div class="split">
       <div class="article">
-        <section>
+        <section id="resumen">
           <h2>¿Qué se sabe?</h2>
           <p>{c.resumen}</p>
           <p>{c.alcance}</p>
