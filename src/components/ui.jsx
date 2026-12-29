@@ -28,7 +28,7 @@ import {
   personas,
   gravedad,
 } from "../../lib/shared.mjs";
-import { logos } from "../../lib/logos.mjs";
+import { logos, logosIncidentes } from "../../lib/logos.mjs";
 
 const archivos = Object.values(logos);
 
@@ -73,9 +73,11 @@ const icons = {
   "Lista colaborativa": Table2,
   Novaestrat: Database,
 };
-export function Entity({ nombre }) {
+export function Entity({ nombre, size = 24 }) {
+  if (Object.hasOwn(logosIncidentes, nombre))
+    return <Logo archivo={logosIncidentes[nombre]} size={size} />;
   if (Object.hasOwn(logos, nombre))
-    return <Logo archivo={logos[nombre]} size={24} />;
+    return <Logo archivo={logos[nombre]} size={size} />;
   const RenderIcon = Object.hasOwn(icons, nombre) ? icons[nombre] : Building2;
   return (
     <span aria-hidden="true" className={"entity e-" + entidadSlug(nombre)}>

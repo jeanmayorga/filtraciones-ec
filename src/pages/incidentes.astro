@@ -1,6 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
-import { Intro, External, More } from "../components/ui";
+import { Entity, Intro, External, More } from "../components/ui";
 import { fecha } from "../../lib/shared.mjs";
 import { gruposIncidentes } from "../../lib/avisos.mjs";
 import { fichas } from "../../lib/store.mjs";
@@ -53,16 +53,23 @@ const actual = grupos.find((g) => g.clave === filtro);
             </h2>
             {avisos.map((aviso) => (
               <article id={aviso.id}>
-                <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
-                <div>
-                  <a
-                    class="incidentTag"
-                    href="/filtraciones?categoria=incidente"
-                  >
-                    Incidente de seguridad
-                  </a>{" "}
-                  <span>{aviso.tipo}</span>
-                  <h3>{aviso.nombre}</h3>
+                <div class="cabecera">
+                  <Entity nombre={aviso.nombre} size={56} />
+                  <div>
+                    <h3>{aviso.nombre}</h3>
+                    <div class="etiquetas">
+                      <a
+                        class="incidentTag"
+                        href="/filtraciones?categoria=incidente"
+                      >
+                        Incidente de seguridad
+                      </a>
+                      <span>{aviso.tipo}</span>
+                    </div>
+                  </div>
+                  <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
+                </div>
+                <div class="contenido">
                   <p>{aviso.texto}</p>
                   {aviso.consejo && (
                     <p class="consejo">
@@ -125,24 +132,43 @@ const actual = grupos.find((g) => g.clave === filtro);
     flex-shrink: 0;
   }
   article {
-    display: grid;
-    grid-template-columns: 8rem 1fr;
-    gap: 1.5rem;
     border-top: 1px solid var(--line);
-    padding: 1.5rem 0;
+    padding: 1.6rem 0;
+  }
+  .cabecera {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  .cabecera :global(.orgLogo) {
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
   }
   time,
-  span {
+  .etiquetas span {
     font-size: 0.86rem;
-    font-weight: 600;
     color: var(--muted);
   }
-  span {
-    color: var(--amber);
+  time {
+    align-self: start;
+    padding-top: 0.25rem;
   }
   h3 {
-    font-size: 1.3rem;
-    margin: 0.22rem 0 0.5rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin-bottom: 0.45rem;
+  }
+  .contenido {
+    margin: 1rem 0 0 calc(56px + 1rem);
+    max-width: 74ch;
   }
   p {
     max-width: 72ch;
@@ -160,9 +186,35 @@ const actual = grupos.find((g) => g.clave === filtro);
     gap: 0.75rem 1.25rem;
   }
   @media (max-width: 640px) {
-    article {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
+    .cabecera {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 0.25rem 0.8rem;
+    }
+    .cabecera :global(.orgLogo) {
+      height: 48px;
+      width: 48px;
+      grid-row: 1 / 3;
+    }
+    .cabecera > div {
+      display: contents;
+    }
+    h3 {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      font-size: 1.18rem;
+    }
+    time {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 0;
+    }
+    .etiquetas {
+      grid-column: 1 / -1;
+      margin-top: 0.7rem;
+    }
+    .contenido {
+      margin: 0.75rem 0 0;
     }
   }
 </style>
