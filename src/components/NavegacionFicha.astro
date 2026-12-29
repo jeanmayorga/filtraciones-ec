@@ -5,8 +5,8 @@ const { c } = Astro.props;
 
 <nav class="caseNav" aria-label="Contenido de la ficha">
   <a href="#resumen">Resumen</a>
-  <a href="#comentarios">Comentar</a>
   {Object.hasOwn(evidencia, c.id) && <a href="#evidencia">Evidencia</a>}
+  <a href="#comentarios">Comentar</a>
   {c.analisis?.length > 0 && <a href="#analisis">Análisis</a>}
   <a href="#seguimiento">Seguimiento</a>
   <a href="#acciones">Qué hacer</a>
@@ -28,9 +28,12 @@ const { c } = Astro.props;
     let actual = secciones[0].link;
     for (const { link, destino } of secciones) {
       const y = destino.getBoundingClientRect().top;
-      // En escritorio las fuentes están al costado del resumen.
-      if (link.hash === "#fuentes" && columnas.matches) {
-        if (location.hash === link.hash && y > 0 && y <= limite) actual = link;
+      // En dos columnas solo activamos la sección lateral si se eligió su enlace.
+      if (columnas.matches && destino.closest("aside")) {
+        if (location.hash === link.hash && y > 0 && y <= limite) {
+          actual = link;
+          break;
+        }
       } else if (y <= limite) actual = link;
     }
     if (actual === activa) return;

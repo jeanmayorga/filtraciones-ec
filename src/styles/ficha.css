@@ -211,3 +211,19 @@
     font-size: 14px;
   }
 }
+
+@media (max-width: 800px) {
+  .split:has(#evidencia) {
+    display: flex;
+    flex-direction: column;
+  }
+  .split:has(#evidencia) > :is(.article, .aside) {
+    display: contents;
+  }
+  .split #resumen {
+    order: -2;
+  }
+  .split #evidencia {
+    order: -1;
+  }
+}

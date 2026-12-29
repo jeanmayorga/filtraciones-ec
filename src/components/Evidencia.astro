@@ -22,7 +22,20 @@ const Titulo = compacto ? "h4" : "h2";
     id={compacto ? "evidencia-" + id : "evidencia"}
     class:list={["galeria", { compacto }]}
   >
-    <Titulo>Evidencia visual</Titulo>
+    <div class="encabezado">
+      <Titulo>Evidencia visual</Titulo>
+      {fotos.length > 1 && (
+        <div class="pasos" hidden>
+          <button data-paso="-1" aria-label="Imagen anterior">
+            <ChevronLeft size={17} />
+          </button>
+          <output aria-live="polite">1 / {fotos.length}</output>
+          <button data-paso="1" aria-label="Imagen siguiente">
+            <ChevronRight size={17} />
+          </button>
+        </div>
+      )}
+    </div>
     <div class="fotos">
       {fotos.map((foto) => (
         <figure>
@@ -39,7 +52,7 @@ const Titulo = compacto ? "h4" : "h2";
               loading="lazy"
             />
             <span>
-              <Expand size={15} /> Ampliar
+              <Expand size={16} />
             </span>
           </a>
           <figcaption>
@@ -59,6 +72,23 @@ const Titulo = compacto ? "h4" : "h2";
         </figure>
       ))}
     </div>
+    {fotos.length > 1 && (
+      <div class="miniaturas" hidden>
+        {fotos.map((foto, i) => (
+          <button
+            aria-label={`Ver imagen ${i + 1}. ${foto.tipo}, ${foto.medio}`}
+          >
+            <img
+              src={"/evidencia/" + foto.archivo}
+              width="58"
+              height="44"
+              alt=""
+              loading="lazy"
+            />
+          </button>
+        ))}
+      </div>
+    )}
     <dialog aria-label="Evidencia visual">
       <div class="barra">
         {fotos.length > 1 && (
@@ -90,7 +120,55 @@ const Titulo = compacto ? "h4" : "h2";
     const enlaces = [...galeria.querySelectorAll<HTMLAnchorElement>(".vista")];
     const visor = dialog.querySelector<HTMLElement>(".visor")!;
     const zoom = dialog.querySelector<HTMLButtonElement>(".zoom")!;
+    const fichas = [
+      ...galeria.querySelectorAll<HTMLElement>(".fotos > figure"),
+    ];
+    const miniaturas = [
+      ...galeria.querySelectorAll<HTMLButtonElement>(".miniaturas button"),
+    ];
+    const pasos = galeria.querySelector<HTMLElement>(".pasos");
     let actual = 0;
+    function seleccionar(i: number) {
+      actual = (i + enlaces.length) % enlaces.length;
+      fichas.forEach((f, n) => (f.hidden = n !== actual));
+      miniaturas.forEach((boton, n) =>
+        boton.setAttribute("aria-pressed", String(n === actual)),
+      );
+      if (pasos)
+        pasos.querySelector("output")!.textContent =
+          actual + 1 + " / " + enlaces.length;
+    }
+    if (pasos) {
+      seleccionar(0);
+      for (const zona of galeria.querySelectorAll<HTMLElement>(
+        ".vista, .visor",
+      )) {
+        let inicio: Touch | undefined;
+        zona.ontouchstart = (e) => {
+          inicio = e.touches.length === 1 ? e.touches[0] : undefined;
+        };
+        zona.ontouchend = (e) => {
+          if (!inicio || (dialog.open && visor.classList.contains("grande")))
+            return;
+          const dx = e.changedTouches[0].clientX - inicio.clientX;
+          const dy = e.changedTouches[0].clientY - inicio.clientY;
+          inicio = undefined;
+          if (Math.abs(dx) < 42 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+          const siguiente = actual + (dx < 0 ? 1 : -1);
+          if (dialog.open) mostrar(siguiente);
+          else seleccionar(siguiente);
+        };
+      }
+      pasos.hidden = false;
+      galeria.querySelector<HTMLElement>(".miniaturas")!.hidden = false;
+      miniaturas.forEach((boton, i) => (boton.onclick = () => seleccionar(i)));
+      for (const boton of pasos.querySelectorAll("button")) {
+        boton.onclick = () => seleccionar(actual + Number(boton.dataset.paso));
+      }
+    }
+    dialog.onclose = () => {
+      enlaces[actual].focus({ preventScroll: true });
+    };
     function acercar(activo: boolean) {
       visor.classList.toggle("grande", activo);
       zoom.setAttribute("aria-pressed", String(activo));
@@ -98,7 +176,7 @@ const Titulo = compacto ? "h4" : "h2";
       visor.scrollTo(0, 0);
     }
     function mostrar(i: number) {
-      actual = (i + enlaces.length) % enlaces.length;
+      seleccionar(i);
       const enlace = enlaces[actual];
       const img = enlace.querySelector("img")!.cloneNode() as HTMLImageElement;
       img.loading = "eager";
@@ -140,84 +218,114 @@ const Titulo = compacto ? "h4" : "h2";
   }
 </script>
 <style>
-  .galeria {
-    scroll-margin-top: 6rem;
-  }
   .compacto {
     margin-top: 1.2rem;
   }
-  h4 {
-    margin: 0;
-    font-size: 1rem;
-  }
-  .fotos {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
-    margin-top: 14px;
-  }
-  .fotos > figure {
-    display: flex;
-    flex-direction: column;
+  .galeria {
+    scroll-margin-top: 6rem;
     min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
+    container-type: inline-size;
   }
-  .vista {
-    display: grid;
-    place-items: center;
-    background: var(--light);
-    cursor: zoom-in;
-    padding: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-  .vista:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: -3px;
-  }
-  .vista img {
-    display: block;
-    width: 100%;
-    height: 264px;
-    object-fit: contain;
-  }
-  .fotos > figure:only-child img {
-    height: auto;
-    max-height: 340px;
-  }
-  .vista span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: #101c37ed;
-    color: white;
-    font: 600 13px/1.4 system-ui;
-  }
-  figcaption {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 6px;
-    padding: 14px 16px;
-    font: 15px/1.5 system-ui;
-    color: var(--ink);
-  }
-  strong {
-    font-size: 13px;
-    color: var(--muted);
-  }
+  .encabezado,
+  .pasos:not([hidden]),
   .fuente {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
+  }
+  .encabezado {
+    margin-bottom: 12px;
+  }
+  .encabezado h2 {
+    font-size: 22px;
+  }
+  h4 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .pasos button,
+  .vista span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--ink);
+  }
+  .pasos button:hover {
+    border-color: var(--muted);
+  }
+  .pasos output {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .vista {
+    position: relative;
+    display: block;
+    background: var(--light);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .vista img {
+    display: block;
+    width: 100%;
+    height: clamp(215px, 76cqi, 330px);
+    object-fit: contain;
+  }
+  figure:only-child .vista img {
+    height: auto;
+    max-height: 340px;
+  }
+  .vista span {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: #151519cc;
+    color: white;
+    border: none;
+  }
+  .miniaturas:not([hidden]) {
+    display: flex;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .miniaturas button {
+    flex: 0 1 64px;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .miniaturas button[aria-pressed="true"] {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .miniaturas img {
+    display: block;
+    width: 100%;
+    height: 42px;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: top;
+  }
+  figcaption {
+    display: grid;
+    gap: 6px;
+    padding-top: 12px;
+    font: 14px/1.5 var(--sans);
+    color: var(--ink);
+  }
+  strong {
+    font-weight: 650;
+  }
+  .fuente {
     flex-wrap: wrap;
-    margin-top: auto;
-    padding-top: 6px;
     font-size: 13px;
     color: var(--muted);
   }
@@ -227,6 +335,14 @@ const Titulo = compacto ? "h4" : "h2";
     align-items: center;
     color: var(--blue);
     font-weight: 600;
+  }
+  .pie figcaption {
+    padding: 14px 16px;
+  }
+  @container (max-width: 320px) {
+    .encabezado h2 {
+      font-size: 19px;
+    }
   }
   dialog {
     border: 0;
@@ -270,6 +386,10 @@ const Titulo = compacto ? "h4" : "h2";
     margin-left: auto;
     padding-inline: 12px;
   }
+  .vista,
+  .visor:not(.grande) {
+    touch-action: pan-y pinch-zoom;
+  }
   .visor {
     overflow: auto;
     background: #111b2b;
@@ -288,11 +408,5 @@ const Titulo = compacto ? "h4" : "h2";
   .pie {
     max-height: 30dvh;
     overflow: auto;
-  }
-  @media (max-width: 560px) {
-    .vista img {
-      height: auto;
-      max-height: 350px;
-    }
   }
 </style>

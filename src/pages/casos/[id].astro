@@ -128,7 +128,6 @@ const json = schemaGraph([
           </p>
         </section>
         <div id="comentarios"><Comentarios client:load id={c.id} /></div>
-        <Evidencia id={c.id} />
         {c.analisis?.length > 0 && (
           <div id="analisis">
             {c.analisis.map((b) => (
@@ -194,6 +193,7 @@ const json = schemaGraph([
         )}
       </div>
       <aside class="aside">
+        <Evidencia id={c.id} />
         <div class="panel">
           <h3>Sobre este caso</h3>
           <div class="kv">
