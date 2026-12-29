@@ -1,6 +1,6 @@
 import Explore from "./Explore";
 import { useEffect, useState, useRef } from "react";
-import { filtrar, fecha, csv, gravedad } from "../../lib/shared.mjs";
+import { filtrar, fecha, csv, gravedad, incidentes } from "../../lib/shared.mjs";
 import {
   Search,
   ArrowRight,
@@ -17,6 +17,14 @@ import {
   Info,
 } from "lucide-react";
 import { Entity, Status, Risk } from "./ui";
+const ordenes = {
+  reciente: "Más recientes",
+  anterior: "Más antiguos",
+  nombre: "Nombre A–Z",
+  mayor: "Mayor gravedad",
+  menor: "Menor gravedad",
+};
+
 function Select({
   label,
   value,
@@ -120,10 +128,6 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
   const yr = [...new Set([...rows, ...avisos].map((c) => c.fecha.slice(0, 4)))]
     .sort()
     .reverse();
-  const names = rows.reduce(
-    (map, c) => map.set(c.nombre, (map.get(c.nombre) || 0) + 1),
-    new Map(),
-  );
   const tabs = [
     ["", "Todas"],
     ["documentada", "Documentadas"],
@@ -237,19 +241,15 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
             ))}
           <label className="order">
             <ArrowUpDown size={15} />
-            {orden === "nombre"
-              ? "Nombre A–Z"
-              : orden === "reciente"
-                ? "Más recientes"
-                : "Más antiguos"}
+            {ordenes[orden]}
             <select
               aria-label="Orden"
               value={orden}
               onChange={(e) => setOrder(e.target.value)}
             >
-              <option value="reciente">Más recientes</option>
-              <option value="anterior">Más antiguos</option>
-              <option value="nombre">Nombre A–Z</option>
+              {Object.entries(ordenes).map(([value, label]) => (
+                <option value={value} key={value}>{label}</option>
+              ))}
             </select>
           </label>
         </div>
@@ -265,9 +265,10 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
         {list.length === 1 ? "1 resultado" : list.length + " resultados"}
       </div>
       {list.length ? (
-        <div className="caseList">
+        <div className={seguridad ? "caseList avisos" : "caseList"}>
           <div className="grid head">
             <button
+              aria-pressed={orden === "reciente" || orden === "anterior"}
               onClick={() =>
                 setOrder(orden === "reciente" ? "anterior" : "reciente")
               }
@@ -275,11 +276,14 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
               Fecha{" "}
               {orden === "anterior" ? (
                 <ArrowUp size={15} />
-              ) : (
+              ) : orden === "reciente" ? (
                 <ArrowDown size={15} />
+              ) : (
+                <ArrowUpDown size={13} />
               )}
             </button>
             <button
+              aria-pressed={orden === "nombre"}
               onClick={() =>
                 setOrder(orden === "nombre" ? "reciente" : "nombre")
               }
@@ -292,7 +296,15 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
               )}
             </button>
             <span>{seguridad ? "Tipo de aviso" : "Datos mencionados"}</span>
-            <span>Gravedad potencial</span>
+            {!seguridad && <span>Filtración</span>}
+            <button
+              aria-pressed={orden === "mayor" || orden === "menor"}
+              onClick={() => setOrder(orden === "mayor" ? "menor" : "mayor")}
+            >
+              Gravedad potencial
+              {orden === "mayor" ? <ArrowDown size={15} /> :
+                orden === "menor" ? <ArrowUp size={15} /> : <ArrowUpDown size={13} />}
+            </button>
           </div>
           {visible.map((c) => (
             <a
@@ -300,15 +312,15 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
               className="grid item"
               key={c.id}
             >
-              <time dateTime={c.fecha}>{fecha(c.fecha)}</time>
+              <div className="caseDate">
+                <time dateTime={c.fecha}>{fecha(c.fecha)}</time>
+                <span className="flagUpdate" data-update={c.id}>{c.distintivo}</span>
+              </div>
               <div className="who">
-                <Entity nombre={c.nombre} />
+                <Entity nombre={c.nombre} size={30} />
                 <div>
                   <strong>{c.nombre}</strong>
-                  <span className="flagUpdate" data-update={c.id}>
-                    {c.distintivo}
-                  </span>
-                  <small>{names.get(c.nombre) > 1 ? c.titulo : c.sector}</small>
+                  <small>{c.sector}</small>
                 </div>
               </div>
               <div className="details">
@@ -323,14 +335,21 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
                   <>
                     <span>{c.datos.join(", ")}</span>
                     <div>
-                      <span>{c.incidente.tipo} </span>
-                      <Status c={c} tipo="incidente" /> · Filtración{" "}
-                      <Status c={c} />
+                      {c.incidente.tipo} · Incidente {incidentes[c.incidente.estado].toLowerCase()}
                     </div>
                   </>
                 )}
               </div>
-              <Risk c={c} />
+              {!seguridad && (
+                <div className="caseStatus">
+                  <span className="mobileLabel">Filtración</span>
+                  <Status c={c} />
+                </div>
+              )}
+              <div className="caseRisk">
+                <span className="mobileLabel">Gravedad potencial</span>
+                <Risk c={c} />
+              </div>
             </a>
           ))}
         </div>

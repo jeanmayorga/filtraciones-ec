@@ -126,7 +126,8 @@
   gap: 6px;
   min-height: 40px;
 }
-.head button:first-child {
+.orgList .head button:first-child,
+.caseList .head button[aria-pressed="true"] {
   color: var(--ink);
 }
 .item {
@@ -159,22 +160,88 @@
   font-size: 12px;
   margin-top: 3px;
 }
-.details .status {
-  display: inline;
-  background: none;
-  color: inherit;
-  font: inherit;
-  padding: 0;
-  white-space: normal;
+.mobileLabel { display: none; }
+.caseList .head {
+  background: var(--light);
+  height: 46px;
 }
-.details .status svg {
-  display: none;
+.caseList .head button:hover {
+  color: var(--ink);
 }
-.details .confirmed {
+.caseList .head button svg {
+  flex: none;
+}
+.caseList .who {
+  line-height: 1.35;
+}
+.caseList .who small {
+  margin-top: 3px;
+}
+.caseList .details {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.caseDate {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.caseStatus .status {
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 14px;
+  padding: 5px 9px;
+  gap: 5px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.caseStatus .confirmed {
   color: var(--mint);
+  background: color-mix(in srgb, var(--mint) 9%, transparent);
 }
-.details .investigating {
+.caseStatus :is(.pending, .investigating) {
   color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 9%, transparent);
+}
+.caseList .risk {
+  font-size: 13px;
+  font-weight: 580;
+}
+@media (min-width: 761px) {
+  .caseList .grid {
+    grid-template-columns: 10% 23% minmax(0, 1fr) 19% 148px;
+    column-gap: 16px;
+    padding-inline: 12px;
+  }
+  .caseList.avisos .grid {
+    grid-template-columns: 12% 30% minmax(0, 1fr) 148px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1060px), (min-width: 1180px) and (max-width: 1300px) {
+  .caseList .grid {
+    grid-template-columns: 88px 23% minmax(0, 1fr) 148px 99px;
+    column-gap: 10px;
+    padding-inline: 6px;
+  }
+  .caseList.avisos .grid {
+    grid-template-columns: 88px 30% minmax(0, 1fr) 99px;
+  }
+  .caseList .head button { text-align: left; line-height: 1.2; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .caseList:not(.avisos) .grid {
+    grid-template-columns: 90px minmax(0,1fr) 184px 104px;
+  }
+  .caseList:not(.avisos) .head > span:first-of-type { display: none; }
+  .caseList:not(.avisos) .item {
+    grid-template-areas: "date who status risk" "date data status risk";
+    row-gap: 6px;
+  }
+  .caseList:not(.avisos) .caseDate { grid-area: date; }
+  .caseList:not(.avisos) .who { grid-area: who; }
+  .caseList:not(.avisos) .who small { display: none; }
+  .caseList:not(.avisos) .details { grid-area: data; padding-left: 40px; }
+  .caseList:not(.avisos) .caseStatus { grid-area: status; }
+  .caseList:not(.avisos) .caseRisk { grid-area: risk; }
 }
 @media (max-width: 940px) {
   .toolbar nav {
@@ -237,10 +304,28 @@
   .details {
     grid-column: 1/-1;
   }
-  .details > span {
-    font: 400 21px/1.25 var(--serif);
-    letter-spacing: -0.025em;
+  .caseList .item {
+    grid-template-columns: minmax(0,1fr) auto;
+    row-gap: 11px;
   }
+  .caseDate { text-align: right; }
+  .caseList .who { font-size: 16px; }
+  .caseList .caseRisk {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .caseList.avisos .caseRisk { grid-column: 1/-1; justify-self: start; }
+  .mobileLabel {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .caseList .caseRisk .risk { min-height: 26px; }
+  .caseList .caseRisk .risk-label { display: none; }
+  .caseList .caseRisk, .caseStatus { align-self: start; }
+  .caseList .details > span { font-size: 15px; }
+  .caseStatus { grid-column: 1; }
   .item .risk {
     font-size: 13px;
   }
@@ -269,17 +354,6 @@
 #caseFilters .select:focus-within {
   border-color: var(--ink);
   box-shadow: none;
-}
-@media (max-width: 735px) {
-  .item .risk {
-    grid-column: 1 / -1;
-  }
-  .item .risk-label {
-    display: inline;
-    order: -1;
-    color: var(--ink);
-    font-weight: 400;
-  }
 }
 .orgList .grid {
   grid-template-columns: minmax(0, 1fr) 16% 20%;
@@ -353,11 +427,20 @@
 #caseFilters .filters {
   flex-wrap: wrap;
 }
-.flagUpdate {
-  color: var(--red);
-  font-weight: 600;
-}
 .flagUpdate:not(:empty) {
   display: block;
-  font-size: 12px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 540;
+}
+.flagUpdate:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: 0.12em;
 }
