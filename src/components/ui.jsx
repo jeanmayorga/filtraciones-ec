@@ -30,9 +30,12 @@ import {
 } from "../../lib/shared.mjs";
 import { logos, logosIncidentes } from "../../lib/logos.mjs";
 
-const archivos = Object.values(logos);
+const entidades = Object.values(logos);
+const incidentesCompactos = Object.values(logosIncidentes);
 
 export function Logo({ archivo, size }) {
+  const compacto = size === 24 && incidentesCompactos.includes(archivo);
+  const archivos = compacto ? incidentesCompactos : entidades;
   const index = archivos.indexOf(archivo);
   if (index === -1)
     return (
@@ -49,7 +52,7 @@ export function Logo({ archivo, size }) {
   return (
     <span
       aria-hidden="true"
-      className="orgLogo logoEntidad"
+      className={compacto ? "orgLogo logoIncidente" : "orgLogo logoEntidad"}
       style={{
         "--size": size + "px",
         backgroundPositionY: (100 * index) / (archivos.length - 1) + "%",

@@ -8,6 +8,7 @@ export default defineConfig({
   adapter: vercel({ maxDuration: 60 }),
   integrations: [react()],
   devToolbar: { enabled: false },
+  build: { inlineStylesheets: "always" },
   vite: {
     define: {
       "process.env.SITE_URL": JSON.stringify(

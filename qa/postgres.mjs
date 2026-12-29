@@ -1,7 +1,7 @@
 import { fuentes } from "../lib/monitor.mjs";
 import { enLinea, marcarPresencia } from "../lib/vistas.mjs";
 import { PGlite } from "@electric-sql/pglite";
-import { guardar, aportar } from "../lib/store.mjs";
+import { guardar, aportar, detalleFicha, fichaPublica } from "../lib/store.mjs";
 import { scan } from "../lib/scan.mjs";
 import { limit } from "../lib/server.mjs";
 import { readFileSync } from "node:fs";
@@ -15,6 +15,7 @@ const sql = (strings, ...values) =>
       values,
     )
     .then((r) => r.rows);
+sql.transaction = (queries) => Promise.all(queries);
 try {
   await pg.exec(readFileSync("schema.sql", "utf8"));
   assert.equal((await guardar(sql, seed, 0, false))[0].version, 1);
@@ -57,7 +58,6 @@ try {
     headers: { "x-forwarded-for": "192.0.2.61" },
   });
   for (let i = 0; i < 8; i++) assert.equal(await limit(r, sql), i < 6);
-  sql.transaction = (queries) => Promise.all(queries);
   global.fetch = async (origin) => {
     if (!origin.includes("primicias")) throw Error("test partial outage");
     return new Response(
@@ -75,6 +75,26 @@ try {
   );
   assert.equal((await scan(sql)).nuevos, 0);
   assert.equal((await sql`select count(*) as total from casos`)[0].total, 1);
+  await guardar(sql, seed, 2, false);
+  assert.equal(await fichaPublica(seed.id, sql), undefined);
+  assert.equal((await detalleFicha(seed.id, sql)).ficha, undefined);
+  const principal = { ...seed, id: "principal", revision: "2026-01-01" };
+  const otra = { ...seed, id: "otra", revision: "2026-02-01" };
+  await guardar(sql, principal, 0, true);
+  await guardar(sql, otra, 0, true);
+  await guardar(sql, { ...principal, titulo: "Cambio público" }, 1, true);
+  const detalle = await detalleFicha(principal.id, sql);
+  assert.deepEqual(detalle.ficha, await fichaPublica(principal.id, sql));
+  assert.equal(detalle.updated, otra.revision);
+  assert.deepEqual(
+    detalle.related.map((row) => row.id),
+    [otra.id],
+  );
+  assert.deepEqual(
+    detalle.historial.map((row) => row.campos),
+    [["titulo"]],
+  );
+  assert.equal((await detalleFicha("ausente", sql)).ficha, undefined);
   console.log(
     "OK postgres: insert, update, version conflict, visibility, history, inbox dedup, rate limiting",
   );

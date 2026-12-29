@@ -1,0 +1,225 @@
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0 8px;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 26px 24px;
+  border-left: 1px solid #b5cdff;
+}
+.timeline li:last-child {
+  border: 0;
+}
+.timeline li:before {
+  position: absolute;
+  content: "";
+  left: -5px;
+  top: 6px;
+  background: var(--blue);
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 5px #e5eeff;
+  border-radius: 50%;
+}
+.timeline time {
+  font-size: 13px;
+  font-weight: 600;
+}
+.timeline p,
+.timeline .out {
+  margin-top: 5px;
+}
+.caseTitle {
+  border: none;
+  padding-bottom: 24px;
+}
+.verification {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  background: #f8faff;
+  padding: 20px 0;
+}
+.verification > div {
+  padding: 0 24px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+}
+.verification > div + div {
+  border-left: 1px solid var(--line);
+}
+.verification dt {
+  color: #344867;
+  font-size: 14px;
+  font-weight: 580;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.verification dt svg {
+  color: #4162aa;
+  flex: none;
+}
+.verification dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.verification dd strong {
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.verification .status {
+  font-size: 14px;
+  font-weight: 620;
+  padding: 6px 12px;
+  border-radius: 14px;
+}
+@media (max-width: 915px) {
+  .verification > div {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 735px) {
+  .verification {
+    grid-template-columns: auto;
+    padding: 4px 16px;
+  }
+  .verification > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    padding: 13px 0;
+    gap: 8px;
+  }
+  .verification > div + div {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .verification dt {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .verification dd {
+    justify-content: flex-end;
+  }
+  .verification .status {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .verification dd strong {
+    font-size: 13px;
+    text-align: right;
+  }
+}
+@media (max-width: 390px) {
+  .verification {
+    padding-inline: 11px;
+  }
+  .verification dt svg {
+    display: none;
+  }
+  .verification .status {
+    font-size: 11.5px;
+  }
+}
+.casehead .orgLogo {
+  height: 44px;
+  width: 44px;
+}
+.caseNav,
+.citations,
+.citations a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.caseNav {
+  gap: 12px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 550;
+}
+.caseNav a:hover,
+.citations a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#analisis,
+#acciones,
+#cronologia,
+#fuentes {
+  scroll-margin-top: 24px;
+}
+.evidence {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.evidence + .evidence {
+  margin-top: 26px;
+}
+.evidence h2 {
+  font-size: clamp(23px, 2vw, 28px);
+}
+.citations {
+  gap: 9px 18px;
+  margin-top: 13px;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 550;
+}
+.citations a {
+  gap: 5px;
+}
+.citations span:not(.orgLogo) {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  background: #f6f3ef;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.verification > div.severity {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  margin: 16px 24px 0;
+  padding: 14px 0 0;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  gap: 4px 14px;
+}
+.severity dt a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.severity .risk {
+  font-weight: 700;
+}
+.verification .reason {
+  grid-column: 1 / -1;
+  display: block;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 735px) {
+  .verification > div.severity {
+    grid-template-columns: 1fr auto;
+    margin: 0;
+    padding-block: 12px;
+  }
+  .verification .reason {
+    font-size: 14px;
+  }
+}

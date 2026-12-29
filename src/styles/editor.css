@@ -1,3 +1,80 @@
+.referenceOptions {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.form .referenceOptions label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+}
+.form .referenceOptions input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.vistasTotales,
+.vistasGrid,
+.vistasDato {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.vistasTotales div {
+  background: var(--light);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.vistasTotales strong {
+  display: block;
+  font: 500 30px var(--serif);
+}
+.vistasDato {
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+.vistasDato meter {
+  width: 100%;
+  grid-column: 1/-1;
+}
+.vistasDato meter::-webkit-meter-optimum-value {
+  background: var(--red);
+}
+@media (min-width: 740px) {
+  .vistasTotales {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 739px) {
+  .vistasGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.presencia {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-block: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--light);
+}
+.presencia strong {
+  font: 500 40px/1 var(--serif);
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.presencia p {
+  font-size: 13px;
+}
 .workspace {
   --paper: white;
   --edge: color-mix(in srgb, var(--ink) 20%, transparent);

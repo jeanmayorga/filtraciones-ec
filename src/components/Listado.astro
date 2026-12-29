@@ -2,6 +2,7 @@
 import Registro from "./Registro";
 import { directorios } from "../../lib/directorios.mjs";
 import { etiqueta } from "../../lib/shared.mjs";
+import "../styles/listado.css";
 const { rows, avisos, preview = false } = Astro.props;
 const data = rows.map(
   ({
@@ -23,13 +24,43 @@ const data = rows.map(
         : ""),
   }),
 );
+const props = {
+  avisos,
+  inicial: Astro.url.searchParams.get("categoria") === "incidente",
+  preview,
+  rows: data,
+  counts: directorios(rows).counts,
+};
 ---
 
-<Registro
-  client:load
-  {avisos}
-  inicial={Astro.url.searchParams.get("categoria") === "incidente"}
-  {preview}
-  rows={data}
-  counts={directorios(rows).counts}
-/>
+{preview ? (
+  <Registro client:visible={{ rootMargin: "160px" }} {...props} />
+) : (
+  <Registro client:load {...props} />
+)}
+
+<script>
+  // El atajo funciona incluso antes de descargar React en la portada.
+  const registry = document.getElementById("registro")!;
+  const search = registry.querySelector<HTMLInputElement>(
+    'input[type="search"]',
+  )!;
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (
+      e.target instanceof HTMLElement &&
+      (e.target.isContentEditable || e.target.matches("input,select,textarea"))
+    )
+      return;
+    e.preventDefault();
+    search.focus();
+  });
+
+  // Conservar el primer clic mientras se carga la isla interactiva.
+  const filters = registry.querySelector<HTMLButtonElement>(".filterButton")!;
+  filters.addEventListener("click", () => {
+    if (registry.closest("astro-island[ssr]")) {
+      filters.toggleAttribute("data-pending");
+    }
+  });
+</script>

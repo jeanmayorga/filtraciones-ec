@@ -61,20 +61,13 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
       registry.current.scrollIntoView();
   }
   useEffect(() => {
-    function shortcut(e) {
-      if (
-        e.key === "/" &&
-        !["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) &&
-        !e.ctrlKey &&
-        !e.altKey &&
-        !e.metaKey
-      ) {
-        e.preventDefault();
-        search.current.focus();
-      }
+    // El HTML ya está disponible mientras se carga el buscador.
+    if (search.current?.value) setQ(search.current.value);
+    const button = registry.current?.querySelector(".filterButton[data-pending]");
+    if (button) {
+      button.removeAttribute("data-pending");
+      toggle((open) => !open);
     }
-    document.addEventListener("keydown", shortcut);
-    return () => document.removeEventListener("keydown", shortcut);
   }, []);
   function categoria(activa) {
     setSeguridad(activa);

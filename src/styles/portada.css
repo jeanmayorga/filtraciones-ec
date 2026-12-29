@@ -1,0 +1,383 @@
+.portada {
+  text-align: center;
+  padding: 22px 0 52px;
+}
+.portada > .huella {
+  display: block;
+  margin: auto;
+}
+/* La huella se dibuja una vez al llegar a la portada: primero el rojo exterior, luego el amarillo. */
+.portada > .huella path:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.portada > .huella path:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.portada > .huella path:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.portada > .huella path:nth-child(5) {
+  animation-delay: 0.31s;
+}
+.portada > .huella path:nth-child(6) {
+  animation-delay: 0.38s;
+}
+.portada > .huella path:nth-child(7) {
+  animation-delay: 0.45s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada > .huella path {
+    stroke-dasharray: 1;
+    animation-name: trazar;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-fill-mode: backwards;
+  }
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.portada h1 {
+  font-size: clamp(72px, 8vw, 100px);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.056em;
+  margin: 4px 0 0;
+  color: light-dark(#101012, #f7f5f1);
+}
+.portada h1 span {
+  display: block;
+  max-width: 420px;
+  margin: 14px auto 0;
+  color: var(--ink);
+  font: 400 21px/1.4 var(--serif);
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.acciones-portada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px auto -12px;
+}
+#en-linea:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 17px;
+  font-size: 14px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border-radius: 40px;
+}
+#en-linea::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
+}
+.portada .enlace-anual {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #aa9fff75;
+  border-radius: 40px;
+  background: #25194a;
+  color: #fff8f1;
+  text-decoration: none;
+  font-weight: 550;
+  font-size: 15px;
+}
+.portada .enlace-anual:hover {
+  color: #ffbc68;
+}
+@media (max-width: 760px) {
+  .portada {
+    padding: 34px 0 40px;
+  }
+  .portada > .huella {
+    width: 50px;
+    height: 53px;
+  }
+  .portada h1 {
+    font-size: clamp(40px, 14vw, 76px);
+    margin: 7px 0 0;
+  }
+  .portada h1 span {
+    font-size: 19px;
+    max-width: 340px;
+    margin: 12px auto 0;
+  }
+}
+.graves {
+  padding-bottom: 60px;
+}
+.graves h2 {
+  margin-bottom: 20px;
+  font:
+    520 16px/1.3 RegistroSans,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+/* Las tarjetas comparten filas para alinear nombres, titulares y fechas. */
+.tira {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 16px;
+}
+.grave {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--light);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease-out);
+}
+.grave:focus-visible {
+  border-color: var(--red);
+}
+.grave strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 580;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.grave strong > span {
+  min-width: 0;
+}
+.grave .etiquetas {
+  vertical-align: -4px;
+}
+.expuesto {
+  font: 400 clamp(24px, 2.4vw, 27px)/1.2 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+/* Los datos salen tachados, como en un documento censurado, y el tachado se levanta: ya no son
+   privados. La tinta va detrás del texto y lo oculta porque tiene su mismo color. El segundo
+   fondo es el subrayado que aparece al pasar el cursor. Los dos siguen el orden de lectura,
+   línea a línea, porque el fondo de un texto en línea se reparte entre ellas. */
+.expuesto > span {
+  background:
+    linear-gradient(var(--ink) 0 0) 100% 58% / 0 76% no-repeat,
+    linear-gradient(var(--red) 0 0) 0 92% / 0 2px no-repeat;
+  animation: destapar 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.5s backwards;
+  transition: background-size 0.3s var(--ease-out);
+}
+.grave:nth-child(2) .expuesto > span {
+  animation-delay: 0.64s;
+}
+.grave:nth-child(3) .expuesto > span {
+  animation-delay: 0.78s;
+}
+.grave:nth-child(4) .expuesto > span {
+  animation-delay: 0.92s;
+}
+@keyframes destapar {
+  from {
+    background-size:
+      100% 76%,
+      0 2px;
+  }
+}
+@media (hover: hover) {
+  .grave:hover {
+    border-color: color-mix(in srgb, var(--red) 45%, var(--line));
+  }
+  .grave:hover .expuesto > span {
+    background-size:
+      0 76%,
+      100% 2px;
+  }
+}
+.grave:active .expuesto {
+  color: var(--red);
+}
+.grave .pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.grave time {
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 941px) {
+  .tira:has(.grave:nth-child(5)) {
+    grid-auto-columns: calc((100% - 48px) / 4);
+    overflow-x: auto;
+    padding-block: 6px;
+    scroll-snap-type: x proximity;
+  }
+  .grave {
+    scroll-snap-align: start;
+  }
+}
+/* Sin sitio para todas, la tira se desplaza de borde a borde de la pantalla. */
+@media (max-width: 940px) {
+  .tira {
+    grid-auto-columns: 244px;
+    margin-inline: calc(var(--gutter) * -1);
+    /* El relleno vertical deja sitio al anillo del foco, que si no se recorta. */
+    margin-block: -8px;
+    padding: 8px var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .grave {
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 760px) {
+  .graves {
+    padding-bottom: 40px;
+  }
+  .graves h2 {
+    font-size: 15px;
+  }
+  .tira {
+    grid-auto-columns: min(244px, 74vw);
+    column-gap: 12px;
+  }
+  .grave {
+    row-gap: 11px;
+    padding: 16px;
+  }
+  .expuesto {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .expuesto > span {
+    animation: none;
+    transition: none;
+  }
+}
+.pulse {
+  margin: 0 auto 36px;
+}
+.story {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.investigations {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.lead-story {
+  display: block;
+  padding: clamp(20px, 2.5vw, 30px) clamp(14px, 3vw, 32px);
+  border-inline-start: 3px solid var(--red);
+  background: color-mix(in srgb, var(--red) 5%, transparent);
+  color: var(--ink);
+}
+.byline,
+.byline span,
+.read-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.byline {
+  flex-wrap: wrap;
+  column-gap: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.byline time {
+  color: inherit;
+}
+.byline span {
+  font: 600 12px/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--red);
+}
+.byline span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .byline span::before {
+    animation: investigation-pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes investigation-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 35%, transparent);
+  }
+  70%, to {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+.lead-story h2 {
+  max-width: 39ch;
+  margin: 13px 0 10px;
+  font: 500 clamp(28px, 3.5vw, 40px)/1.12 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lead-story p {
+  max-width: 73ch;
+  font-size: 16px;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.read-more {
+  margin-top: 18px;
+  color: var(--red);
+  font: 600 14px/1.5 var(--sans);
+}
+.lead-story:is(:hover, :focus-visible) .read-more {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pulse h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+#avisos {
+  margin-top: 38px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+@media (max-width: 650px) {
+  .pulse h2 {
+    font-size: 25px;
+  }
+}

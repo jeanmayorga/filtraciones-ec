@@ -2,10 +2,9 @@
 import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
-import { cambios } from "../../../lib/store.mjs";
 import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
 import Layout from "../../components/Layout.astro";
-import { fichas, esIncidente } from "../../../lib/store.mjs";
+import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
 import { meta, schemaGraph } from "../../../lib/seo.mjs";
 import {
   absolute,
@@ -18,20 +17,19 @@ import {
   aclaracion,
 } from "../../../lib/shared.mjs";
 import { Summary, Crumbs, Entity, More, External } from "../../components/ui";
-import Share from "../../components/Share";
+import Share from "../../components/Share.astro";
 import {
   ArrowUpRight,
   ShieldCheck,
   FileText,
   CalendarDays,
 } from "lucide-react";
-const rows = await fichas();
-const c = rows.find((x) => x.id === Astro.params.id);
+import "../../styles/ficha.css";
+const { ficha: c, related, updated, historial } = await detalleFicha(Astro.params.id);
 if (!c) return Astro.rewrite("/404");
 const alerta = esIncidente(c);
 const section = alerta ? "Incidentes y alertas" : "Filtraciones";
 const href = alerta ? "/incidentes" : "/filtraciones";
-const historial = await cambios(c.id);
 const fuentes = new Map(
   c.fuentes.map((f, i) => [f.url, { ...f, numero: i + 1 }]),
 );
@@ -53,7 +51,6 @@ const metadata = meta(
   "/casos/" + c.id,
 );
 const url = absolute("/casos/" + c.id);
-const related = rows.filter((x) => x.id !== c.id && x.nombre === c.nombre);
 const json = schemaGraph([
   {
     "@type": "Article",
@@ -86,14 +83,14 @@ const json = schemaGraph([
 ]);
 ---
 
-<Layout {metadata} image={"/social/" + c.id + ".png"}>
+<Layout {metadata} {updated} image={"/social/" + c.id + ".png"}>
   <article class="wrap">
     <script type="application/ld+json" set:html={json} />
     <Crumbs {href} {section} label={c.nombre} />
     <div class="caseTitle">
       <div>
         <div class="casehead">
-          <Entity nombre={c.nombre} />
+          <Entity nombre={c.nombre} size={44} />
 
           <span>{c.sector}</span>
 {alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">Incidente de seguridad</a>}
@@ -101,7 +98,7 @@ const json = schemaGraph([
         <h1>{c.nombre}</h1>
         <p>{c.titulo}</p>
       </div>
-      <Share client:load />
+      <Share />
     </div>
     <Summary c={c} />
     {c.analisis?.length > 0 && (

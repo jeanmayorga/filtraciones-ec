@@ -107,7 +107,7 @@ bun run qa/browser.cjs
 
 La prueba usa `http://127.0.0.1:3000` por defecto. Puedes cambiar el destino con `URL` y la ruta del navegador con `CHROME_BIN`. Comprueba interacciones, tamaños de pantalla, accesibilidad, fichas, API y mapa del sitio.
 
-Los logos de entidades se descargan en una sola imagen. Si cambias [la lista de logos](lib/logos.mjs), su orden o alguno de los originales en [public/logos](public/logos/), ejecuta `bun run qa/logos.mjs` con Chromium instalado. Incluye [la imagen regenerada](src/assets/entidades.webp) en el mismo cambio y verifica que cada fila de `/filtraciones` muestre la entidad correcta.
+Las tarjetas usan dos imágenes compartidas para los logos de entidades e incidentes. Si cambias [la lista de logos](lib/logos.mjs), su orden o alguno de los originales en [public/logos](public/logos/), ejecuta `bun run qa/logos.mjs` con Chromium instalado. Incluye los [archivos WebP regenerados](src/assets/) en el mismo cambio y verifica que cada fila de `/filtraciones` muestre la entidad correcta.
 
 </details>
 
@@ -152,6 +152,8 @@ El [inicializador](scripts/init.mjs) crea las tablas y el disparador de historia
 2. Selecciona **Preparar ficha**. Conserva un identificador estable y enlaza cada hecho de la cronología con una fuente de la ficha.
 3. Guarda como **Borrador privado** durante la revisión. Para publicar, selecciona **Pública**, guarda y confirma. Volver a borrador retira la ficha del registro.
 4. Marca los aportes procesados como revisados y selecciona **Salir**.
+
+Vercel puede reutilizar durante 60 segundos el HTML público sin parámetros. Las páginas filtradas, el editor y los contadores quedan fuera de esta caché.
 
 El editor usa una clave compartida. La tabla `revisiones` conserva el historial y el número de versión evita sobrescribir cambios simultáneos. La API y el RSS pueden tardar unos minutos en actualizarse.
 

@@ -1,0 +1,52 @@
+---
+import { Share2, Check } from "lucide-react";
+---
+
+<div id="compartir-caso">
+  <button type="button" class="btn">
+    <Share2 size={16} aria-hidden="true" />
+    <Check size={16} aria-hidden="true" hidden />
+    <span aria-live="polite">Compartir</span>
+  </button>
+  <input aria-label="Enlace" readonly hidden />
+</div>
+
+<script>
+  const container = document.getElementById("compartir-caso")!;
+  const button = container.querySelector("button")!;
+  const label = button.querySelector("span")!;
+  const [share, check] = button.querySelectorAll("svg");
+  const input = container.querySelector("input")!;
+  let timer: number;
+
+  function copied(ok: boolean) {
+    share.toggleAttribute("hidden", ok);
+    check.toggleAttribute("hidden", !ok);
+    label.textContent = ok ? "Enlace copiado" : "Compartir";
+  }
+
+  input.addEventListener("focus", () => input.select());
+  button.addEventListener("click", async () => {
+    const url = location.origin + location.pathname;
+    clearTimeout(timer);
+    copied(false);
+    input.hidden = true;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      copied(true);
+      timer = window.setTimeout(() => copied(false), 2600);
+    } catch {
+      input.value = url;
+      input.hidden = false;
+      input.focus();
+    }
+  });
+</script>

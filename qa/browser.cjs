@@ -82,14 +82,9 @@ const { chromium } = require("playwright"),
     assert.equal(await cases.count(), 10);
     const all = (await (await get("/api/casos")).json()).casos;
     const { diasEC } = await import("../lib/shared.mjs");
-    const hoy = Date.parse(diasEC());
-    const recientes = all
-      .filter((c) => {
-        const dias = (hoy - Date.parse(c.fecha)) / 86_400_000;
-        return c.filtracion === "documentada" && dias >= 0 && dias <= 90;
-      })
-      .slice(0, 4)
-      .map((c) => "/casos/" + c.id);
+    const { incidentesRecientes } = await import("../lib/avisos.mjs");
+    const avisos = (await (await get("/api/casos?categoria=incidente")).json()).casos;
+    const recientes = incidentesRecientes(avisos, diasEC(), 30).map((a) => a.href);
     assert.deepEqual(
       await page
         .locator(".grave")

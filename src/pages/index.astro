@@ -15,6 +15,7 @@ import {
 import { ArrowRight } from "lucide-react";
 import { Help } from "../components/ui";
 import Listado from "../components/Listado.astro";
+import "../styles/portada.css";
 const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
 const todas = await fichas(true);
 const rows = todas.filter((c) => !esIncidente(c));

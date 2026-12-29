@@ -2,6 +2,7 @@
 // Adaptado de midudev/brechas.es (MIT, public/brechas-LICENSE.txt)
 import { ArrowRight, ArrowLeft, Download, X } from "lucide-react";
 import Brand from "../components/Brand.astro";
+import FontPreloads from "../components/FontPreloads.astro";
 import Analytics from "../components/Analytics.astro";
 import { casos } from "../../lib/store.mjs";
 import { absolute, fecha, gravedad } from "../../lib/shared.mjs";
@@ -61,6 +62,7 @@ const meses = a.meses.map((casos, i) => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <FontPreloads />
     <title>{titulo} | Filtraciones EC</title>
     <meta
       name="description"
