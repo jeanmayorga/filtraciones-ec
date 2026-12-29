@@ -385,7 +385,7 @@ body:has(#menu[open]) {
     sans-serif;
   letter-spacing: -0.02em;
 }
-/* Los casos comparten filas para que nombres, datos y fechas queden a la misma altura. */
+/* Las tarjetas comparten filas para alinear nombres, titulares y fechas. */
 .tira {
   display: grid;
   grid-auto-flow: column;
@@ -476,17 +476,22 @@ body:has(#menu[open]) {
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
-.grave .risk,
 .grave time {
   font-size: 13px;
   white-space: nowrap;
-}
-.grave .risk {
-  gap: 7px;
-}
-.grave time {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+@media (min-width: 941px) {
+  .tira:has(.grave:nth-child(5)) {
+    grid-auto-columns: calc((100% - 48px) / 4);
+    overflow-x: auto;
+    padding-block: 6px;
+    scroll-snap-type: x proximity;
+  }
+  .grave {
+    scroll-snap-align: start;
+  }
 }
 /* Sin sitio para todas, la tira se desplaza de borde a borde de la pantalla. */
 @media (max-width: 940px) {

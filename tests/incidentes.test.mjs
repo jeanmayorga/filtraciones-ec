@@ -34,3 +34,15 @@ test("El filtro de seguridad separa los avisos y exporta enlaces válidos", asyn
   assert.match(csv, /incidentes#otavalo-2026/);
   assert.doesNotMatch(csv, /DATA593/);
 });
+
+test("La portada incluye hoy y los 29 días anteriores, sin avisos futuros", async () => {
+  const { incidentesRecientes } = await import("../lib/avisos.mjs");
+  const avisos = ["2026-12-01", "2026-12-02", "2027-01-01", "2026-12-31"].map(
+    (fecha) => ({ fecha }),
+  );
+  assert.deepEqual(incidentesRecientes(avisos, "2026-12-31", 30), [
+    avisos[3],
+    avisos[1],
+  ]);
+  assert.deepEqual(incidentesRecientes(avisos, "2027-02-01", 30), []);
+});

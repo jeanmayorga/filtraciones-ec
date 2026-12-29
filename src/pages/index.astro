@@ -2,7 +2,7 @@
 import Observatorio from "../components/Observatorio.astro";
 import { abierto, diasEC } from "../../lib/shared.mjs";
 import Layout from "../components/Layout.astro";
-import { incidentesRegistro } from "../../lib/avisos.mjs";
+import { incidentesRegistro, incidentesRecientes } from "../../lib/avisos.mjs";
 import { fichas, esIncidente } from "../../lib/store.mjs";
 import { meta, schemaGraph } from "../../lib/seo.mjs";
 import {
@@ -17,23 +17,15 @@ import { Help } from "../components/ui";
 import Listado from "../components/Listado.astro";
 const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
 const todas = await fichas(true);
-const rows = todas.filter(c=>!esIncidente(c));
+const rows = todas.filter((c) => !esIncidente(c));
 const investigaciones = rows.filter(abierto);
 const alertas = investigaciones.filter((c) => c.riesgo === "critico");
 const otrasInvestigaciones = investigaciones.filter(
   (c) => c.riesgo !== "critico",
 );
-const diasDestacados = 90;
-const hoy = diasEC();
-const desde = new Date(Date.parse(hoy) - diasDestacados * 86_400_000)
-  .toISOString()
-  .slice(0, 10);
-const featured = rows
-  .filter(
-    (c) => c.filtracion === "documentada" && c.fecha >= desde && c.fecha <= hoy,
-  )
-  .sort((a, b) => b.fecha.localeCompare(a.fecha))
-  .slice(0, 4);
+const avisos = incidentesRegistro(todas);
+const diasDestacados = 30;
+const featured = incidentesRecientes(avisos, diasEC(), diasDestacados);
 import Huella from "../components/Huella.astro";
 import Graves from "../components/Graves.astro";
 const json = schemaGraph([
@@ -80,7 +72,7 @@ const json = schemaGraph([
         ))}
       </section>
     )}
-    <Listado avisos={incidentesRegistro(todas)} rows={rows} preview />
+    <Listado {avisos} rows={rows} preview />
     <p class="updated">
       Actualizado el {fecha(ultima(rows))} ·
       <a href="/criterios">Cómo verificamos</a>
