@@ -304,7 +304,7 @@ export default function Panel({ children }) {
               <Icon size={17} />
               {label}
               {id === "comentarios" && (
-                <span>{state.totales.aprobado ?? 0}</span>
+                <span title="Pendientes de revisión">{state.totales.pendiente ?? 0}</span>
               )}
               {id === "aportes" && <span>{state.aportes.length}</span>}
             </button>

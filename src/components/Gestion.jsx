@@ -253,7 +253,7 @@ export function GestionAvisos({ state, update, busy, start, fuente }) {
   );
 }
 export function Moderacion({ state, update, busy, action }) {
-  const [filtro, set] = useState("aprobado");
+  const [filtro, set] = useState(state.totales.pendiente ? "pendiente" : "aprobado");
   const [pagina, cambiar] = useState(0);
   const [lista, mostrar] = useState([]);
   const [error, avisar] = useState("");
@@ -278,8 +278,7 @@ export function Moderacion({ state, update, busy, action }) {
     <section className="gestion">
       <h2>Comentarios</h2>
       <p>
-        Los comentarios se publican de inmediato. Puedes ocultarlos
-        temporalmente o eliminarlos de forma permanente.
+        Los pendientes solo aparecen en el panel. Revisa si contienen datos personales o publicidad antes de publicarlos.
       </p>
       <select
         aria-label="Estado del comentario"
@@ -290,7 +289,7 @@ export function Moderacion({ state, update, busy, action }) {
         }}
       >
         {(state.totales.pendiente || filtro === "pendiente") && (
-          <option value="pendiente">Pendientes anteriores</option>
+          <option value="pendiente">Pendientes de revisión ({state.totales.pendiente ?? 0})</option>
         )}
         <option value="aprobado">Publicados</option>
         <option value="rechazado">Ocultos</option>

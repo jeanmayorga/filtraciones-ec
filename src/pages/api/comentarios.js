@@ -1,3 +1,8 @@
+import {
+  estadoComentario,
+  guardarComentario,
+  verificarTurnstile,
+} from "../../../lib/comentarios.mjs";
 import { db, fichas } from "../../../lib/store.mjs";
 import { incidentesRegistro } from "../../../lib/avisos.mjs";
 import { reply, read, limit } from "../../../lib/server.mjs";
@@ -25,7 +30,7 @@ export async function GET({ url }) {
   );
 }
 export async function POST({ request }) {
-  const parsed = comentarioSchema.safeParse(await read(request));
+  const parsed = comentarioSchema.safeParse(await read(request, 8192));
   if (!parsed.success)
     return reply(
       {
@@ -37,12 +42,40 @@ export async function POST({ request }) {
   if (!process.env.DATABASE_URL)
     return reply({ error: "Comentarios no disponibles." }, 503);
   const sql = db(),
-    { incidente, alias, texto } = parsed.data;
+    { incidente, token } = parsed.data;
   if (!(await limit(request, sql)))
     return reply({ error: "Demasiados envíos. Intenta más tarde." }, 429);
   if (!(await existe(incidente)))
     return reply({ error: "Aviso no disponible." }, 404);
-  const [comentario] =
-    await sql`insert into comentarios (incidente,alias,texto,estado) values (${incidente},${alias},${texto},'aprobado') returning id,alias,texto,creado`;
+  const { TURNSTILE_SITE_KEY: publica, TURNSTILE_SECRET_KEY: privada } =
+    process.env;
+  let verificado = false;
+  if (publica || privada) {
+    if (!publica || !privada)
+      return reply({ error: "Verificación no disponible." }, 503);
+    try {
+      verificado = await verificarTurnstile(token, privada);
+    } catch {
+      return reply(
+        { error: "No se pudo verificar el envío. Inténtalo de nuevo." },
+        503,
+      );
+    }
+    if (!verificado)
+      return reply({ error: "Repite la verificación de seguridad." }, 403);
+  }
+  const estado = estadoComentario(parsed.data, verificado);
+  const comentario = await guardarComentario(
+    sql,
+    parsed.data,
+    estado,
+    process.env.CRON_SECRET,
+  );
+  if (!comentario)
+    return reply(
+      { error: "Ya recibimos este comentario en las últimas 24 horas." },
+      409,
+    );
+  if (estado === "pendiente") return reply({ estado }, 202);
   return reply(comentario, 201);
 }

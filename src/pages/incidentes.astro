@@ -93,7 +93,7 @@ const actual = grupos.find((g) => g.clave === filtro);
                       <External href={f.url}>{f.medio}</External>
                     ))}
                   </div>
-                  <Comentarios client:load id={aviso.id} />
+                  <Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={aviso.id} />
                 </div>
               </article>
             ))}

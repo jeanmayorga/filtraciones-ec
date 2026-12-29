@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleCheck, MessageCircle, Send, UserRound } from "lucide-react";
 import "../styles/gestion.css";
 
@@ -39,7 +39,64 @@ const fechaComentario = new Intl.DateTimeFormat("es-EC", {
   timeStyle: "short",
 });
 
-export default function Comentarios({ id }) {
+let carga;
+function cargarTurnstile() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  return (carga ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.onload = () => resolve(window.turnstile);
+    script.onerror = () => {
+      carga = null;
+      script.remove();
+      reject(Error());
+    };
+    document.head.append(script);
+  }));
+}
+
+export default function Comentarios({ id, siteKey }) {
+  const contenedor = useRef(null);
+  const widget = useRef(null);
+  const [activo, activar] = useState(false);
+  const [token, guardarToken] = useState("");
+  useEffect(() => {
+    if (!siteKey || !activo) return;
+    let vivo = true;
+    const fallo = () => {
+      if (!vivo) return;
+      guardarToken("");
+      warn(
+        "No se pudo completar la verificación. Revisa tu conexión y recarga la página.",
+      );
+    };
+    cargarTurnstile()
+      .then((api) => {
+        if (!vivo) return;
+        widget.current = api.render(contenedor.current, {
+          sitekey: siteKey,
+          action: "comentario",
+          size: "flexible",
+          language: "es",
+          "response-field": false,
+          callback: (valor) => {
+            if (vivo) {
+              guardarToken(valor);
+              warn("");
+            }
+          },
+          "expired-callback": () => guardarToken(""),
+          "error-callback": fallo,
+        });
+      })
+      .catch(fallo);
+    return () => {
+      vivo = false;
+      if (widget.current != null) window.turnstile.remove(widget.current);
+      widget.current = null;
+    };
+  }, [siteKey, activo]);
   const [lista, setLista] = useState([]);
   const [alias, setAlias] = useState("");
   const [busy, lock] = useState(false);
@@ -70,7 +127,7 @@ export default function Comentarios({ id }) {
   }, [id]);
   async function enviar(e) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || (siteKey && !token)) return;
     const form = e.currentTarget;
     lock(true);
     say("");
@@ -82,6 +139,7 @@ export default function Comentarios({ id }) {
         body: JSON.stringify({
           ...Object.fromEntries(new FormData(form)),
           incidente: id,
+          token,
         }),
       });
       const data = await r.json();
@@ -89,18 +147,29 @@ export default function Comentarios({ id }) {
         warn(data.error);
         return;
       }
-      setLista((prev) =>
-        [data, ...prev.filter((c) => c.id !== data.id)].slice(0, 50),
-      );
+      const pendiente = r.status === 202;
+      if (!pendiente) {
+        setLista((prev) =>
+          [data, ...prev.filter((c) => c.id !== data.id)].slice(0, 50),
+        );
+      }
       form.reset();
       setAlias("");
-      say("Comentario publicado");
+      say(
+        pendiente
+          ? "Recibimos tu comentario. Quedará en revisión antes de publicarse."
+          : "Comentario publicado",
+      );
     } catch {
       warn(
         "No pudimos confirmar la publicación. Recarga antes de volver a intentarlo.",
       );
     } finally {
       lock(false);
+      if (widget.current != null) {
+        guardarToken("");
+        window.turnstile.reset(widget.current);
+      }
     }
   }
   return (
@@ -110,6 +179,7 @@ export default function Comentarios({ id }) {
         action="/api/comentarios"
         className="gestion"
         onSubmit={enviar}
+        onFocus={() => activar(true)}
       >
         <div>
           <h3>
@@ -129,6 +199,7 @@ export default function Comentarios({ id }) {
           maxLength={600}
         />
         <input name="website" hidden tabIndex="-1" autoComplete="off" />
+        {siteKey && <div ref={contenedor} />}
         <div className="enviarComentario">
           <label className="aliasComentario">
             <Avatar alias={alias} />
@@ -143,14 +214,19 @@ export default function Comentarios({ id }) {
               autoComplete="off"
             />
           </label>
-          <button disabled={busy} className="btn primary">
+          <button
+            disabled={busy || Boolean(siteKey && !token)}
+            className="btn primary"
+          >
             <Send size={16} aria-hidden="true" />
-            {busy ? "Publicando…" : "Publicar comentario"}
+            {busy ? "Enviando…" : "Enviar comentario"}
           </button>
         </div>
         <small>
-          Tu alias y comentario serán públicos de inmediato. Evita datos
-          personales y enlaces.
+          {siteKey
+            ? "Algunos comentarios pasan por revisión."
+            : "Revisamos tu comentario antes de publicarlo."}{" "}
+          Tu alias será público. Evita datos personales y enlaces.
         </small>
         {mensaje && (
           <div role="status">

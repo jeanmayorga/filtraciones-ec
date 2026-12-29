@@ -133,7 +133,7 @@ const json = schemaGraph([
             </div>
           )}
         </section>
-        <div id="comentarios"><Comentarios client:load id={c.id} /></div>
+        <div id="comentarios"><Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={c.id} /></div>
         {c.analisis?.length > 0 && (
           <div id="analisis">
             {c.analisis.map((b) => (
