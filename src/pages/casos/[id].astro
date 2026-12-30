@@ -1,306 +1,68 @@
 ---
-import { lupa } from "../../../lib/editorial.mjs";
-import { guides, mencionaDatos } from "../../../lib/guias.mjs";
-import SourceLogo from "../../components/SourceLogo.astro";
-import NavegacionFicha from "../../components/NavegacionFicha.astro";
-import TablaAlcance from "../../components/TablaAlcance.astro";
-import { alcanceFicha } from "../../../lib/alcances.mjs";
-import AlcanceRegistroCivil from "../../components/AlcanceRegistroCivil.astro";
-import Evidencia from "../../components/Evidencia.astro";
-import Seguimiento from "../../components/Seguimiento.astro";
-import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
-import Comentarios from "../../components/Comentarios";
+import { detalleFicha } from "../../../lib/store.mjs";
+import { avisoPublico } from "../../../lib/avisos.mjs";
+import { fecha } from "../../../lib/shared.mjs";
+import { meta } from "../../../lib/seo.mjs";
+import FichaCaso from "../../components/FichaCaso.astro";
+import ContenidoAviso from "../../components/ContenidoAviso.astro";
 import Layout from "../../components/Layout.astro";
-import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
-import { meta, schemaGraph, tituloRequerimiento } from "../../../lib/seo.mjs";
-import {
-  absolute,
-  marca,
-  fecha,
-  resumenEstados,
-  filtraciones,
-  personas,
-} from "../../../lib/shared.mjs";
-import { Summary, Crumbs, Entity, More, External } from "../../components/ui";
-import Share from "../../components/Share.astro";
-import {
-  ArrowUpRight,
-  ShieldCheck,
-  FileText,
-  CalendarDays,
-} from "lucide-react";
-import "../../styles/ficha.css";
-const { ficha, related, updated, historial } = await detalleFicha(Astro.params.id);
-if (!ficha) return Astro.rewrite("/404");
-const requerimiento = tituloRequerimiento(ficha);
-const c = ficha;
-const alerta = esIncidente(c);
-const section = alerta ? "Incidentes y alertas" : "Filtraciones";
-const href = alerta ? "/incidentes" : "/filtraciones";
-const fuentes = new Map(
-  c.fuentes.map((f, i) => [f.url, { ...f, numero: i + 1 }]),
-);
-const informeRegistro =
-  c.id === "registro-civil-diciembre-2026" &&
-  c.filtracion === "descartada_por_entidad" &&
-  c.personasAfectadas.total === null &&
-  c.fuentes.find((f) => f.medio === "VECERT Foundation");
-const alcance = alcanceFicha(c);
-const titular = requerimiento ? c.nombre + " — " + requerimiento : null;
-const descripcion = requerimiento
-  ? "La SPDP pidió información al Banco de Machala tras una alerta pública. Las fuentes consultadas no confirman una filtración de datos."
-  : null;
-const summary =
-  resumenEstados(c) +
-  ". Personas afectadas · " +
-  personas(c) +
-  ". " +
-  c.resumen;
-const metadata = meta(
-  titular ?? (c.nombre +
-    " · " +
-    fecha(c.fecha) +
-    " · " +
-    (alerta ? "Alerta de seguridad" : "Filtración de datos · " + filtraciones[c.filtracion])),
-  descripcion ?? (summary.length <= 158
-    ? summary
-    : summary.slice(0, 157).replace(/\s+\S*$/, "") + "…"),
-  "/casos/" + c.id,
-);
-const url = absolute("/casos/" + c.id);
-const json = schemaGraph([
-  {
-    "@type": "Article",
-    headline: titular ?? (c.nombre + " | " + c.titulo),
-    description: descripcion ?? (resumenEstados(c) +
-      ". Personas afectadas · " +
-      personas(c) +
-      ". " +
-      c.personasAfectadas.nota),
-    dateModified: c.revision,
-    mainEntityOfPage: url,
-    image: absolute("/social/" + c.id + ".png"),
-    author: { "@type": "Organization", name: marca, url: absolute("/") },
-    citation: c.fuentes.map((f) => f.url),
-    inLanguage: "es-EC",
-  },
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: section,
-        item: absolute(href),
-      },
-      { "@type": "ListItem", position: 2, name: c.nombre, item: url },
-    ],
-  },
-]);
+import { Crumbs, Entity } from "../../components/ui";
+
+const { id } = Astro.params;
+const detalle = await detalleFicha(id);
+const aviso = detalle.ficha ? null : await avisoPublico(id);
+if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
 ---
 
-<Layout {metadata} {updated} image={"/social/" + c.id + ".png"}>
-  <article class="wrap">
-    <script type="application/ld+json" set:html={json} />
-    <Crumbs {href} {section} label={c.nombre} />
-    <div class="caseTitle">
-      <div>
-        <div class="casehead">
-          <Entity nombre={c.nombre} size={44} />
-
-          <span>{c.sector}</span>
-{alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">{c.grupo === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}</a>}
+{aviso ? (
+  <Layout
+    metadata={meta(
+      aviso.nombre + " — " + (aviso.titular || aviso.tipo),
+      aviso.texto,
+      "/casos/" + id,
+    )}
+  >
+    <article class="wrap block">
+      <Crumbs
+        section="Incidentes y alertas"
+        href="/incidentes"
+        label={aviso.nombre}
+      />
+      <header>
+        <Entity nombre={aviso.nombre} size={56} />
+        <div>
+          <div class="kicker">
+            {aviso.grupo === "revision"
+              ? "Alerta sin verificar"
+              : "Incidente de seguridad"}
+          </div>
+          <h1>{aviso.nombre}</h1>
         </div>
-        <h1>{titular ?? c.nombre}</h1>
-        <p>{requerimiento ? "La solicitud de información no confirma una filtración de datos." : c.titulo}</p>
-      </div>
-      <Share />
-    </div>
-    <p class="editorial">
-      Filtraciones.ec es un registro independiente, sin afiliación con la entidad mencionada.{" "}
-      <a href={"/reportar?caso=" + c.id}>Enviar un comunicado oficial o una corrección</a>
-    </p>
-    <Summary c={c} />
-    <NavegacionFicha {c} />
-    <div class="split">
-      <div class="article">
-        <section id="resumen">
-          <h2>¿Qué se sabe?</h2>
-          <p>{c.resumen}</p>
-          {requerimiento && (
-            <p>
-              Al revisar los antecedentes de VECERT,{" "}
-              <a href={lupa}>Lupa</a>{" "}
-              indicó que, al momento de publicar su análisis, no había información
-              pública que confirmara o descartara la alerta sobre el banco.
-            </p>
-          )}
-          {c.gestiones && (
-            <section class="posicion">
-              <h3>Posición de la entidad</h3>
-              <p>El 30 de diciembre de 2026 solicitamos al banco un pronunciamiento sobre la alerta. Al cierre de esa revisión, la respuesta a la consulta estaba pendiente. Para remitir aclaraciones o documentación pública, escribe a</p>
-              <a href="mailto:legal@filtraciones.ec">legal@filtraciones.ec</a>
-            </section>
-          )}
-          {informeRegistro ? (
-            <>
-              <AlcanceRegistroCivil fuente={informeRegistro.url} />
-              <h3 class="scope-title">¿A cuántas personas afecta?</h3>
-              <p>{c.personasAfectadas.nota}</p>
-            </>
-          ) : (
-            <div id="alcance">
-              <h3 class="scope-title">
-                {alerta ? "¿Qué información ha podido verificarse?" : "¿Qué datos se mencionan y en qué cantidad?"}
-              </h3>
-              <TablaAlcance filas={alcance.filas} fuente={alcance.fuente} />
-              {alcance.contexto && <p>{alcance.contexto}</p>}
-            </div>
-          )}
-        </section>
-        {c.gestiones && (
-          <section id="gestiones">
-            <h2>Gestiones de verificación</h2>
-            <p>El envío de estas consultas no confirma los hechos ni acredita la apertura de un trámite.</p>
-            <ul class="consultas">
-              {c.gestiones.map((g) => (
-                <li>
-                  <strong>{g.entidad}</strong>
-                  <time datetime={g.fecha}>{g.estado} · {fecha(g.fecha)}</time>
-                  <span>{g.objeto}</span>
-                </li>
-              ))}
-            </ul>
-            <p>Revisaremos las respuestas e incorporaremos la información relevante que pueda publicarse.</p>
-          </section>
-        )}
-        {alerta && (
-          <section>
-            <h2>Sobre esta publicación</h2>
-            <p>Esta ficha registra una alerta pública. Su inclusión no acredita una filtración de datos ni atribuye responsabilidad a la entidad. Usamos el nombre para identificar a la organización mencionada en las fuentes.</p>
-            <p><a href="/politica-editorial">Política editorial</a> · <a href="/rectificaciones">Solicitar una rectificación o réplica</a></p>
-          </section>
-        )}
-        <div id="comentarios"><Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={c.id} /></div>
-        {c.analisis?.length > 0 && (
-          <div id="analisis">
-            {c.analisis.map((b) => (
-              <section class="evidence">
-                <h2>{b.titulo}</h2>
-                <p>{b.texto}</p>
-                <div class="citations">
-                  {b.referencias.map((url) => {
-                    const f = fuentes.get(url);
-                    return (
-                      f && (
-                        <a
-                          href={url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={f.titulo}
-                          aria-label={`Fuente ${f.numero}, ${f.medio}. ${f.titulo}`}
-                        >
-                          <span>{f.numero}</span>
-                          <SourceLogo href={url} medio={f.medio} size={16} />
-                          {f.medio}
-                          <ArrowUpRight size={14} />
-                        </a>
-                      )
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
-          </div>
-        )}
-        <Seguimiento {c} {historial} />
-        <section class="tip" id="acciones">
-          <h2>
-            <ShieldCheck /> ¿Qué puedes hacer?
-          </h2>
-          <p>{c.accion}</p>
-          {guides.filter((g) => mencionaDatos(c, g)).map((g) => (
-            <p><a href={"/guias/" + g.id}>{g.title}</a></p>
-          ))}
-          <More href="/guias">Ver todas las guías</More>
-        </section>
-        {c.cronologia.length > 0 && (
-          <section>
-            <h2 id="cronologia">Cronología</h2>
-            <ol class="timeline">
-              {c.cronologia.map((h, i) => (
-                <li>
-                  <time datetime={h.fecha}>{fecha(h.fecha, true)}</time>
-                  <p>{h.hecho}</p>
-                  <External href={h.url}>
-                    <SourceLogo
-                      href={h.url}
-                      medio={fuentes.get(h.url)?.medio}
-                      size={16}
-                    />
-                    {fuentes.get(h.url)?.medio ?? "Consultar fuente"}
-                  </External>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-      </div>
-      <aside class="aside">
-        <Evidencia id={c.id} />
-        <div class="panel">
-          <h3>Sobre este caso</h3>
-          <div class="kv">
-            <span>Fecha de referencia</span>
-            <b>{fecha(c.fecha)}</b>
-          </div>
-          <div class="kv">
-            <span>Última revisión</span>
-            <b>{fecha(c.revision)}</b>
-          </div>
-          {!alerta && c.sector !== "Comunidad" && (
-            <More href={rutaHistorial(c)}>
-              Historial de la entidad
-            </More>
-          )}
-          <More href="/criterios">Criterios de verificación</More>
-        </div>
-        <div class="panel">
-          <h3 id="fuentes">Fuentes y referencias</h3>
-          {c.gestiones && <p>Varias notas citan la misma alerta. La cobertura adicional no constituye una verificación independiente.</p>}
-          {c.fuentes.map((f, i) => (
-            <a
-              class="source"
-              href={f.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <b>
-                <SourceLogo href={f.url} medio={f.medio} />
-                {i + 1}. {f.medio} <ArrowUpRight size={15} />
-              </b>
-              <span>{f.titulo}</span>
-            </a>
-          ))}
-        </div>
-        {related.length > 0 && (
-          <div class="panel">
-            <h3>Otros avisos de la misma entidad</h3>
-            {related.map((x) => (
-              <a class="source" href={"/casos/" + x.id}>
-                <b>
-                  {fecha(x.fecha)} · {resumenEstados(x)}
-                </b>
-                <span>{x.titulo}</span>
-              </a>
-            ))}
-          </div>
-        )}
-        <a class="btn" href={"/reportar?caso=" + c.id}>
-          <FileText size={16} />
-          Proponer una corrección
-        </a>
-      </aside>
-    </div>
-  </article>
-</Layout>
+      </header>
+      <p>
+        {aviso.tipo} · <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
+      </p>
+      <ContenidoAviso {aviso} individual />
+    </article>
+  </Layout>
+) : (
+  <FichaCaso {...detalle} />
+)}
+<style>
+  article {
+    max-width: 78ch;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+  }
+  h1 {
+    overflow-wrap: anywhere;
+  }
+  p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import TablaAlcance from "./TablaAlcance.astro";
+import { avisosBreves } from "../../lib/alcances.mjs";
+import Evidencia from "./Evidencia.astro";
+import Comentarios from "./Comentarios";
+import { External, More } from "./ui";
+import Share from "./Share.astro";
+const { aviso, individual = false } = Astro.props;
+---
+
+{individual && aviso.titular && <h2>{aviso.titular}</h2>}
+<p>{aviso.texto}</p>
+{avisosBreves[aviso.id] && <TablaAlcance filas={avisosBreves[aviso.id]} />}
+{aviso.consejo && (
+  <p class="consejo">
+    <strong>Qué hacer. </strong>
+    {aviso.consejo}
+  </p>
+)}
+<Evidencia id={aviso.id} compacto={!individual} />
+<div class="links">
+  {individual && <Share />}
+  {!individual && <More href={aviso.detalle}>Ver ficha</More>}
+  {aviso.fuentes.map((f) => (
+    <External href={f.url}>{f.medio}</External>
+  ))}
+</div>
+<div id={individual ? "comentarios" : undefined}>
+  <Comentarios
+    siteKey={process.env.TURNSTILE_SITE_KEY}
+    client:load
+    id={aviso.id}
+  />
+</div>
+<style>
+  h2 {
+    margin-bottom: 1rem;
+  }
+  p {
+    max-width: 72ch;
+  }
+  .consejo {
+    margin-top: 0.9rem;
+    padding: 0.8rem 1rem;
+    background: var(--light);
+    border-left: 3px solid var(--blue);
+    color: var(--ink);
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+</style>

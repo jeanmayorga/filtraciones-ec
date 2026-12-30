@@ -1,10 +1,7 @@
 ---
-import TablaAlcance from "../components/TablaAlcance.astro";
-import { avisosBreves } from "../../lib/alcances.mjs";
-import Evidencia from "../components/Evidencia.astro";
-import Comentarios from "../components/Comentarios";
+import ContenidoAviso from "../components/ContenidoAviso.astro";
 import Layout from "../components/Layout.astro";
-import { Entity, Intro, External, More } from "../components/ui";
+import { Entity, Intro, More } from "../components/ui";
 import { fecha } from "../../lib/shared.mjs";
 import { gruposIncidentes } from "../../lib/avisos.mjs";
 import { fichas } from "../../lib/store.mjs";
@@ -60,7 +57,7 @@ const actual = grupos.find((g) => g.clave === filtro);
                 <div class="cabecera">
                   <Entity nombre={aviso.nombre} size={56} />
                   <div>
-                    <h3>{aviso.nombre}</h3>
+                    <h3><a href={aviso.detalle}>{aviso.nombre}</a></h3>
                     <div class="etiquetas">
                       <a
                         class="incidentTag"
@@ -74,26 +71,7 @@ const actual = grupos.find((g) => g.clave === filtro);
                   <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
                 </div>
                 <div class="contenido">
-                  <p>{aviso.texto}</p>
-                  {avisosBreves[aviso.id] && (
-                    <TablaAlcance filas={avisosBreves[aviso.id]} />
-                  )}
-                  {aviso.consejo && (
-                    <p class="consejo">
-                      <strong>Qué hacer. </strong>
-                      {aviso.consejo}
-                    </p>
-                  )}
-                  <Evidencia id={aviso.id} compacto />
-                  <div class="links">
-                    {aviso.detalle && (
-                      <More href={aviso.detalle}>Ver ficha</More>
-                    )}
-                    {aviso.fuentes.map((f) => (
-                      <External href={f.url}>{f.medio}</External>
-                    ))}
-                  </div>
-                  <Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={aviso.id} />
+                  <ContenidoAviso {aviso} />
                 </div>
               </article>
             ))}
@@ -127,8 +105,7 @@ const actual = grupos.find((g) => g.clave === filtro);
   section {
     margin-bottom: 2.5rem;
   }
-  h2,
-  .links {
+  h2 {
     display: flex;
     align-items: center;
     gap: 0.65rem;
@@ -178,21 +155,6 @@ const actual = grupos.find((g) => g.clave === filtro);
   .contenido {
     margin: 1rem 0 0 calc(56px + 1rem);
     max-width: 74ch;
-  }
-  p {
-    max-width: 72ch;
-  }
-  .consejo {
-    margin-top: 0.9rem;
-    padding: 0.8rem 1rem;
-    background: var(--light);
-    border-left: 3px solid var(--blue);
-    color: var(--ink);
-  }
-  .links {
-    margin-top: 1rem;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
   }
   @media (max-width: 640px) {
     .cabecera {
