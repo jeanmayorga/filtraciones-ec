@@ -232,7 +232,7 @@ export default function Comentarios({ id, siteKey, nombre }) {
           {mensaje}
         </div>
       )}
-      {!nombre && error && <div role="alert">{error}</div>}
+      {error && <div role="alert">{error}</div>}
     </form>
   );
   const Titulo = nombre ? "h2" : "h3";
@@ -270,15 +270,7 @@ export default function Comentarios({ id, siteKey, nombre }) {
   return (
     <div className="comentarios charla">
       {conversacion}
-      <details>
-        <summary>
-          {id === "data593-2026"
-            ? "¿Tuviste problemas con DATA593? Comparte tu experiencia"
-            : "Comparte tu experiencia o haz una pregunta"}
-        </summary>
-        {formulario}
-      </details>
-      {error && <div role="alert">{error}</div>}
+      {formulario}
     </div>
   );
 }

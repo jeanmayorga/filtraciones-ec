@@ -234,36 +234,6 @@
 .charla .autorComentario {
   justify-content: flex-start;
 }
-.charla summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  font-weight: 500;
-  color: var(--muted);
-  font-size: 14px;
-  cursor: pointer;
-}
-.charla summary::-webkit-details-marker {
-  display: none;
-}
-.charla summary::after {
-  content: "＋";
-  flex: none;
-  font-size: 18px;
-  line-height: 1;
-}
-.charla details[open] summary::after {
-  content: "−";
-}
-.charla summary:hover {
-  color: var(--ink);
-  background: var(--light);
-}
-.charla details, .charla form {
+.charla form {
   margin-top: 1rem;
 }
