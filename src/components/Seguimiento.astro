@@ -42,7 +42,7 @@ const medidas = hitos.filter(
 <section id="seguimiento">
   <h2>Seguimiento del caso</h2>
   <p>
-    <strong>Evidencia de filtración</strong> · {nivel}
+    {c.filtracion === "sin_confirmar" ? <><strong>Estado de verificación</strong> · Pendiente</> : <><strong>Evidencia de filtración</strong> · {nivel}</>}
   </p>
   <dl class="facts">
     {[

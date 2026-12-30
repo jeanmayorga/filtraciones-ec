@@ -23,7 +23,7 @@ const Titulo = compacto ? "h4" : "h2";
     class:list={["galeria", { compacto }]}
   >
     <div class="encabezado">
-      <Titulo>Evidencia visual</Titulo>
+      <Titulo>{id === "banco-de-machala-2026" ? "Publicación original de la alerta" : "Evidencia visual"}</Titulo>
       {fotos.length > 1 && (
         <div class="pasos" hidden>
           <button data-paso="-1" aria-label="Imagen anterior">

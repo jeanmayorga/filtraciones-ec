@@ -23,14 +23,15 @@ test("El filtro de seguridad separa los avisos y exporta enlaces válidos", asyn
       ),
     });
   const { casos: avisos } = await (await consulta("")).json();
-  assert.equal(avisos.length, 4);
+  assert.equal(avisos.length, 17);
+  assert.equal(new Set(avisos.map((a) => a.id)).size, avisos.length);
   assert.ok(avisos.every((a) => a.categoria === "incidente"));
   assert.equal(
     (await (await consulta("&q=codigo&riesgo=alto")).json()).total,
     1,
   );
   const csv = await (await consulta("&formato=csv&q=otavalo")).text();
-  assert.match(csv, /Incidente de seguridad/);
+  assert.match(csv, /Alerta sin verificar/);
   assert.match(csv, /incidentes#otavalo-2026/);
   assert.doesNotMatch(csv, /DATA593/);
 });
@@ -45,4 +46,29 @@ test("La portada incluye hoy y los 29 días anteriores, sin avisos futuros", asy
     avisos[1],
   ]);
   assert.deepEqual(incidentesRecientes(avisos, "2027-02-01", 30), []);
+});
+
+test("Machala conserva la alerta y las gestiones sin computarse como filtración", async () => {
+  const { fichaPublica, detalleFicha } = await import("../lib/store.mjs");
+  const { fichaEditorial } = await import("../lib/editorial.mjs");
+  const id = "banco-de-machala-2026";
+  const c = await fichaPublica(id);
+  assert.deepEqual((await detalleFicha(id)).ficha, c);
+  assert.equal(c.revision, "2026-12-30");
+  assert.equal(c.riesgo, null);
+  assert.equal(c.grupo, "revision");
+  assert.equal(c.cronologia[0].fecha, "2026-05-02");
+  assert.equal(c.fuentes.length, 7);
+  assert.equal(c.gestiones.length, 3);
+  assert.deepEqual(fichaEditorial(c), c);
+  assert.ok((await casos()).every((row) => row.filtracion !== "sin_confirmar"));
+  const { GET } = await import("../src/pages/api/casos.js");
+  const query = async (suffix) => GET({
+    request: new Request("https://filtraciones.ec/api/casos?q=Banco+de+Machala" + suffix),
+  });
+  assert.equal((await (await query("")).json()).total, 0);
+  const csv = await (await query("&categoria=incidente&formato=csv")).text();
+  assert.match(csv, /Alerta sin verificar/);
+  assert.match(csv, /No determinada/);
+  assert.doesNotMatch(csv, /Acceso a sistemas del banco|Media/);
 });

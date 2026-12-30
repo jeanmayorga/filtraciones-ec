@@ -36,7 +36,7 @@ const json = schemaGraph([
 ]);
 ---
 
-<Layout {metadata} updated={ultima(rows)}>
+<Layout {metadata} updated={ultima(todas)}>
   <script type="application/ld+json" set:html={json}></script>
   <div class="wrap">
     <Crumbs href="/" section="Inicio" label="Filtraciones" />
@@ -53,7 +53,7 @@ const json = schemaGraph([
     )}
     <Listado
       avisos={(await incidentesRegistro(todas)).filter(
-        (a) => !sector || a.sector === sector,
+        (a) => (!annual || a.fecha.startsWith("2026-")) && (!sector || a.sector === sector),
       )}
       rows={rows}
     />

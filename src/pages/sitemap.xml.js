@@ -19,6 +19,9 @@ async function sitemap() {
     })),
     ...[
       "/criterios",
+      "/politica-editorial",
+      "/rectificaciones",
+      "/aviso-legal",
       "/derechos",
       ...new Set(data.filter((c) => !esIncidente(c) && c.sector !== "Comunidad").map(historial)),
       "/guias",

@@ -5,7 +5,8 @@ const { c } = Astro.props;
 
 <nav class="caseNav" aria-label="Contenido de la ficha">
   <a href="#resumen">Resumen</a>
-  {Object.hasOwn(evidencia, c.id) && <a href="#evidencia">Evidencia</a>}
+  {Object.hasOwn(evidencia, c.id) && <a href="#evidencia">{c.gestiones ? "Publicación original" : "Evidencia"}</a>}
+  {c.gestiones && <a href="#gestiones">Gestiones</a>}
   <a href="#comentarios">Comentar</a>
   {c.analisis?.length > 0 && <a href="#analisis">Análisis</a>}
   <a href="#seguimiento">Seguimiento</a>

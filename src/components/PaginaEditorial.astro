@@ -1,0 +1,30 @@
+---
+import Layout from "./Layout.astro";
+import { meta } from "../../lib/seo.mjs";
+const { titulo, resumen } = Astro.props;
+const paginas = [
+  ["/politica-editorial", "Política editorial"],
+  ["/rectificaciones", "Rectificaciones"],
+  ["/aviso-legal", "Aviso legal"],
+  ["/criterios", "Criterios y privacidad"],
+];
+---
+<Layout metadata={meta(titulo, resumen, Astro.url.pathname)}>
+  <article class="wrap narrow block">
+    <div class="kicker">Filtraciones EC</div>
+    <h1>{titulo}</h1>
+    <p class="lead">{resumen}</p>
+    <slot />
+    <nav aria-label="Información editorial">
+      {paginas.filter(([ruta]) => ruta !== Astro.url.pathname).map(([ruta, nombre]) => <a href={ruta}>{nombre}</a>)}
+    </nav>
+  </article>
+</Layout>
+<style>
+  article { max-width: 740px; line-height: 1.65; overflow-wrap: anywhere; }
+  article :global(h2) { margin: 2rem 0 .6rem; }
+  article :global(p), article :global(li) { margin-bottom: .85rem; }
+  article :global(ol) { padding-left: 1.4rem; }
+  article :global(a) { color: var(--blue); text-decoration: underline; }
+  nav { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); display:flex; flex-wrap:wrap; gap: 1rem; }
+</style>

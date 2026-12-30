@@ -44,8 +44,8 @@ const records = rows.map(
       <div>Estadísticas · Ecuador</div>
       <h1>El registro en cifras</h1>
       <p>
-        Filtraciones y alertas con fuentes públicas, revisadas al{" "}
-        {fecha(updated, true)}. Cada ficha cuenta como un caso.
+        Fichas del registro revisadas al{" "}
+        {fecha(updated, true)}. Cada ficha cuenta como un caso. Las <a href="/incidentes">alertas sin verificar</a> quedan fuera de este recuento.
       </p>
     </header>
     <Charts client:load rows={records} />

@@ -66,7 +66,7 @@ const actual = grupos.find((g) => g.clave === filtro);
                         class="incidentTag"
                         href="/filtraciones?categoria=incidente"
                       >
-                        Incidente de seguridad
+                        {clave === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}
                       </a>
                       <span>{aviso.tipo}</span>
                     </div>

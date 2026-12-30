@@ -243,3 +243,30 @@
   color: var(--blue);
   text-decoration: underline;
 }
+
+.posicion {
+  border-left: 3px solid var(--blue);
+  padding: 4px 18px;
+  margin: 24px 0;
+}
+.consultas {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+.consultas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.consultas time {
+  color: var(--muted);
+  font-size: 14px;
+}
+.consultas span {
+  width: 100%;
+  line-height: 1.5;
+}

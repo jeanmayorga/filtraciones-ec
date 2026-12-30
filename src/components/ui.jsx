@@ -91,7 +91,7 @@ export function Entity({ nombre, size = 24 }) {
 export function Status({ c, tipo = "filtracion" }) {
   const evento = tipo === "incidente";
   const key = evento ? c.incidente.estado : c.filtracion;
-  const title = evento ? incidentes[key] : filtraciones[key];
+  const title = evento && c.gestiones && key === "sin_confirmar" ? "Sin verificar" : evento ? incidentes[key] : filtraciones[key];
   const positive = key === "confirmado" || key === "documentada",
     denial = key.startsWith("descartad");
   const Icon = positive
@@ -152,7 +152,7 @@ export function Summary({ c }) {
       {c.motivoGravedad && (
         <div className="severity">
           <dt>
-            <a href="/criterios#gravedad">Gravedad potencial</a>
+            <a href="/criterios#gravedad">{c.riesgo ? "Gravedad potencial" : "Gravedad"}</a>
           </dt>
           <dd>
             <Risk c={c} />
@@ -170,7 +170,7 @@ export function Risk({ c }) {
       {gravedad[c.riesgo]}
     </span>
   ) : (
-    <span className="none">Sin evaluar</span>
+    <span className="none">No determinada</span>
   );
 }
 export function Intro({ kicker, title, children }) {

@@ -21,7 +21,7 @@ export async function GET({ params }) {
     .map((t, i) => line(t, 70, 225 + 72 * i, 57))
     .join(
       "",
-    )}${lines.length < 3 ? line(solicitud ?? (c.titulo.length > 64 ? c.titulo.slice(0, 61) + "…" : c.titulo), 70, 369, 30) : ""}${line(solicitud ? "Filtración sin confirmar" : "Gravedad potencial · " + gravedad[c.riesgo], 70, 475, 39, 1060, solicitud ? "#374151" : "#af211d")}${line(solicitud ? "Registro independiente" : esIncidente(c) ? "Alerta de seguridad" : "Filtración · " + filtraciones[c.filtracion], 70, 549, 37)}</svg>`;
+    )}${lines.length < 3 ? line(solicitud ?? (c.titulo.length > 64 ? c.titulo.slice(0, 61) + "…" : c.titulo), 70, 369, 30) : ""}${line(!c.riesgo ? "Alerta sin verificar" : "Gravedad potencial · " + gravedad[c.riesgo], 70, 475, 39, 1060, !c.riesgo ? "#374151" : "#af211d")}${line(!c.riesgo ? "Registro independiente" : esIncidente(c) ? "Alerta de seguridad" : "Filtración · " + filtraciones[c.filtracion], 70, 549, 37)}</svg>`;
   return new Response(
     (await renderAsync(svg, { font: { loadSystemFonts: false } })).asPng(),
     {

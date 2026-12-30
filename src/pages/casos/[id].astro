@@ -1,4 +1,5 @@
 ---
+import { lupa } from "../../../lib/editorial.mjs";
 import { guides, mencionaDatos } from "../../../lib/guias.mjs";
 import SourceLogo from "../../components/SourceLogo.astro";
 import NavegacionFicha from "../../components/NavegacionFicha.astro";
@@ -32,14 +33,7 @@ import "../../styles/ficha.css";
 const { ficha, related, updated, historial } = await detalleFicha(Astro.params.id);
 if (!ficha) return Astro.rewrite("/404");
 const requerimiento = tituloRequerimiento(ficha);
-const lupa = {
-  medio: "Lupa",
-  titulo: "Contexto sobre la alerta de VECERT que mencionó al Banco de Machala",
-  url: "https://lupa.com.ec/explicativos/filtracion-registro-civil-tips-protegerse/",
-};
-const c = requerimiento && !ficha.fuentes.some((f) => f.url === lupa.url)
-  ? { ...ficha, fuentes: [...ficha.fuentes, lupa] }
-  : ficha;
+const c = ficha;
 const alerta = esIncidente(c);
 const section = alerta ? "Incidentes y alertas" : "Filtraciones";
 const href = alerta ? "/incidentes" : "/filtraciones";
@@ -115,7 +109,7 @@ const json = schemaGraph([
           <Entity nombre={c.nombre} size={44} />
 
           <span>{c.sector}</span>
-{alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">Incidente de seguridad</a>}
+{alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">{c.grupo === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}</a>}
         </div>
         <h1>{titular ?? c.nombre}</h1>
         <p>{requerimiento ? "La solicitud de información no confirma una filtración de datos." : c.titulo}</p>
@@ -136,10 +130,17 @@ const json = schemaGraph([
           {requerimiento && (
             <p>
               Al revisar los antecedentes de VECERT,{" "}
-              <a href={lupa.url}>Lupa</a>{" "}
+              <a href={lupa}>Lupa</a>{" "}
               indicó que, al momento de publicar su análisis, no había información
               pública que confirmara o descartara la alerta sobre el banco.
             </p>
+          )}
+          {c.gestiones && (
+            <section class="posicion">
+              <h3>Posición de la entidad</h3>
+              <p>El 30 de diciembre de 2026 solicitamos al banco un pronunciamiento sobre la alerta. Al cierre de esa revisión, la respuesta a la consulta estaba pendiente. Para remitir aclaraciones o documentación pública, escribe a</p>
+              <a href="mailto:legal@filtraciones.ec">legal@filtraciones.ec</a>
+            </section>
           )}
           {informeRegistro ? (
             <>
@@ -150,13 +151,36 @@ const json = schemaGraph([
           ) : (
             <div id="alcance">
               <h3 class="scope-title">
-                {alerta ? "¿Qué alcance tuvo el incidente?" : "¿Qué datos se mencionan y en qué cantidad?"}
+                {alerta ? "¿Qué información ha podido verificarse?" : "¿Qué datos se mencionan y en qué cantidad?"}
               </h3>
               <TablaAlcance filas={alcance.filas} fuente={alcance.fuente} />
               {alcance.contexto && <p>{alcance.contexto}</p>}
             </div>
           )}
         </section>
+        {c.gestiones && (
+          <section id="gestiones">
+            <h2>Gestiones de verificación</h2>
+            <p>El envío de estas consultas no confirma los hechos ni acredita la apertura de un trámite.</p>
+            <ul class="consultas">
+              {c.gestiones.map((g) => (
+                <li>
+                  <strong>{g.entidad}</strong>
+                  <time datetime={g.fecha}>{g.estado} · {fecha(g.fecha)}</time>
+                  <span>{g.objeto}</span>
+                </li>
+              ))}
+            </ul>
+            <p>Revisaremos las respuestas e incorporaremos la información relevante que pueda publicarse.</p>
+          </section>
+        )}
+        {alerta && (
+          <section>
+            <h2>Sobre esta publicación</h2>
+            <p>Esta ficha registra una alerta pública. Su inclusión no acredita una filtración de datos ni atribuye responsabilidad a la entidad. Usamos el nombre para identificar a la organización mencionada en las fuentes.</p>
+            <p><a href="/politica-editorial">Política editorial</a> · <a href="/rectificaciones">Solicitar una rectificación o réplica</a></p>
+          </section>
+        )}
         <div id="comentarios"><Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={c.id} /></div>
         {c.analisis?.length > 0 && (
           <div id="analisis">
@@ -243,6 +267,7 @@ const json = schemaGraph([
         </div>
         <div class="panel">
           <h3 id="fuentes">Fuentes y referencias</h3>
+          {c.gestiones && <p>Varias notas citan la misma alerta. La cobertura adicional no constituye una verificación independiente.</p>}
           {c.fuentes.map((f, i) => (
             <a
               class="source"

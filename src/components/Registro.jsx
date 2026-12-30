@@ -132,7 +132,6 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
     ["", "Todas"],
     ["documentada", "Documentadas"],
     ["en_investigacion", "En investigación"],
-    ["sin_confirmar", "Sin confirmar"],
     ["descartada_por_entidad", "Aclaraciones"],
   ].map(([key, name]) => [
     key,
@@ -187,7 +186,7 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
             set={(value) => categoria(value === "incidente")}
             icon={SlidersHorizontal}
             options={[
-              ["incidente", "Incidente de seguridad (" + alertas.length + ")"],
+              ["incidente", "Incidentes y alertas (" + alertas.length + ")"],
             ]}
             defaultLabel="Filtraciones"
           />
@@ -264,6 +263,13 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
       <div className="sr" role="status">
         {list.length === 1 ? "1 resultado" : list.length + " resultados"}
       </div>
+      {!seguridad && q.trim() && alertas.length > 0 && (
+        <p>
+          <button className="btn" onClick={() => { categoria(true); toggle(true); }}>
+            Ver coincidencias en incidentes y alertas ({alertas.length})
+          </button>
+        </p>
+      )}
       {list.length ? (
         <div className={seguridad ? "caseList avisos" : "caseList"}>
           <div className="grid head">
@@ -328,7 +334,7 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
                   <>
                     <span>{c.incidente.tipo}</span>
                     <div>
-                      <b className="incidentTag">Incidente de seguridad</b>
+                      <b className="incidentTag">{c.grupo === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}</b>
                     </div>
                   </>
                 ) : (
@@ -373,6 +379,7 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
       <div className="under">
         <Info size={16} />
         <span>
+          {!seguridad && <><a href="/incidentes">Consultar las alertas sin verificar</a>.{" "}</>}
           Un incidente confirmado puede afectar un servicio sin exponer datos.
           Abre la ficha para ver el alcance y las fuentes. La fecha corresponde
           al aviso o la publicación citada.{" "}
