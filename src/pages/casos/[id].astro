@@ -1,68 +1,13 @@
 ---
-import { detalleFicha } from "../../../lib/store.mjs";
+import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
 import { avisoPublico } from "../../../lib/avisos.mjs";
-import { fecha } from "../../../lib/shared.mjs";
-import { meta } from "../../../lib/seo.mjs";
 import FichaCaso from "../../components/FichaCaso.astro";
-import ContenidoAviso from "../../components/ContenidoAviso.astro";
-import Layout from "../../components/Layout.astro";
-import { Crumbs, Entity } from "../../components/ui";
 
 const { id } = Astro.params;
 const detalle = await detalleFicha(id);
-const aviso = detalle.ficha ? null : await avisoPublico(id);
-if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
+if (detalle.ficha ? esIncidente(detalle.ficha) : await avisoPublico(id))
+  return Astro.redirect("/incidente/" + id + Astro.url.search, 307);
+if (!detalle.ficha) return Astro.rewrite("/404");
 ---
 
-{aviso ? (
-  <Layout
-    metadata={meta(
-      aviso.nombre + " — " + (aviso.titular || aviso.tipo),
-      aviso.texto,
-      "/casos/" + id,
-    )}
-  >
-    <article class="wrap block">
-      <Crumbs
-        section="Incidentes y alertas"
-        href="/incidentes"
-        label={aviso.nombre}
-      />
-      <header>
-        <Entity nombre={aviso.nombre} size={56} />
-        <div>
-          <div class="kicker">
-            {aviso.grupo === "revision"
-              ? "Alerta sin verificar"
-              : "Incidente de seguridad"}
-          </div>
-          <h1>{aviso.nombre}</h1>
-        </div>
-      </header>
-      <p>
-        {aviso.tipo} · <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
-      </p>
-      <ContenidoAviso {aviso} individual />
-    </article>
-  </Layout>
-) : (
-  <FichaCaso {...detalle} />
-)}
-<style>
-  article {
-    max-width: 78ch;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 2rem 0 1rem;
-  }
-  h1 {
-    overflow-wrap: anywhere;
-  }
-  p {
-    color: var(--muted);
-    margin-bottom: 2rem;
-  }
-</style>
+<FichaCaso {...detalle} />

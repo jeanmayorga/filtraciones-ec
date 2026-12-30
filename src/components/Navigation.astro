@@ -58,8 +58,7 @@ const groups = [
     ],
   ],
 ];
-import incidentes from "../../lib/incidentes.json";
-const path = incidentes.some((c) => Astro.url.pathname === "/casos/" + c.id)
+const path = Astro.url.pathname.startsWith("/incidente/")
   ? "/incidentes"
   : Astro.url.pathname;
 ---

@@ -19,8 +19,8 @@ function Serie({ titulo, datos, nombres = {} }) {
       {!datos?.length && <p>Sin vistas registradas.</p>}
       {datos?.map(({ etiqueta, total }) => (
         <div className="vistasDato" key={etiqueta}>
-          {etiqueta.startsWith("/casos/") ? (
-            <a href={etiqueta}>{nombres[etiqueta] || etiqueta.slice(7)}</a>
+          {etiqueta.startsWith("/casos/") || etiqueta.startsWith("/incidente/") ? (
+            <a href={etiqueta}>{nombres[etiqueta] || etiqueta.split("/").at(-1)}</a>
           ) : (
             <span>{labels[etiqueta] || etiqueta}</span>
           )}
@@ -130,7 +130,10 @@ export default function Vistas({ action, casos }) {
   const nombres = Object.fromEntries(
     casos
       .filter((c) => c.visible)
-      .map(({ ficha: c }) => ["/casos/" + c.id, c.nombre + " · " + c.titulo]),
+      .map(({ ficha: c }) => [
+        (c.filtracion === "sin_confirmar" ? "/incidente/" : "/casos/") + c.id,
+        c.nombre + " · " + c.titulo,
+      ]),
   );
   const cargar = useCallback(async () => {
     busy(true);

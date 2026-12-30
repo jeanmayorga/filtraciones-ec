@@ -27,7 +27,7 @@ test("El filtro de seguridad separa los avisos y exporta enlaces válidos", asyn
   const { GET: sitemap } = await import("../src/pages/sitemap.xml.js");
   const xml = await (await sitemap()).text();
   for (const aviso of avisos) {
-    assert.equal(aviso.href, "/casos/" + aviso.id);
+    assert.equal(aviso.href, "/incidente/" + aviso.id);
     assert.equal(xml.split(aviso.href + "</loc>").length, 2);
   }
   assert.equal(new Set(avisos.map((a) => a.id)).size, avisos.length);
@@ -38,7 +38,7 @@ test("El filtro de seguridad separa los avisos y exporta enlaces válidos", asyn
   );
   const csv = await (await consulta("&formato=csv&q=otavalo")).text();
   assert.match(csv, /Alerta sin verificar/);
-  assert.match(csv, /casos\/otavalo-2026/);
+  assert.match(csv, /incidente\/otavalo-2026/);
   assert.doesNotMatch(csv, /DATA593/);
 });
 

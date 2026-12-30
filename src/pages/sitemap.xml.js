@@ -34,7 +34,7 @@ async function sitemap() {
       ...guides.map((g) => "/guias/" + g.id),
     ].map((p) => ({ url: absolute(p) })),
     ...[...data.filter((c) => !esIncidente(c)), ...avisos].map((c) => ({
-      url: absolute("/casos/" + c.id),
+      url: absolute(c.href ?? "/casos/" + c.id),
       lastModified: c.revision,
     })),
   ];

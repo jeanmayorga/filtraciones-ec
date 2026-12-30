@@ -64,9 +64,9 @@ const metadata = meta(
   descripcion ?? (summary.length <= 158
     ? summary
     : summary.slice(0, 157).replace(/\s+\S*$/, "") + "…"),
-  "/casos/" + c.id,
+  Astro.url.pathname,
 );
-const url = absolute("/casos/" + c.id);
+const url = absolute(Astro.url.pathname);
 const json = schemaGraph([
   {
     "@type": "Article",
@@ -286,7 +286,7 @@ const json = schemaGraph([
           <div class="panel">
             <h3>Otros avisos de la misma entidad</h3>
             {related.map((x) => (
-              <a class="source" href={"/casos/" + x.id}>
+              <a class="source" href={(esIncidente(x) ? "/incidente/" : "/casos/") + x.id}>
                 <b>
                   {fecha(x.fecha)} · {resumenEstados(x)}
                 </b>

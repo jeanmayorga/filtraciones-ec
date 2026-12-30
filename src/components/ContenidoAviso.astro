@@ -49,8 +49,18 @@ const { aviso, individual = false } = Astro.props;
   .links {
     display: flex;
     align-items: center;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
+  }
+  .links :global(a) {
+    margin-top: 0;
+  }
+  #comentarios {
+    padding-top: 1.75rem;
+  }
+  #comentarios :global(.comentarios) {
+    margin: 0;
+    max-width: none;
   }
 </style>
