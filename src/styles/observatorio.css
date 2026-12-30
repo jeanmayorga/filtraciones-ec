@@ -20,7 +20,7 @@
   color: var(--red);
   font-weight: 600;
 }
-.article details summary {
+#seguimiento details summary {
   cursor: pointer;
   font-weight: 600;
   padding: 12px 0;

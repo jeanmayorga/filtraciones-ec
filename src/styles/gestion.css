@@ -134,7 +134,7 @@
   font-weight: 550;
   color: var(--mint);
 }
-.conversacion {
+.comentarios form + .conversacion {
   margin-top: 1.65rem;
 }
 .comentarios .conversacion h3 {
@@ -215,8 +215,10 @@
   margin: 0;
   max-width: none;
 }
-.charla .conversacion h2 {
+.aviso .charla .conversacion h2 {
   font-size: 26px;
+}
+.charla .conversacion h2 {
   margin: 0 0 1rem;
   display: flex;
   gap: 10px;
@@ -226,17 +228,22 @@
   color: var(--muted);
   font: 500 14px/1.4 var(--sans);
 }
-.charla .conversacion ul {
+.charla .conversacion ul:not(:empty) {
   border-top: 1px solid var(--line);
 }
 .charla .autorComentario {
   justify-content: flex-start;
 }
 .charla summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   list-style: none;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 14px;
+  padding: 14px 16px;
+  font-weight: 500;
   color: var(--muted);
   font-size: 14px;
   cursor: pointer;
@@ -245,10 +252,13 @@
   display: none;
 }
 .charla summary::after {
-  content: " →";
+  content: "＋";
+  flex: none;
+  font-size: 18px;
+  line-height: 1;
 }
 .charla details[open] summary::after {
-  content: " ↑";
+  content: "−";
 }
 .charla summary:hover {
   color: var(--ink);
