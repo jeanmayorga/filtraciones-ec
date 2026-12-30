@@ -675,8 +675,7 @@ footer {
 }
 .caseTitle {
   grid-template-columns: 1fr auto;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 35px;
+  padding-bottom: 16px;
   align-items: center;
 }
 .casehead,
@@ -995,7 +994,6 @@ a.code:hover {
   }
   .caseTitle {
     gap: 14px;
-    padding-bottom: 20px;
   }
   .casehead {
     margin-bottom: 14px;

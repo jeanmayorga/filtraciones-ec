@@ -30,10 +30,6 @@
 .timeline .out {
   margin-top: 5px;
 }
-.caseTitle {
-  border: none;
-  padding-bottom: 24px;
-}
 .verification {
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -148,12 +144,22 @@
 .caseNav ~ .split :is(#resumen, #alcance, #comentarios, #evidencia, #analisis, #seguimiento, #acciones, #cronologia, #fuentes) {
   scroll-margin-top: 5rem;
 }
+#comentarios .comentarios {
+  margin: 0;
+}
+#comentarios .respuesta:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.caseNav ~ .split {
+  margin-top: 24px;
+}
 .evidence {
   border-top: 1px solid var(--line);
   padding-top: 24px;
 }
 .evidence + .evidence {
-  margin-top: 26px;
+  margin-top: 24px;
 }
 .evidence h2 {
   font-size: clamp(23px, 2vw, 28px);
