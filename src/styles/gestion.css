@@ -210,3 +210,50 @@
 .comentarios [role="alert"] {
   color: var(--red);
 }
+
+.comentarios.charla {
+  margin: 0;
+  max-width: none;
+}
+.charla .conversacion h2 {
+  font-size: 26px;
+  margin: 0 0 1rem;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.charla .conversacion h2 span {
+  color: var(--muted);
+  font: 500 14px/1.4 var(--sans);
+}
+.charla .conversacion ul {
+  border-top: 1px solid var(--line);
+}
+.charla .autorComentario {
+  justify-content: flex-start;
+}
+.charla summary {
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.charla summary::-webkit-details-marker {
+  display: none;
+}
+.charla summary::after {
+  content: " →";
+}
+.charla details[open] summary::after {
+  content: " ↑";
+}
+.charla summary:hover {
+  color: var(--ink);
+  background: var(--light);
+}
+.charla details, .charla form {
+  margin-top: 1rem;
+}

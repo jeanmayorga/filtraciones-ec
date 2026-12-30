@@ -1,6 +1,6 @@
 ---
 import { Entity } from "./ui";
-import { fecha } from "../../lib/shared.mjs";
+import { etiquetaIncidente, fecha } from "../../lib/shared.mjs";
 const { featured, dias } = Astro.props;
 ---
 
@@ -18,7 +18,7 @@ const { featured, dias } = Astro.props;
             <span>{c.titulo}</span>
           </span>
           <span class="pie">
-            <span class="incidentTag">{c.grupo === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}</span>
+            <span class="incidentTag">{etiquetaIncidente(c)}</span>
             <time datetime={c.fecha}>{fecha(c.fecha)}</time>
           </span>
         </a>

@@ -1,0 +1,87 @@
+---
+import { ArrowLeft } from "lucide-react";
+import { fecha, etiquetaIncidente } from "../../lib/shared.mjs";
+import { Entity } from "./ui";
+import Share from "./Share.astro";
+const { aviso } = Astro.props;
+---
+
+<header>
+  <nav aria-label="Incidente">
+    <a href="/incidentes">
+      <ArrowLeft size={16} /> Incidentes y alertas
+    </a>
+    <Share />
+  </nav>
+  <div class="autor">
+    <Entity nombre={aviso.nombre} size={42} />
+    <strong>{aviso.nombre}</strong>
+    <span>{etiquetaIncidente(aviso)}</span>
+    <time datetime={aviso.dia ?? aviso.fecha}>
+      {fecha(aviso.dia ?? aviso.fecha)}
+    </time>
+  </div>
+  <h1>{aviso.titular ?? aviso.titulo ?? aviso.tipo}</h1>
+</header>
+<style>
+  header {
+    padding-top: 1.75rem;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+  }
+  nav,
+  a,
+  .autor {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 13px;
+  }
+  nav {
+    justify-content: space-between;
+  }
+  a {
+    gap: 0.4rem;
+  }
+  a,
+  time {
+    color: var(--muted);
+  }
+  .autor {
+    margin: 2rem 0 0.875rem;
+  }
+  .autor :global(.orgLogo) {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+  }
+  .autor span {
+    color: var(--amber);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--amber) 10%, transparent);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+  h1 {
+    max-width: 32ch;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.13;
+    text-wrap: balance;
+  }
+  @media (max-width: 540px) {
+    header {
+      padding-top: 1.25rem;
+    }
+    .autor {
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    time {
+      width: 100%;
+    }
+    nav :global(.btn) {
+      padding-inline: 0.65rem;
+    }
+  }
+</style>

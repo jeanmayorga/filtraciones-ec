@@ -1,12 +1,16 @@
 ---
 import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
 import { avisoPublico } from "../../../lib/avisos.mjs";
-import { fecha } from "../../../lib/shared.mjs";
+import { avisosBreves } from "../../../lib/alcances.mjs";
+import imagenes from "../../../lib/evidencia.json";
+import Evidencia from "../../components/Evidencia.astro";
+import Comentarios from "../../components/Comentarios";
+import { ArrowLeft } from "lucide-react";
 import { meta } from "../../../lib/seo.mjs";
 import FichaCaso from "../../components/FichaCaso.astro";
-import ContenidoAviso from "../../components/ContenidoAviso.astro";
+import CabeceraIncidente from "../../components/CabeceraIncidente.astro";
 import Layout from "../../components/Layout.astro";
-import { Crumbs, Entity } from "../../components/ui";
+import { External } from "../../components/ui";
 
 const { id } = Astro.params;
 const detalle = await detalleFicha(id);
@@ -19,52 +23,122 @@ if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
 {aviso ? (
   <Layout
     metadata={meta(
-      aviso.nombre + " — " + (aviso.titular || aviso.tipo),
+      aviso.titular?.includes(aviso.nombre) ? aviso.titular : aviso.nombre + " — " + (aviso.titular || aviso.tipo),
       aviso.texto,
       "/incidente/" + id,
     )}
   >
-    <article class="wrap block">
-      <Crumbs
-        section="Incidentes y alertas"
-        href="/incidentes"
-        label={aviso.nombre}
-      />
-      <header>
-        <Entity nombre={aviso.nombre} size={56} />
-        <div>
-          <div class="kicker">
-            {aviso.grupo === "revision"
-              ? "Alerta sin verificar"
-              : "Incidente de seguridad"}
-          </div>
-          <h1>{aviso.nombre}</h1>
-        </div>
-      </header>
-      <p>
-        {aviso.tipo} · <time datetime={aviso.dia}>{fecha(aviso.dia)}</time>
-      </p>
-      <ContenidoAviso {aviso} individual />
+    <article class="wrap aviso">
+      <CabeceraIncidente {aviso} />
+      <p class="entrada">{aviso.texto}</p>
+      {avisosBreves[id] && (
+        <section>
+          <h2>¿Qué se sabe del impacto?</h2>
+          <dl>
+            {avisosBreves[id].map(([concepto, texto]) => (
+              <div>
+                <dt>{concepto}</dt>
+                <dd>{texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {aviso.consejo && (
+        <section>
+          <h2>¿Qué puedes hacer?</h2>
+          <p>{aviso.consejo}</p>
+        </section>
+      )}
+      {imagenes[id]?.length ? (
+        <Evidencia {id} fuentes={aviso.fuentes} />
+      ) : (
+        <section>
+          <h2>Fuentes</h2>
+          {aviso.fuentes.map((f) => (
+            <p>
+              <External href={f.url}>{f.medio}</External>
+            </p>
+          ))}
+        </section>
+      )}
+      <section id="comentarios">
+        <Comentarios
+          siteKey={process.env.TURNSTILE_SITE_KEY}
+          client:load
+          {id}
+          nombre={aviso.nombre}
+        />
+      </section>
+      <a class="volver" href="/incidentes">
+        <ArrowLeft size={16} /> Ver todos los incidentes y alertas
+      </a>
     </article>
   </Layout>
 ) : (
   <FichaCaso {...detalle} />
 )}
 <style>
-  article {
-    max-width: 78ch;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 2rem 0 1rem;
-  }
-  h1 {
+  .aviso {
+    max-width: 740px;
+    --separacion: 40px;
     overflow-wrap: anywhere;
   }
-  p {
+  .entrada {
+    font-size: 17px;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .aviso > section,
+  .aviso > :global(.galeria),
+  .volver {
+    margin-top: var(--separacion);
+  }
+  h2 {
+    font-size: 26px;
+    margin-bottom: 1rem;
+  }
+  dl,
+  dd {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 27% 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  dl div:last-child {
+    padding-bottom: 0;
+  }
+  dt {
     color: var(--muted);
-    margin-bottom: 2rem;
+    font-weight: 600;
+    font-size: 13px;
+    padding-top: 2px;
+  }
+  .volver {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  #comentarios {
+    scroll-margin-top: 5rem;
+  }
+  @media (max-width: 540px) {
+    .aviso {
+      --separacion: 32px;
+    }
+    .entrada {
+      font-size: 16px;
+    }
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
   }
 </style>

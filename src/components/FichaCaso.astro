@@ -22,6 +22,7 @@ import {
   personas,
 } from "../../lib/shared.mjs";
 import { Summary, Crumbs, Entity, More, External } from "./ui";
+import CabeceraIncidente from "./CabeceraIncidente.astro";
 import Share from "./Share.astro";
 import {
   ArrowUpRight,
@@ -101,6 +102,7 @@ const json = schemaGraph([
 <Layout {metadata} {updated} image={"/social/" + c.id + ".png"}>
   <article class="wrap">
     <script type="application/ld+json" set:html={json} />
+    {alerta ? <CabeceraIncidente aviso={c} /> : <>
     <Crumbs {href} {section} label={c.nombre} />
     <div class="caseTitle">
       <div>
@@ -108,13 +110,13 @@ const json = schemaGraph([
           <Entity nombre={c.nombre} size={44} />
 
           <span>{c.sector}</span>
-{alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">{c.grupo === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}</a>}
         </div>
         <h1>{titular ?? c.nombre}</h1>
         <p>{requerimiento ? "La solicitud de información no confirma una filtración de datos." : c.titulo}</p>
       </div>
       <Share />
     </div>
+    </>}
     <p class="editorial">
       Filtraciones.ec es un registro independiente, sin afiliación con la entidad mencionada.{" "}
       <a href={"/reportar?caso=" + c.id}>Enviar un comunicado oficial o una corrección</a>
@@ -180,7 +182,7 @@ const json = schemaGraph([
             <p><a href="/politica-editorial">Política editorial</a> · <a href="/rectificaciones">Solicitar una rectificación o réplica</a></p>
           </section>
         )}
-        <div id="comentarios"><Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={c.id} /></div>
+        <div id="comentarios"><Comentarios siteKey={process.env.TURNSTILE_SITE_KEY} client:load id={c.id} nombre={alerta ? c.nombre : undefined} /></div>
         {c.analisis?.length > 0 && (
           <div id="analisis">
             {c.analisis.map((b) => (
@@ -248,7 +250,7 @@ const json = schemaGraph([
       <aside class="aside">
         <Evidencia id={c.id} />
         <div class="panel">
-          <h3>Sobre este caso</h3>
+          <h3>{alerta ? "Sobre este aviso" : "Sobre este caso"}</h3>
           <div class="kv">
             <span>Fecha de referencia</span>
             <b>{fecha(c.fecha)}</b>

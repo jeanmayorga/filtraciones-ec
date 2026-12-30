@@ -11,8 +11,10 @@ import { fecha } from "../../lib/shared.mjs";
 interface Props {
   id: string;
   compacto?: boolean;
+  fuentes?: { medio: string; url: string }[];
 }
-const { id, compacto } = Astro.props;
+const { id, compacto, fuentes } = Astro.props;
+const comunicado = fuentes && id === "data593-2026";
 const fotos = casos[id as keyof typeof casos];
 const Titulo = compacto ? "h4" : "h2";
 ---
@@ -20,10 +22,16 @@ const Titulo = compacto ? "h4" : "h2";
 {fotos && (
   <section
     id={compacto ? "evidencia-" + id : "evidencia"}
-    class:list={["galeria", { compacto }]}
+    class:list={["galeria", { compacto, documento: Boolean(fuentes) }]}
   >
     <div class="encabezado">
-      <Titulo>{id === "banco-de-machala-2026" ? "Publicación original de la alerta" : "Evidencia visual"}</Titulo>
+      <Titulo>
+        {comunicado
+          ? "Comunicado de DINARP"
+          : id === "banco-de-machala-2026"
+            ? "Publicación original de la alerta"
+            : "Evidencia visual"}
+      </Titulo>
       {fotos.length > 1 && (
         <div class="pasos" hidden>
           <button data-paso="-1" aria-label="Imagen anterior">
@@ -56,18 +64,41 @@ const Titulo = compacto ? "h4" : "h2";
             </span>
           </a>
           <figcaption>
-            <strong>{foto.tipo}</strong>
-            <div>{foto.alt}</div>
-            <div class="fuente">
-              <a href={foto.url} target="_blank" rel="noopener noreferrer">
-                {foto.medio} <ArrowUpRight size={14} />
-              </a>
-              <time datetime={foto.fecha}>
-                {foto.fecha.length === 7
-                  ? fecha(foto.fecha + "-01").slice(2)
-                  : fecha(foto.fecha)}
-              </time>
-            </div>
+            {fuentes ? (
+              <>
+                <time datetime={foto.fecha}>{fecha(foto.fecha)}</time>
+                <div>
+                  {comunicado
+                    ? "DINARP informó que coordinaba con las instituciones involucradas para dar seguimiento a las demoras."
+                    : foto.alt}
+                </div>
+                <div class="fuente">
+                  {fuentes.map((f) => (
+                    <a href={f.url} target="_blank" rel="noopener noreferrer">
+                      {comunicado && f.medio === "DINARP"
+                        ? "Publicación oficial"
+                        : f.medio}{" "}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <strong>{foto.tipo}</strong>
+                <div>{foto.alt}</div>
+                <div class="fuente">
+                  <a href={foto.url} target="_blank" rel="noopener noreferrer">
+                    {foto.medio} <ArrowUpRight size={14} />
+                  </a>
+                  <time datetime={foto.fecha}>
+                    {foto.fecha.length === 7
+                      ? fecha(foto.fecha + "-01").slice(2)
+                      : fecha(foto.fecha)}
+                  </time>
+                </div>
+              </>
+            )}
           </figcaption>
         </figure>
       ))}
@@ -88,6 +119,12 @@ const Titulo = compacto ? "h4" : "h2";
           </button>
         ))}
       </div>
+    )}
+    {fuentes && (
+      <button class="ampliar" type="button">
+        <Expand size={15} />{" "}
+        {comunicado ? "Ampliar comunicado" : "Ampliar imagen"}
+      </button>
     )}
     <dialog aria-label="Evidencia visual">
       <div class="barra">
@@ -128,6 +165,9 @@ const Titulo = compacto ? "h4" : "h2";
     ];
     const pasos = galeria.querySelector<HTMLElement>(".pasos");
     let actual = 0;
+    galeria
+      .querySelector(".ampliar")
+      ?.addEventListener("click", () => enlaces[actual].click());
     function seleccionar(i: number) {
       actual = (i + enlaces.length) % enlaces.length;
       fichas.forEach((f, n) => (f.hidden = n !== actual));
@@ -408,5 +448,63 @@ const Titulo = compacto ? "h4" : "h2";
   .pie {
     max-height: 30dvh;
     overflow: auto;
+  }
+  .documento .encabezado {
+    margin-bottom: 16px;
+  }
+  .documento .encabezado h2 {
+    font-size: 26px;
+  }
+  .documento .fotos > figure:not([hidden]) {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: center;
+    gap: 22px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    padding: 16px;
+  }
+  .documento .fotos .vista img {
+    height: auto;
+    max-height: 180px;
+  }
+  .documento .vista span {
+    display: none;
+  }
+  .documento .fotos figcaption {
+    padding: 0;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .documento time {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .documento .fuente {
+    justify-content: flex-start;
+    gap: 8px 16px;
+    font-size: 14px;
+  }
+  .ampliar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    padding: 0;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 0;
+    background: none;
+  }
+  @container (max-width: 520px) {
+    .documento .fotos > figure:not([hidden]) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .documento .vista {
+      width: min(158px, 100%);
+      justify-self: center;
+    }
   }
 </style>

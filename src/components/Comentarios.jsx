@@ -56,7 +56,7 @@ function cargarTurnstile() {
   }));
 }
 
-export default function Comentarios({ id, siteKey }) {
+export default function Comentarios({ id, siteKey, nombre }) {
   const contenedor = useRef(null);
   const widget = useRef(null);
   const [activo, activar] = useState(false);
@@ -172,93 +172,113 @@ export default function Comentarios({ id, siteKey }) {
       }
     }
   }
-  return (
-    <div className="comentarios">
-      <form
-        method="post"
-        action="/api/comentarios"
-        className="gestion"
-        onSubmit={enviar}
-        onFocus={() => activar(true)}
-      >
-        <div>
-          <h3>
-            <MessageCircle size={21} aria-hidden="true" /> ¿Qué piensas de esto?
-          </h3>
-          <p>
-            Comparte tu experiencia o deja una pregunta. Solo necesitas un
-            alias.
-          </p>
-        </div>
-        <textarea
-          aria-label="Comentario"
-          name="texto"
-          rows={3}
-          placeholder="Escribe tu comentario…"
-          required
-          maxLength={600}
-        />
-        <input name="website" hidden tabIndex="-1" autoComplete="off" />
-        {siteKey && <div ref={contenedor} />}
-        <div className="enviarComentario">
-          <label className="aliasComentario">
-            <Avatar alias={alias} />
-            <input
-              aria-label="Alias"
-              name="alias"
-              value={alias}
-              onChange={(e) => setAlias(e.target.value)}
-              placeholder="Tu alias, por ejemplo Colibrí"
-              required
-              maxLength={35}
-              autoComplete="off"
-            />
-          </label>
-          <button
-            disabled={busy || Boolean(siteKey && !token)}
-            className="btn primary"
-          >
-            <Send size={16} aria-hidden="true" />
-            {busy ? "Enviando…" : "Enviar comentario"}
-          </button>
-        </div>
-        <small>
-          {siteKey
-            ? "Algunos comentarios pasan por revisión."
-            : "Revisamos tu comentario antes de publicarlo."}{" "}
-          Tu alias será público. Evita datos personales y enlaces.
-        </small>
-        {mensaje && (
-          <div role="status">
-            <CircleCheck size={16} aria-hidden="true" />
-            {mensaje}
-          </div>
-        )}
-        {error && <div role="alert">{error}</div>}
-      </form>
-      {lista.length > 0 && (
-        <div className="conversacion">
-          <h3>
-            Comentarios {lista.length < 50 && <span>{lista.length}</span>}
-          </h3>
-          <ul>
-            {lista.map((c) => (
-              <li className="respuesta" key={c.id}>
-                <Avatar alias={c.alias} />
-                <div>
-                  <div className="autorComentario">
-                    <strong>{c.alias}</strong>
-                    <time dateTime={c.creado}>
-                      {fechaComentario.format(new Date(c.creado))}
-                    </time>
-                  </div>
-                  <p>{c.texto}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+  const formulario = (
+    <form
+      method="post"
+      action="/api/comentarios"
+      className="gestion"
+      onSubmit={enviar}
+      onFocus={() => activar(true)}
+    >
+      <div>
+        <h3>
+          <MessageCircle size={21} aria-hidden="true" /> ¿Qué piensas de esto?
+        </h3>
+        <p>
+          Comparte tu experiencia o deja una pregunta. Solo necesitas un alias.
+        </p>
+      </div>
+      <textarea
+        aria-label="Comentario"
+        name="texto"
+        rows={3}
+        placeholder="Escribe tu comentario…"
+        required
+        maxLength={600}
+      />
+      <input name="website" hidden tabIndex="-1" autoComplete="off" />
+      {siteKey && <div ref={contenedor} />}
+      <div className="enviarComentario">
+        <label className="aliasComentario">
+          <Avatar alias={alias} />
+          <input
+            aria-label="Alias"
+            name="alias"
+            value={alias}
+            onChange={(e) => setAlias(e.target.value)}
+            placeholder="Tu alias, por ejemplo Colibrí"
+            required
+            maxLength={35}
+            autoComplete="off"
+          />
+        </label>
+        <button
+          disabled={busy || Boolean(siteKey && !token)}
+          className="btn primary"
+        >
+          <Send size={16} aria-hidden="true" />
+          {busy ? "Enviando…" : "Enviar comentario"}
+        </button>
+      </div>
+      <small>
+        {siteKey
+          ? "Algunos comentarios pasan por revisión."
+          : "Revisamos tu comentario antes de publicarlo."}{" "}
+        Tu alias será público. Evita datos personales y enlaces.
+      </small>
+      {mensaje && (
+        <div role="status">
+          <CircleCheck size={16} aria-hidden="true" />
+          {mensaje}
         </div>
       )}
+      {!nombre && error && <div role="alert">{error}</div>}
+    </form>
+  );
+  const Titulo = nombre ? "h2" : "h3";
+  const conversacion = (nombre || lista.length > 0) && (
+    <div className="conversacion">
+      <Titulo>
+        Comentarios{" "}
+        {lista.length > 0 && lista.length < 50 && <span>{lista.length}</span>}
+      </Titulo>
+      <ul>
+        {lista.map((c) => (
+          <li className="respuesta" key={c.id}>
+            <Avatar alias={c.alias} />
+            <div>
+              <div className="autorComentario">
+                <strong>{c.alias}</strong>
+                <time dateTime={c.creado}>
+                  {fechaComentario.format(new Date(c.creado))}
+                </time>
+              </div>
+              <p>{c.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  if (!nombre)
+    return (
+      <div className="comentarios">
+        {formulario}
+        {conversacion}
+      </div>
+    );
+  return (
+    <div className="comentarios charla">
+      {conversacion}
+      <details>
+        <summary>
+          {id === "data593-2026"
+            ? "¿Tuviste problemas con DATA593? Comparte tu experiencia"
+            : "Comparte tu experiencia o haz una pregunta"}
+        </summary>
+        {formulario}
+      </details>
+      {error && <div role="alert">{error}</div>}
     </div>
   );
 }

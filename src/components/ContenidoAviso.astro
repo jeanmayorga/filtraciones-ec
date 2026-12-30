@@ -4,11 +4,9 @@ import { avisosBreves } from "../../lib/alcances.mjs";
 import Evidencia from "./Evidencia.astro";
 import Comentarios from "./Comentarios";
 import { External, More } from "./ui";
-import Share from "./Share.astro";
-const { aviso, individual = false } = Astro.props;
+const { aviso } = Astro.props;
 ---
 
-{individual && aviso.titular && <h2>{aviso.titular}</h2>}
 <p>{aviso.texto}</p>
 {avisosBreves[aviso.id] && <TablaAlcance filas={avisosBreves[aviso.id]} />}
 {aviso.consejo && (
@@ -17,15 +15,14 @@ const { aviso, individual = false } = Astro.props;
     {aviso.consejo}
   </p>
 )}
-<Evidencia id={aviso.id} compacto={!individual} />
+<Evidencia id={aviso.id} compacto />
 <div class="links">
-  {individual && <Share />}
-  {!individual && <More href={aviso.detalle}>Ver ficha</More>}
+  <More href={aviso.detalle}>Ver ficha</More>
   {aviso.fuentes.map((f) => (
     <External href={f.url}>{f.medio}</External>
   ))}
 </div>
-<div id={individual ? "comentarios" : undefined}>
+<div>
   <Comentarios
     siteKey={process.env.TURNSTILE_SITE_KEY}
     client:load
@@ -33,9 +30,6 @@ const { aviso, individual = false } = Astro.props;
   />
 </div>
 <style>
-  h2 {
-    margin-bottom: 1rem;
-  }
   p {
     max-width: 72ch;
   }
@@ -55,12 +49,5 @@ const { aviso, individual = false } = Astro.props;
   }
   .links :global(a) {
     margin-top: 0;
-  }
-  #comentarios {
-    padding-top: 1.75rem;
-  }
-  #comentarios :global(.comentarios) {
-    margin: 0;
-    max-width: none;
   }
 </style>

@@ -78,3 +78,18 @@ test("Machala conserva la alerta y las gestiones sin computarse como filtración
   assert.match(csv, /No determinada/);
   assert.doesNotMatch(csv, /Acceso a sistemas del banco|Media/);
 });
+
+test("DATA593 conserva la clasificación de servicio en ficha, registro y CSV", async () => {
+  const { avisoPublico, incidentesRegistro } = await import("../lib/avisos.mjs");
+  const { etiquetaIncidente, csv } = await import("../lib/shared.mjs");
+  const aviso = await avisoPublico("data593-2026");
+  const registro = (await incidentesRegistro(await fichas())).find(a => a.id === aviso.id);
+  assert.equal(aviso.titular, "Demoras al completar el registro en DATA593");
+  assert.equal(registro.titulo, aviso.titular);
+  assert.equal(etiquetaIncidente(aviso), "Incidente de servicio");
+  assert.equal(etiquetaIncidente(registro), "Incidente de servicio");
+  assert.match(csv([registro], "incidente"), /Incidente de servicio/);
+  const cambio = { ...aviso, titular: "Nueva actualización", texto: "Información actualizada." };
+  assert.deepEqual(await avisoPublico(aviso.id, async () => [{ aviso: cambio }]), cambio);
+  assert.equal(await avisoPublico("inexistente", async () => []), undefined);
+});

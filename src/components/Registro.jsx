@@ -1,6 +1,6 @@
 import Explore from "./Explore";
 import { useEffect, useState, useRef } from "react";
-import { filtrar, fecha, csv, gravedad, incidentes } from "../../lib/shared.mjs";
+import { filtrar, etiquetaIncidente, fecha, csv, gravedad, incidentes } from "../../lib/shared.mjs";
 import {
   Search,
   ArrowRight,
@@ -334,7 +334,7 @@ export default function Registro({ rows, counts, preview, avisos, inicial }) {
                   <>
                     <span>{c.incidente.tipo}</span>
                     <div>
-                      <b className="incidentTag">{c.grupo === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}</b>
+                      <b className="incidentTag">{etiquetaIncidente(c)}</b>
                     </div>
                   </>
                 ) : (

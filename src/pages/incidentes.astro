@@ -2,7 +2,7 @@
 import ContenidoAviso from "../components/ContenidoAviso.astro";
 import Layout from "../components/Layout.astro";
 import { Entity, Intro, More } from "../components/ui";
-import { fecha } from "../../lib/shared.mjs";
+import { etiquetaIncidente, fecha } from "../../lib/shared.mjs";
 import { gruposIncidentes } from "../../lib/avisos.mjs";
 import { fichas } from "../../lib/store.mjs";
 import { meta } from "../../lib/seo.mjs";
@@ -63,7 +63,7 @@ const actual = grupos.find((g) => g.clave === filtro);
                         class="incidentTag"
                         href="/filtraciones?categoria=incidente"
                       >
-                        {clave === "revision" ? "Alerta sin verificar" : "Incidente de seguridad"}
+                        {etiquetaIncidente(aviso)}
                       </a>
                       <span>{aviso.tipo}</span>
                     </div>
