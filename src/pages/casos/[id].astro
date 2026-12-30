@@ -11,7 +11,7 @@ import { historial as rutaHistorial } from "../../../lib/directorios.mjs";
 import Comentarios from "../../components/Comentarios";
 import Layout from "../../components/Layout.astro";
 import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
-import { meta, schemaGraph } from "../../../lib/seo.mjs";
+import { meta, schemaGraph, tituloRequerimiento } from "../../../lib/seo.mjs";
 import {
   absolute,
   marca,
@@ -29,8 +29,17 @@ import {
   CalendarDays,
 } from "lucide-react";
 import "../../styles/ficha.css";
-const { ficha: c, related, updated, historial } = await detalleFicha(Astro.params.id);
-if (!c) return Astro.rewrite("/404");
+const { ficha, related, updated, historial } = await detalleFicha(Astro.params.id);
+if (!ficha) return Astro.rewrite("/404");
+const requerimiento = tituloRequerimiento(ficha);
+const lupa = {
+  medio: "Lupa",
+  titulo: "Contexto sobre la alerta de VECERT que mencionó al Banco de Machala",
+  url: "https://lupa.com.ec/explicativos/filtracion-registro-civil-tips-protegerse/",
+};
+const c = requerimiento && !ficha.fuentes.some((f) => f.url === lupa.url)
+  ? { ...ficha, fuentes: [...ficha.fuentes, lupa] }
+  : ficha;
 const alerta = esIncidente(c);
 const section = alerta ? "Incidentes y alertas" : "Filtraciones";
 const href = alerta ? "/incidentes" : "/filtraciones";
@@ -43,6 +52,10 @@ const informeRegistro =
   c.personasAfectadas.total === null &&
   c.fuentes.find((f) => f.medio === "VECERT Foundation");
 const alcance = alcanceFicha(c);
+const titular = requerimiento ? c.nombre + " — " + requerimiento : null;
+const descripcion = requerimiento
+  ? "La SPDP pidió información al Banco de Machala tras una alerta pública. Las fuentes consultadas no confirman una filtración de datos."
+  : null;
 const summary =
   resumenEstados(c) +
   ". Personas afectadas · " +
@@ -50,27 +63,26 @@ const summary =
   ". " +
   c.resumen;
 const metadata = meta(
-  c.nombre +
+  titular ?? (c.nombre +
     " · " +
     fecha(c.fecha) +
     " · " +
-    (alerta ? "Alerta de seguridad" : "Filtración de datos · " + filtraciones[c.filtracion]),
-  summary.length <= 158
+    (alerta ? "Alerta de seguridad" : "Filtración de datos · " + filtraciones[c.filtracion])),
+  descripcion ?? (summary.length <= 158
     ? summary
-    : summary.slice(0, 157).replace(/\s+\S*$/, "") + "…",
+    : summary.slice(0, 157).replace(/\s+\S*$/, "") + "…"),
   "/casos/" + c.id,
 );
 const url = absolute("/casos/" + c.id);
 const json = schemaGraph([
   {
     "@type": "Article",
-    headline: c.nombre + " | " + c.titulo,
-    description:
-      resumenEstados(c) +
+    headline: titular ?? (c.nombre + " | " + c.titulo),
+    description: descripcion ?? (resumenEstados(c) +
       ". Personas afectadas · " +
       personas(c) +
       ". " +
-      c.personasAfectadas.nota,
+      c.personasAfectadas.nota),
     dateModified: c.revision,
     mainEntityOfPage: url,
     image: absolute("/social/" + c.id + ".png"),
@@ -105,11 +117,15 @@ const json = schemaGraph([
           <span>{c.sector}</span>
 {alerta && <a class="incidentTag" href="/filtraciones?categoria=incidente">Incidente de seguridad</a>}
         </div>
-        <h1>{c.nombre}</h1>
-        <p>{c.titulo}</p>
+        <h1>{titular ?? c.nombre}</h1>
+        <p>{requerimiento ? "La solicitud de información no confirma una filtración de datos." : c.titulo}</p>
       </div>
       <Share />
     </div>
+    <p class="editorial">
+      Filtraciones.ec es un registro independiente, sin afiliación con la entidad mencionada.{" "}
+      <a href={"/reportar?caso=" + c.id}>Enviar un comunicado oficial o una corrección</a>
+    </p>
     <Summary c={c} />
     <NavegacionFicha {c} />
     <div class="split">
@@ -117,6 +133,13 @@ const json = schemaGraph([
         <section id="resumen">
           <h2>¿Qué se sabe?</h2>
           <p>{c.resumen}</p>
+          {requerimiento && (
+            <p>
+              Al revisar los antecedentes de VECERT, <a href={lupa.url}>Lupa</a>
+              indicó que, al momento de publicar su análisis, no había información
+              pública que confirmara o descartara la alerta sobre el banco.
+            </p>
+          )}
           {informeRegistro ? (
             <>
               <AlcanceRegistroCivil fuente={informeRegistro.url} />

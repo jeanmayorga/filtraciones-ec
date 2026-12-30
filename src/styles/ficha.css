@@ -227,3 +227,13 @@
     order: -1;
   }
 }
+
+.editorial {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.editorial a {
+  color: var(--blue);
+  text-decoration: underline;
+}
