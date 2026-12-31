@@ -169,10 +169,22 @@ const json = schemaGraph([
                   <strong>{g.entidad}</strong>
                   <time datetime={g.fecha}>{g.estado} · {fecha(g.fecha)}</time>
                   <span>{g.objeto}</span>
+                  {g.respuesta && (
+                    <div class="respuestaSPDP" id="respuesta-spdp">
+                      <h3>Correo de la SPDP a Filtraciones EC</h3>
+                      <p>La SPDP indicó cómo presentar una consulta jurídica. Su correo no incluyó los documentos solicitados ni informó del resultado del requerimiento al banco.</p>
+                      <blockquote>
+                        <p><strong>Asunto:</strong> {g.respuesta.asunto}</p>
+                        {g.respuesta.parrafos.map((linea) => (
+                          <p>{linea.startsWith("https://www.gob.ec/") ? <a href={linea}>{linea}</a> : linea}</p>
+                        ))}
+                      </blockquote>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
-            <p>Revisaremos las respuestas e incorporaremos la información relevante que pueda publicarse.</p>
+
           </section>
         )}
         {alerta && (

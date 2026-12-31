@@ -60,7 +60,12 @@ test("Machala conserva la alerta y las gestiones sin computarse como filtración
   const id = "banco-de-machala-2026";
   const c = await fichaPublica(id);
   assert.deepEqual((await detalleFicha(id)).ficha, c);
-  assert.equal(c.revision, "2026-12-30");
+  assert.equal(c.revision, "2026-12-31");
+  const respuestas = c.gestiones.filter(g => g.respuesta);
+  assert.deepEqual(respuestas.map(g => g.entidad), ["SPDP"]);
+  assert.equal(respuestas[0].estado, "Respuesta recibida");
+  assert.equal(respuestas[0].respuesta.parrafos.at(-1), "SPDP");
+  assert.doesNotMatch(respuestas[0].respuesta.parrafos.join(" "), /Mensaje original|@/);
   assert.equal(c.riesgo, null);
   assert.equal(c.grupo, "revision");
   assert.equal(c.cronologia[0].fecha, "2026-05-02");
