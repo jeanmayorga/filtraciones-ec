@@ -4,7 +4,7 @@ import Huella from "./Huella.astro";
 import Brand from "./Brand.astro";
 import Bandera from "./Bandera.astro";
 
-import { repository } from "../../lib/shared.mjs";
+const repository = "/codigo-fuente";
 
 const sections = [
   {
@@ -27,6 +27,7 @@ const sections = [
   {
     title: "Proyecto",
     links: [
+      ["Correspondencia", "/correspondencia"],
       ["Política editorial", "/politica-editorial"],
       ["Rectificaciones", "/rectificaciones"],
       ["Aviso legal", "/aviso-legal"],

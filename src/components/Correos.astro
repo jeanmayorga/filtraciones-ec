@@ -1,117 +1,109 @@
 ---
-import { Mail, MailOpen, Send, ExternalLink } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { fecha } from "../../lib/shared.mjs";
-
-const { gestiones } = Astro.props;
+import { estados } from "../../lib/correspondencia.mjs";
+import TextoCorreo from "./TextoCorreo.astro";
+const { id, consultas } = Astro.props;
 ---
 
-<section id="gestiones">
-  <h2><Mail size={23} aria-hidden="true" /> Correos de verificación</h2>
-  <p>Escribimos a estas entidades para contrastar la alerta. El envío de un correo no confirma los hechos ni acredita la apertura de un trámite.</p>
-  {gestiones.map(({ entidad, objeto, fecha: dia, estado, respuesta }) => (
-    <div class="hilo" id={respuesta && "respuesta-spdp"}>
-      <div class="envio">
-        <Send size={17} aria-hidden="true" />
-        <div>
-          <div class="fila">
-            <strong>Para {entidad}</strong>
-            <time datetime={dia}>Enviado el {fecha(dia)}</time>
+{consultas.length > 0 && (
+  <section id="gestiones">
+    <h2>
+      <Mail size={23} aria-hidden="true" /> Correos de verificación
+    </h2>
+    <p>
+      Versiones revisadas en orden de envío, con fechas de Ecuador continental.
+      Omitimos firmas, contactos, enlaces, citas previas y datos sensibles. La
+      entrega no confirma los hechos ni la apertura de un trámite.
+    </p>
+    {consultas.map((c) => (
+      <div class="hilo">
+        <div class="envio">
+          <Send size={17} aria-hidden="true" />
+          <div>
+            <strong>Para {c.entidad}</strong>
+            <div class="fila">
+              <time datetime={c.fecha}>{fecha(c.fecha, true)}</time>
+              <span data-estado={c.estado}>{estados[c.estado]}</span>
+            </div>
           </div>
-          <div class="objeto">{objeto}</div>
+        </div>
+        <div class="copia">
+          <h3>{c.asunto}</h3>
+          {c.agrupada && (
+            <small>Extracto de la consulta conjunta sobre esta ficha</small>
+          )}
+          <TextoCorreo {c} {id} />
         </div>
       </div>
-      {respuesta && (
-        <>
-          <div class="mensaje">
-            <div class="fila">
-              <span class="estado"><MailOpen size={15} aria-hidden="true" />{estado}</span>
-              <time datetime={respuesta.recibida}>
-                {fecha(respuesta.recibida.slice(0, 10))} · {respuesta.recibida.slice(11, 16)}
-              </time>
-            </div>
-            <h3>{respuesta.asunto}</h3>
-            <div class="cabecera">
-              <div class="avatar" aria-hidden="true">{entidad[0]}</div>
-              <div>
-                <div><strong>{entidad}</strong> <span>&lt;{respuesta.remitente}&gt;</span></div>
-                <div>Para Filtraciones EC &lt;{respuesta.destinatario}&gt;</div>
-              </div>
-            </div>
-            <blockquote>
-              {respuesta.parrafos.map((linea) => (
-                <p>{linea.startsWith("https://www.gob.ec/") ? (
-                  <a href={linea} title={linea}>Trámite de consultas de la SPDP en gob.ec <ExternalLink size={14} aria-hidden="true" /></a>
-                ) : linea}</p>
-              ))}
-            </blockquote>
-          </div>
-          <aside><strong>Nota de Filtraciones EC</strong> {respuesta.nota}</aside>
-        </>
-      )}
-    </div>
-  ))}
-</section>
-
+    ))}
+    <p>
+      <a href={"/correspondencia?ficha=" + id}>
+        Ver en el índice de correspondencia
+      </a>
+    </p>
+  </section>
+)}
 <style>
-  #gestiones { scroll-margin-top: 6rem; }
-  h2, .estado, .cabecera, .fila {
+  #gestiones {
+    scroll-margin-top: 6rem;
+  }
+  h2,
+  .fila {
     display: flex;
     align-items: center;
     gap: 10px;
   }
-  h2 svg, .envio > svg, blockquote a { color: var(--blue); }
+  h2 svg,
+  .envio svg {
+    color: var(--blue);
+  }
   .hilo {
-    margin-top: 16px;
+    margin: 18px 0;
     border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
     overflow-wrap: anywhere;
-    scroll-margin-top: 6rem;
-    --pad: clamp(16px, 3vw, 24px);
-  }
-  .envio, aside {
-    padding: 16px var(--pad);
-    background: var(--light);
+    --pad: clamp(15px, 3vw, 22px);
   }
   .envio {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px;
+    background: var(--light);
+    padding: 16px var(--pad);
   }
-  .envio > svg { margin-top: 3px; }
-  .fila { justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
-  time, .cabecera { font-size: 13px; color: var(--muted); }
-  .objeto, aside { font-size: 14px; color: var(--muted); }
-  .objeto { margin-top: 4px; }
-  .mensaje {
-    padding: var(--pad);
-    border-block: 1px solid var(--line);
+  .envio > :global(svg) {
+    margin-top: 4px;
   }
-  .estado { font-size: 13px; font-weight: 650; color: var(--mint); gap: 6px; }
-  .mensaje h3 { font-family: inherit; font-weight: 650; font-size: 18px; line-height: 1.4; margin: 14px 0; }
-  .cabecera { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .cabecera strong { font-size: 15px; }
-  .avatar {
-    display: grid;
-    place-items: center;
-    flex: 0 0 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--blue);
-    color: white;
-    font-size: 18px;
+  .fila {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  [data-estado] {
     font-weight: 650;
   }
-  blockquote { margin: 18px 0 0; }
-  .mensaje blockquote p { font-family: inherit; font-size: 15px; line-height: 1.65; color: var(--ink); }
-  .mensaje blockquote p:last-child { margin-top: 0; }
-  blockquote a { text-decoration: underline; text-underline-offset: 3px; }
-  blockquote svg { vertical-align: middle; }
-  aside strong { display: block; margin-bottom: 3px; }
-  @media (max-width: 500px) {
-    .cabecera span { display: block; }
-    .cabecera { align-items: flex-start; }
-    .fila { flex-direction: column; align-items: flex-start; }
-    .mensaje h3 { font-size: 16px; }
+  [data-estado="rebotado"] {
+    color: var(--amber);
+  }
+  .copia {
+    padding: var(--pad);
+  }
+  .copia h3 {
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+  small {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--muted);
   }
 </style>

@@ -1,12 +1,12 @@
 ---
 import evidencia from "../../lib/evidencia.json";
-const { c } = Astro.props;
+const { c, correos } = Astro.props;
 ---
 
 <nav class="caseNav" aria-label="Contenido de la ficha">
   <a href="#resumen">Resumen</a>
-  {Object.hasOwn(evidencia, c.id) && <a href="#evidencia">{c.gestiones ? "Publicación original" : "Evidencia"}</a>}
-  {c.gestiones && <a href="#gestiones">Correos</a>}
+  {Object.hasOwn(evidencia, c.id) && <a href="#evidencia">{c.id === "banco-de-machala-2026" ? "Publicación original" : "Evidencia"}</a>}
+  {correos && <a href="#gestiones">Correos</a>}
   <a href="#comentarios">Comentar</a>
   {c.analisis?.length > 0 && <a href="#analisis">Análisis</a>}
   <a href="#seguimiento">Seguimiento</a>

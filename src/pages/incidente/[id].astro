@@ -1,5 +1,7 @@
 ---
 import { detalleFicha, esIncidente } from "../../../lib/store.mjs";
+import Correos from "../../components/Correos.astro";
+import { correosFicha } from "../../../lib/archivo.mjs";
 import { avisoPublico } from "../../../lib/avisos.mjs";
 import { avisosBreves } from "../../../lib/alcances.mjs";
 import imagenes from "../../../lib/evidencia.json";
@@ -18,6 +20,8 @@ if (detalle.ficha && !esIncidente(detalle.ficha))
   return Astro.redirect("/casos/" + id + Astro.url.search, 307);
 const aviso = detalle.ficha ? null : await avisoPublico(id);
 if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
+const consultas = aviso ? await correosFicha(id) : [];
+Astro.response.headers.set("Cache-Control", "no-store");
 ---
 
 {aviso ? (
@@ -30,6 +34,7 @@ if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
   >
     <article class="wrap aviso">
       <CabeceraIncidente {aviso} />
+      {consultas.length > 0 && <a class="acceso" href="#gestiones">Correos</a>}
       <p class="entrada">{aviso.texto}</p>
       {avisosBreves[id] && (
         <section>
@@ -62,6 +67,7 @@ if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
           ))}
         </section>
       )}
+      <Correos {id} {consultas} />
       <section id="comentarios">
         <Comentarios
           siteKey={process.env.TURNSTILE_SITE_KEY}
@@ -84,6 +90,7 @@ if (!detalle.ficha && !aviso) return Astro.rewrite("/404");
     --separacion: 40px;
     overflow-wrap: anywhere;
   }
+  .acceso { display:inline-flex; padding:10px 16px; border:1px solid var(--line); border-radius:24px; background:var(--light); font-weight:600; }
   .entrada {
     font-size: 17px;
     margin-top: 1rem;

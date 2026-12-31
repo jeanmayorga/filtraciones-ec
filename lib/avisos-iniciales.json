@@ -54,5 +54,37 @@
     ],
     "grupo": "revision",
     "sector": "Sector público"
+  },
+  {
+    "id": "cosede-2026",
+    "nombre": "COSEDE",
+    "dia": "2026-12-29",
+    "tipo": "Posible exposición de credenciales",
+    "titular": "Alerta internacional sobre posibles credenciales expuestas de COSEDE",
+    "texto": "VECERT mencionó a COSEDE junto con otras organizaciones. La alerta no acredita el uso de las credenciales ni una exposición de datos personales.",
+    "fuentes": [
+      {
+        "medio": "VECERT",
+        "url": "https://x.com/VECERTRadar/status/2138037465499746608"
+      }
+    ],
+    "grupo": "revision",
+    "sector": "Sector público"
+  },
+  {
+    "id": "tigo-movistar-2026",
+    "nombre": "Tigo Ecuador (Movistar)",
+    "dia": "2026-12-30",
+    "tipo": "Posible exposición de datos de clientes",
+    "titular": "Posible exposición de datos de clientes de Tigo Ecuador",
+    "texto": "VECERT difundió una alerta sobre una posible extracción de datos. Falta confirmación independiente del hecho y de su alcance.",
+    "fuentes": [
+      {
+        "medio": "VECERT",
+        "url": "https://x.com/VECERTRadar/status/2138387792824615185"
+      }
+    ],
+    "grupo": "revision",
+    "sector": "Telecomunicaciones"
   }
 ]

@@ -1,0 +1,303 @@
+---
+import { ArrowUpRight, ChevronDown, Link2, MailOpen } from "lucide-react";
+import TextoCorreo from "../components/TextoCorreo.astro";
+import Layout from "../components/Layout.astro";
+import { Intro } from "../components/ui";
+import { fecha } from "../../lib/shared.mjs";
+import { meta } from "../../lib/seo.mjs";
+import { archivo } from "../../lib/archivo.mjs";
+import { estados, filtrarArchivo } from "../../lib/correspondencia.mjs";
+
+const lista = await archivo();
+const p = Astro.url.searchParams;
+const directa = p.has("consulta");
+const filtrado = directa || p.has("ficha") || p.has("estado");
+const resultados = filtrarArchivo(lista ?? [], p);
+const opciones = [
+  ...new Map(
+    (lista ?? []).flatMap((c) => c.fichas.map((f) => [f.id, f])),
+  ).values(),
+].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+const metadata = meta(
+  "Correspondencia editorial",
+  "Consultas de verificación y respuestas institucionales revisadas por Filtraciones EC.",
+  "/correspondencia",
+);
+if (filtrado) metadata.robots = true;
+Astro.response.headers.set("Cache-Control", "no-store");
+if (!lista) Astro.response.status = 503;
+else if (
+  !resultados.length &&
+  (directa || (p.get("ficha") && !p.get("estado")))
+)
+  Astro.response.status = 404;
+---
+
+<Layout {metadata}>
+  <Intro kicker="Transparencia" title="Correspondencia">
+    Qué preguntamos a las instituciones y qué respondieron. Una entrega indica
+    que el servidor aceptó el correo. Ni la entrega ni el silencio confirman una
+    filtración.
+  </Intro>
+  <div class="wrap archivo">
+    <p class="nota">
+      Fechas de Ecuador continental. Resumimos las consultas y las respuestas
+      autorizadas. Omitimos saludos, firmas, direcciones, enlaces, citas previas
+      y datos sensibles.{" "}
+      <a href="/politica-editorial#correspondencia">
+        Cómo revisamos los mensajes
+      </a>
+    </p>
+    {lista && !directa && (
+      <form action="/correspondencia" method="get">
+        <label>
+          Ficha
+          <select name="ficha">
+            <option value="">Todas las fichas</option>
+            {opciones.map((f) => (
+              <option value={f.id} selected={p.get("ficha") === f.id}>
+                {f.nombre} · {fecha(f.fecha)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Estado
+          <select name="estado">
+            <option value="">Todos los estados</option>
+            {Object.entries(estados).map(([key, label]) => (
+              <option value={key} selected={p.get("estado") === key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button class="btn primary" type="submit">
+          Filtrar
+        </button>
+      </form>
+    )}
+    <div class="total">
+      {lista && (
+        <strong>
+          {resultados.length === 1
+            ? "1 consulta"
+            : resultados.length + " consultas"}
+        </strong>
+      )}
+      {filtrado && <a href="/correspondencia">Ver todas las consultas</a>}
+    </div>
+    {!lista ? (
+      <p>
+        El archivo no está disponible en este momento. Inténtalo de nuevo más
+        tarde.
+      </p>
+    ) : (
+      !resultados.length && (
+        <p>No hay consultas públicas para esta selección.</p>
+      )
+    )}
+    {resultados.map((c, i) => (
+      <>
+        {c.fecha !== resultados[i - 1]?.fecha && (
+          <h2>
+            <time datetime={c.fecha}>{fecha(c.fecha, true)}</time>
+          </h2>
+        )}
+        <details open={directa || resultados.length === 1}>
+          <summary>
+            <div>
+              <div class="meta">
+                <span data-estado={c.estado}>{estados[c.estado]}</span>
+                {c.respuestas && (
+                  <span class="respuesta">
+                    <MailOpen size={15} aria-hidden="true" /> Respuesta recibida
+                  </span>
+                )}
+                {c.general && <span>Consulta general</span>}
+              </div>
+              <h3>{c.asunto}</h3>
+              <p>Para {c.entidad}</p>
+            </div>
+            <ChevronDown size={21} aria-hidden="true" />
+          </summary>
+          <div class="cuerpo">
+            {c.agrupada && (
+              <p>Extracto de la consulta conjunta sobre esta ficha</p>
+            )}
+            <TextoCorreo {c} />
+            {c.fichas.length > 0 && (
+              <div class="enlaces">
+                <strong>
+                  {c.fichas.length === 1
+                    ? "Ficha relacionada"
+                    : "Fichas relacionadas"}
+                </strong>
+                {c.fichas.map((f) => (
+                  <a href={f.href + "#gestiones"}>
+                    {f.nombre} · {fecha(f.fecha)}{" "}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
+            {!directa && (
+              <a class="directo" href={"/correspondencia?consulta=" + c.id}>
+                <Link2 size={16} aria-hidden="true" />{" "}
+                {c.agrupada
+                  ? "Ver consulta completa"
+                  : "Enlace a esta consulta"}
+              </a>
+            )}
+          </div>
+        </details>
+      </>
+    ))}
+  </div>
+</Layout>
+<style>
+  .archivo {
+    max-width: 850px;
+    padding-block: 26px 70px;
+    overflow-wrap: anywhere;
+  }
+  .nota,
+  small,
+  .total,
+  .enlaces,
+  .directo {
+    font-size: 14px;
+  }
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, auto) auto;
+    gap: 14px;
+    align-items: end;
+    margin: 26px 0;
+  }
+  label {
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 0;
+  }
+  select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    background: var(--light);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-weight: 450;
+    padding: 0 12px;
+    margin-top: 6px;
+    text-overflow: ellipsis;
+  }
+  button {
+    min-height: 46px;
+  }
+  .total,
+  .meta,
+  summary,
+  .respuesta,
+  .directo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .total,
+  summary {
+    justify-content: space-between;
+  }
+  .total {
+    margin: 20px 0;
+    color: var(--muted);
+  }
+  a {
+    color: var(--blue);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  h2 {
+    margin: 34px 0 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    font-size: 17px;
+  }
+  details {
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover h3 {
+    color: var(--blue);
+  }
+  details[open] summary > :global(svg) {
+    transform: rotate(180deg);
+  }
+  .meta {
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .meta [data-estado] {
+    border-radius: 6px;
+    background: var(--light);
+    padding: 3px 9px;
+  }
+  .meta [data-estado="rebotado"] {
+    color: var(--amber);
+  }
+  .meta [data-estado="enviado"] {
+    color: var(--blue);
+  }
+  .respuesta {
+    color: var(--mint);
+    gap: 5px;
+  }
+  h3 {
+    font-size: clamp(18px, 2vw, 21px);
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+    margin: 9px 0 4px;
+  }
+  .cuerpo {
+    max-width: 72ch;
+    padding-bottom: 26px;
+  }
+  .enlaces {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .directo {
+    width: fit-content;
+    margin-top: 20px;
+  }
+  @media (max-width: 620px) {
+    form {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+    label:first-child {
+      grid-column: 1/-1;
+    }
+    summary {
+      align-items: start;
+    }
+    .enlaces a {
+      padding: 5px 0;
+    }
+  }
+</style>
