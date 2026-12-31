@@ -18,6 +18,18 @@ try {
         documento,
       }),
     );
+    // Bloquear la transacción completa si falta algún alta o colisionó su ID.
+    // Comparar con la primera versión permite repetir sin deshacer retiros.
+    const lote = JSON.stringify(inicial).replaceAll("'", "''");
+    sql_statements.push(`do $carga$
+      begin
+        if exists (
+          select 1 from jsonb_array_elements('${lote}'::jsonb) as d(doc)
+          where not exists (select 1 from historial_correspondencia h
+            where h.id=(d.doc->>'id')::int and h.version=1 and h.documento=d.doc)
+        ) then raise exception 'Carga de correspondencia incompleta';
+        end if;
+      end $carga$`);
   } else {
     const entrada = await Bun.stdin.text();
     if (modo || Buffer.byteLength(entrada) > 48000) throw Error();

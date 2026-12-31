@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
-import { archivo } from "../lib/archivo.mjs";
+import { archivo, correosFicha } from "../lib/archivo.mjs";
 import { filtrarArchivo } from "../lib/correspondencia.mjs";
 import { prepararCorrespondencia } from "../lib/operaciones-correspondencia.mjs";
 import seed from "../data.json" with { type: "json" };
@@ -45,9 +45,44 @@ try {
     cargar = generar("--inicial");
   await ejecutar(migrar);
   await ejecutar(migrar);
+  // La misma URL corresponde a un aviso visible y a una ficha retirada.
+  await sql`insert into casos(id,ficha,visible)
+    select id,jsonb_build_object('id',id),false from incidentes
+    where id in ('agrocalidad-2026','otavalo-2026')`;
+  await sql`update incidentes set visible=false where id='agrocalidad-2026'`;
+  await assert.rejects(ejecutar(cargar), /Carga de correspondencia incompleta/);
+  assert.deepEqual(await archivo(sql), []);
+  assert.deepEqual(await sql`select id from historial_correspondencia`, []);
+  await sql`update incidentes set visible=true where id='agrocalidad-2026'`;
   assert.equal(await ejecutar(cargar), 17);
   assert.equal(await ejecutar(cargar), 0);
   assert.deepEqual(await archivo(sql), await archivo(null));
+  for (const n of [12, 14]) {
+    const { tipos, ...doc } = copias[n - 1];
+    const [id] = doc.fichas;
+    assert.equal(tipos[id], "aviso");
+    assert.equal((await correosFicha(id, sql))[0].id, n);
+    assert.equal(
+      await editar({
+        accion: "modificar",
+        motivo: "correccion",
+        version: 1,
+        documento: doc,
+      }),
+      0,
+    );
+    // Una ficha visible tiene prioridad y no hereda la correspondencia del aviso.
+    await sql`update casos set visible=true, ficha=ficha || '{"nombre":"Institución","fecha":"2026-12-31","filtracion":"sin_confirmar"}'::jsonb where id=${id}`;
+    assert.deepEqual(await directa(n), []);
+    assert.deepEqual(await correosFicha(id, sql), []);
+    await sql`update casos set visible=false where id=${id}`;
+    assert.equal((await directa(n)).length, 1);
+    await sql`update incidentes set visible=false where id=${id}`;
+    assert.deepEqual(await directa(n), []);
+    assert.deepEqual(await correosFicha(id, sql), []);
+    assert.equal((await archivo(sql)).length, 16);
+    await sql`update incidentes set visible=true where id=${id}`;
+  }
   const c = copias[6];
   assert.equal((await directa(c.id))[0].fichas.length, 6);
   assert.equal(

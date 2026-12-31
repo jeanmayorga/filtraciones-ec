@@ -44,6 +44,8 @@ test("Solo texto público, sin campos libres, contactos, adjuntos ni citas", () 
     { respuestas: [{ ...neutra, autorizada: true }] },
     { fichas: [] },
     { general: true },
+    { tipos: { otro: "aviso" } },
+    { tipos: { [c.fichas[0]]: "desconocido" } },
     { fichas: ["registro", "registro"] },
     { fichas: ["otro", "registro"] },
     { extractos: { otro: c.texto } },
@@ -97,12 +99,19 @@ test("Fallo cerrado ante fichas retiradas, respuestas no autorizadas y errores d
   const documento = inicial[6];
   const enlaces = documento.fichas.map((id) => ({
     id,
+    tipo: "ficha",
     nombre: "Institución",
     incidente: true,
     fecha: c.fecha,
   }));
   const row = { id: documento.id, documento, enlaces };
   assert.equal(proyectar([row]).length, 1);
+  assert.deepEqual(
+    proyectar([
+      { ...row, enlaces: enlaces.map((e) => ({ ...e, tipo: "aviso" })) },
+    ]),
+    [],
+  );
   assert.deepEqual(proyectar([{ ...row, enlaces: enlaces.slice(1) }]), []);
   assert.deepEqual(
     proyectar([

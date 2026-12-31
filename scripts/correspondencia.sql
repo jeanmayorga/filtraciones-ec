@@ -33,10 +33,11 @@ end $$;
 create or replace trigger versionar_correspondencia after insert or update on correspondencia
   for each row execute function version_correspondencia();
 
--- Una ficha retirada no puede quedar sustituida por un aviso antiguo del mismo ID.
+-- Misma prioridad que la página pública. Cada enlace exige además el tipo
+-- revisado para que nunca pase de una ficha a un aviso homónimo ni a la inversa.
 create or replace view enlaces_correspondencia as
   select id, ficha->>'nombre' as nombre, (ficha->>'filtracion' = 'sin_confirmar') as incidente,
-    ficha->>'fecha' as fecha from casos where visible
+    ficha->>'fecha' as fecha, 'ficha'::text as tipo from casos where visible
   union all
-  select id, aviso->>'nombre', true, aviso->>'dia' from incidentes a
-    where visible and not exists(select 1 from casos c where c.id=a.id);
+  select id, aviso->>'nombre', true, aviso->>'dia', 'aviso' from incidentes a
+    where a.visible and not exists(select 1 from casos c where c.visible and c.id=a.id);

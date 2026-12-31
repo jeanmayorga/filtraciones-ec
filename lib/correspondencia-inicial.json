@@ -150,6 +150,7 @@
     "texto": "VECERT difundió una alerta sobre una posible exposición de datos de contacto que atribuyó a Agrocalidad. El origen sigue sin confirmarse. ¿Pudo la entidad verificar o descartar que la información procedía de sus sistemas? ¿Hay una conclusión pública sobre el alcance o recomendaciones para los usuarios? Pedimos trasladar la consulta a comunicación si corresponde.",
     "estado": "entregado",
     "fichas": ["agrocalidad-2026"],
+    "tipos": { "agrocalidad-2026": "aviso" },
     "aviso": true
   },
   {
@@ -160,6 +161,7 @@
     "texto": "VECERT mencionó a COSEDE entre varias organizaciones. Las cifras globales del informe no permiten establecer el alcance local. ¿Confirmó o descartó COSEDE que la alerta sobre posibles credenciales expuestas afectara a la institución? ¿Se identificó algún impacto en información personal? Solicitamos solo la conclusión pública de la revisión, sin información operativa.",
     "estado": "entregado",
     "fichas": ["cosede-2026"],
+    "tipos": { "cosede-2026": "aviso" },
     "aviso": true
   },
   {
@@ -170,6 +172,7 @@
     "texto": "Usuarios Digitales advirtió de una posible consulta de información personal sin autorización en un servicio municipal. ¿Pudieron confirmar o descartar esa exposición y determinar si hubo accesos de terceros? ¿Hay algún aviso público sobre la revisión o las medidas adoptadas que se pueda compartir con la ciudadanía?",
     "estado": "entregado",
     "fichas": ["otavalo-2026"],
+    "tipos": { "otavalo-2026": "aviso" },
     "aviso": true
   },
   {
@@ -180,6 +183,7 @@
     "texto": "Solicitamos al equipo de prensa trasladar la consulta a Tigo Ecuador. VECERT publicó una alerta sobre una posible exposición de información de clientes. No hemos verificado de forma independiente la extracción ni las cifras. ¿Qué ha podido confirmar o descartar Tigo Ecuador? ¿Existe un comunicado público o alguna medida recomendada para los clientes en Ecuador?",
     "estado": "entregado",
     "fichas": ["tigo-movistar-2026"],
+    "tipos": { "tigo-movistar-2026": "aviso" },
     "aviso": true
   },
   {

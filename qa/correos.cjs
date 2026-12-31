@@ -40,6 +40,7 @@ const assert = require("node:assert/strict");
         ["/incidente/banco-de-machala-2026", 4],
         ["/casos/registro-civil-diciembre-2026", 2],
         ["/incidente/agrocalidad-2026", 1],
+        ["/incidente/otavalo-2026", 1],
         ["/incidente/ant-2026", 1],
         ["/casos/nestle-ecuador-2026", 0],
       ]) {
