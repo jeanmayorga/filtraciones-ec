@@ -249,38 +249,3 @@
   padding: 4px 18px;
   margin: 24px 0;
 }
-.consultas {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0;
-}
-.consultas li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 14px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-}
-.consultas time {
-  color: var(--muted);
-  font-size: 14px;
-}
-.consultas span {
-  width: 100%;
-  line-height: 1.5;
-}
-
-.respuestaSPDP {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  scroll-margin-top: 6rem;
-}
-.respuestaSPDP blockquote {
-  margin: 1rem 0 0;
-  padding: 0.25rem 0 0.25rem 1rem;
-  border-left: 3px solid var(--line);
-}
-.respuestaSPDP blockquote p {
-  margin: 0.75rem 0;
-}

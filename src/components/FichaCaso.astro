@@ -9,6 +9,7 @@ import AlcanceRegistroCivil from "./AlcanceRegistroCivil.astro";
 import Evidencia from "./Evidencia.astro";
 import Seguimiento from "./Seguimiento.astro";
 import { historial as rutaHistorial } from "../../lib/directorios.mjs";
+import Correos from "./Correos.astro";
 import Comentarios from "./Comentarios";
 import Layout from "./Layout.astro";
 import { esIncidente } from "../../lib/store.mjs";
@@ -159,34 +160,7 @@ const json = schemaGraph([
             </div>
           )}
         </section>
-        {c.gestiones && (
-          <section id="gestiones">
-            <h2>Gestiones de verificación</h2>
-            <p>El envío de estas consultas no confirma los hechos ni acredita la apertura de un trámite.</p>
-            <ul class="consultas">
-              {c.gestiones.map((g) => (
-                <li>
-                  <strong>{g.entidad}</strong>
-                  <time datetime={g.fecha}>{g.estado} · {fecha(g.fecha)}</time>
-                  <span>{g.objeto}</span>
-                  {g.respuesta && (
-                    <div class="respuestaSPDP" id="respuesta-spdp">
-                      <h3>Correo de la SPDP a Filtraciones EC</h3>
-                      <p>La SPDP indicó cómo presentar una consulta jurídica. Su correo no incluyó los documentos solicitados ni informó del resultado del requerimiento al banco.</p>
-                      <blockquote>
-                        <p><strong>Asunto:</strong> {g.respuesta.asunto}</p>
-                        {g.respuesta.parrafos.map((linea) => (
-                          <p>{linea.startsWith("https://www.gob.ec/") ? <a href={linea}>{linea}</a> : linea}</p>
-                        ))}
-                      </blockquote>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-
-          </section>
-        )}
+        {c.gestiones && <Correos gestiones={c.gestiones} />}
         {alerta && (
           <section>
             <h2>Sobre esta publicación</h2>
