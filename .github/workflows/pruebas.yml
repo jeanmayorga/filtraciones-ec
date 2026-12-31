@@ -1,0 +1,45 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
+      - run: npm ci
+        working-directory: qa
+      - run: node qa/postgres.mjs
+      - run: bunx playwright install --with-deps chromium
+        working-directory: qa
+      - name: Pruebas de navegador
+        run: |
+          bun run dev &
+          timeout 60 sh -c 'until curl -fs http://127.0.0.1:3000/api/salud; do sleep 1; done'
+          node qa/browser.cjs
+          node qa/guias.cjs
+          node qa/estadisticas.cjs
+          node qa/alertas.cjs
+          URL=http://127.0.0.1:3000 node qa/editor.cjs
