@@ -378,6 +378,7 @@ export default function Panel({ children }) {
                     timeZone: "America/Guayaquil",
                   })}{" "}
                   · {state.monitor.nuevos} enlaces nuevos.
+                  {state.monitor.repetidos != null && ` ${state.monitor.repetidos} coincidencias repetidas.`}
                 </p>
                 <details>
                   <summary>
@@ -394,7 +395,7 @@ export default function Panel({ children }) {
                       <b>
                         {f.detectados === null
                           ? f.motivo || "Sin respuesta"
-                          : f.detectados + " encontrados"}
+                          : f.detectados + " encontrados" + (f.leidos == null ? "" : ` de ${f.leidos} leídos · ${f.intentos} intento(s)`)}
                       </b>
                     </div>
                   ))}
@@ -423,6 +424,9 @@ export default function Panel({ children }) {
                 <p>
                   <External href={a.url}>{a.url}</External>
                 </p>
+                {a.url.startsWith("https://news.google.com/") && (
+                  <p>Localiza la publicación original y comprueba su contenido. Sustituye el enlace de Google News por la URL canónica del medio antes de publicar.</p>
+                )}
                 <div className="actions">
                   <button
                     className="btn"
