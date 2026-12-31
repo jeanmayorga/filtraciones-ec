@@ -23,7 +23,7 @@ Cada ficha incluye una cronología y enlaces a las fuentes originales. **Un inci
 
 ## Cómo contribuir
 
-- **Para aportar una noticia o corregir una ficha**, [envía una fuente pública](https://filtraciones.ec/reportar). Si el caso ya existe, abre su ficha para vincular el aporte. El equipo revisa cada propuesta antes de publicarla.
+- **Para aportar una noticia o corregir una ficha**, [envía una fuente pública](https://filtraciones.ec/reportar). Si el caso ya existe, abre su ficha para vincular el aporte. La revisión editorial puede realizarla un asistente de inteligencia artificial.
 - **Para reportar un error del sitio**, [abre un issue](https://github.com/jeanmayorga/filtraciones-ec/issues) con la ruta, los pasos para reproducirlo y el resultado esperado. Usa datos ficticios en los ejemplos.
 - **Para mejorar el código o la documentación**, haz un fork, crea una rama y abre un pull request. Explica el cambio y cómo lo probaste. Si modificas la interfaz, incluye una captura sin información privada.
 
@@ -164,11 +164,15 @@ El editor usa una clave compartida. La tabla `revisiones` conserva el historial 
 
 Configura las variables de servidor e inicializa una base independiente. En producción se requiere `DATABASE_URL`. Revisa [astro.config.mjs](astro.config.mjs) antes de usar otro dominio, ya que fija `https://filtraciones.ec` cuando `VERCEL_ENV` vale `production`. Verifica los enlaces canónicos, `/api/salud`, `/sitemap.xml` y `/feed.xml` tras el despliegue.
 
-[vercel.json](vercel.json) programa `GET /api/cron` a las 12:30 y 19:30 UTC (07:30 y 14:30 en Ecuador continental). El monitor propone fuentes para revisión humana y nunca publica fichas automáticamente. Puedes comprobar los canales sin guardar cambios con `node scripts/comprobar-fuentes.mjs`.
+[vercel.json](vercel.json) programa `GET /api/cron` a las 12:30 y 19:30 UTC (07:30 y 14:30 en Ecuador continental). El monitor solo propone fuentes. La [rutina editorial](EDITORIAL.md) puede publicar, corregir o retirar contenido de forma autónoma tras revisar las fuentes públicas. Puedes comprobar los canales sin guardar cambios con `node scripts/comprobar-fuentes.mjs`.
 
 El proceso también agrupa los cambios publicados, procesa hasta 100 suscripciones por ejecución y elimina las caducadas. El resumen del monitor se guarda en `monitor_estado`.
 
 </details>
+
+## Google News y edición autónoma
+
+El monitor de Vercel incluye búsquedas RSS sobre brechas, incidentes y rectificaciones en Ecuador. Consulta [la guía de operación](EDITORIAL.md) para interpretar la cobertura, instalar la bitácora y generar operaciones verificadas para el conector Neon. El monitor RSS no necesita la migración. La vía editorial del bot sí la requiere.
 
 ## Créditos y licencias
 
