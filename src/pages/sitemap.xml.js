@@ -20,6 +20,7 @@ async function sitemap() {
       lastModified: ultima(data),
     })),
     ...[
+      "/correspondencia",
       "/criterios",
       "/politica-editorial",
       "/rectificaciones",

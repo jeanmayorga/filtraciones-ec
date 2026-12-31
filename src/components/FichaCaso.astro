@@ -9,6 +9,7 @@ import AlcanceRegistroCivil from "./AlcanceRegistroCivil.astro";
 import Evidencia from "./Evidencia.astro";
 import Seguimiento from "./Seguimiento.astro";
 import { historial as rutaHistorial } from "../../lib/directorios.mjs";
+import { correosFicha } from "../../lib/archivo.mjs";
 import Correos from "./Correos.astro";
 import Comentarios from "./Comentarios";
 import Layout from "./Layout.astro";
@@ -35,6 +36,8 @@ import "../styles/ficha.css";
 const { ficha, related, updated, historial } = Astro.props;
 const requerimiento = tituloRequerimiento(ficha);
 const c = ficha;
+const consultas = await correosFicha(c.id);
+Astro.response.headers.set("Cache-Control", "no-store");
 const alerta = esIncidente(c);
 const section = alerta ? "Incidentes y alertas" : "Filtraciones";
 const href = alerta ? "/incidentes" : "/filtraciones";
@@ -123,7 +126,7 @@ const json = schemaGraph([
       <a href={"/reportar?caso=" + c.id}>Enviar un comunicado oficial o una corrección</a>
     </p>
     <Summary c={c} />
-    <NavegacionFicha {c} />
+    <NavegacionFicha {c} correos={consultas.length > 0} />
     <div class="split">
       <div class="article">
         <section id="resumen">
@@ -136,13 +139,6 @@ const json = schemaGraph([
               indicó que, al momento de publicar su análisis, no había información
               pública que confirmara o descartara la alerta sobre el banco.
             </p>
-          )}
-          {c.gestiones && (
-            <section class="posicion">
-              <h3>Posición de la entidad</h3>
-              <p>El 30 de diciembre de 2026 solicitamos al banco un pronunciamiento sobre la alerta. Al cierre de esa revisión, la respuesta a la consulta estaba pendiente. Para remitir aclaraciones o documentación pública, escribe a</p>
-              <a href="mailto:legal@filtraciones.ec">legal@filtraciones.ec</a>
-            </section>
           )}
           {informeRegistro ? (
             <>
@@ -160,7 +156,7 @@ const json = schemaGraph([
             </div>
           )}
         </section>
-        {c.gestiones && <Correos gestiones={c.gestiones} />}
+        <Correos id={c.id} {consultas} />
         {alerta && (
           <section>
             <h2>Sobre esta publicación</h2>
@@ -254,7 +250,7 @@ const json = schemaGraph([
         </div>
         <div class="panel">
           <h3 id="fuentes">Fuentes y referencias</h3>
-          {c.gestiones && <p>Varias notas citan la misma alerta. La cobertura adicional no constituye una verificación independiente.</p>}
+          {requerimiento && <p>Varias notas citan la misma alerta. La cobertura adicional no constituye una verificación independiente.</p>}
           {c.fuentes.map((f, i) => (
             <a
               class="source"

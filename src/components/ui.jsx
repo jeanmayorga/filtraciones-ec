@@ -91,7 +91,7 @@ export function Entity({ nombre, size = 24 }) {
 export function Status({ c, tipo = "filtracion" }) {
   const evento = tipo === "incidente";
   const key = evento ? c.incidente.estado : c.filtracion;
-  const title = evento && c.gestiones && key === "sin_confirmar" ? "Sin verificar" : evento ? incidentes[key] : filtraciones[key];
+  const title = evento && c.id === "banco-de-machala-2026" && key === "sin_confirmar" ? "Sin verificar" : evento ? incidentes[key] : filtraciones[key];
   const positive = key === "confirmado" || key === "documentada",
     denial = key.startsWith("descartad");
   const Icon = positive

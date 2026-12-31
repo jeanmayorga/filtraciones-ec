@@ -1,0 +1,91 @@
+---
+import { MailOpen } from "lucide-react";
+import { fecha } from "../../lib/shared.mjs";
+const { c, id } = Astro.props;
+---
+
+<div class="mensaje">
+  {c.texto.split("\n\n").map((t) => (
+    <p>{t}</p>
+  ))}
+  {c.aviso && (
+    <p>
+      Pedimos indicar qué parte de la respuesta podía publicarse y atribuirse a
+      la institución, o facilitar un enlace oficial. Excluimos muestras, datos
+      personales e información técnica sensible.
+    </p>
+  )}
+  {c.omision && (
+    <small>
+      {c.omision === "identidad"
+        ? "Se omitieron la identificación personal y la firma."
+        : "Se omitieron referencias específicas para proteger la confidencialidad."}
+    </small>
+  )}
+  {c.respuestas?.map((r, i) => (
+    <div
+      class="recibida"
+      id={
+        id === "banco-de-machala-2026" && c.id === 3 && i === 0
+          ? "respuesta-spdp"
+          : undefined
+      }
+    >
+      <div class="datos">
+        <strong>
+          <MailOpen size={16} aria-hidden="true" /> Respuesta recibida
+        </strong>
+        <time datetime={r.fecha}>{fecha(r.fecha, true)}</time>
+      </div>
+      {r.autorizada && (
+        <>
+          <h4>{r.asunto}</h4>
+          {r.texto.split("\n\n").map((t) => (
+            <p>{t}</p>
+          ))}
+        </>
+      )}
+    </div>
+  ))}
+</div>
+<style>
+  .mensaje p {
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.68;
+    margin: 0;
+  }
+  .mensaje p + p,
+  .mensaje small {
+    display: block;
+    margin-top: 14px;
+  }
+  small,
+  time {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .recibida {
+    background: var(--light);
+    padding: 16px;
+    border-left: 3px solid var(--mint);
+    margin-top: 18px;
+    scroll-margin-top: 6rem;
+  }
+  .datos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+  }
+  strong {
+    color: var(--mint);
+  }
+  h4 {
+    font-size: 16px;
+    margin: 12px 0;
+  }
+</style>

@@ -13,13 +13,15 @@ import {
   Rss,
   ShieldCheck,
   Mail,
+  MailOpen,
   Download,
   Moon,
   Sun,
   CodeXml,
 } from "lucide-react";
 
-import { fecha, repository } from "../../lib/shared.mjs";
+import { fecha } from "../../lib/shared.mjs";
+const repository = "/codigo-fuente";
 const { updated } = Astro.props;
 const groups = [
   [
@@ -46,6 +48,7 @@ const groups = [
   [
     "Proyecto",
     [
+      ["/correspondencia", "Correspondencia", MailOpen],
       ["/criterios", "Criterios y privacidad", ShieldCheck],
       ["/datos", "API y datos", CodeXml],
     ],

@@ -15,7 +15,7 @@ test("Los avisos usan fuentes HTTPS y se retiran al publicar una ficha", async (
   const grupos = await gruposIncidentes([{ id: iniciales[0].id }], async () =>
     iniciales.map((aviso) => ({ aviso })),
   );
-  assert.equal(grupos.flatMap((g) => g.avisos).length, 2);
+  assert.equal(grupos.flatMap((g) => g.avisos).length, iniciales.length - 1);
 });
 test("Los comentarios admiten alias y rechazan enlaces y datos de contacto", () => {
   const c = {

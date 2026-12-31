@@ -1,0 +1,207 @@
+[
+  {
+    "id": 1,
+    "fecha": "2026-12-30",
+    "entidad": "Banco de Machala",
+    "asunto": "Solicitud de pronunciamiento sobre la alerta de mayo de 2026",
+    "texto": "La ficha presenta la alerta como pendiente de confirmación. ¿La revisión del banco confirmó o descartó una vulneración de datos personales o sigue pendiente? ¿Existe un comunicado o una versión pública de la respuesta a la SPDP que podamos citar?\n\nSolicitamos precisar qué declaración podemos publicar y cómo atribuirla. Si la ficha requiere una corrección, agradeceríamos que se indique el punto y la información que lo sustenta. De ser necesario, pedimos trasladar la consulta al equipo de comunicación institucional.",
+    "estado": "entregado",
+    "fichas": ["banco-de-machala-2026"],
+    "omision": "identidad"
+  },
+  {
+    "id": 2,
+    "fecha": "2026-12-30",
+    "entidad": "VECERT Foundation",
+    "asunto": "Consulta sobre el reporte del 2 de mayo de 2026 acerca del Banco de Machala",
+    "texto": "¿El reporte documentó la existencia de un anuncio o se verificaron de forma independiente la autenticidad y procedencia de los datos? ¿Qué permite atribuir su origen al banco, a un tercero o a información anterior?\n\n¿Hay una actualización o conclusión posterior que podamos citar? Solicitamos una referencia pública o una declaración atribuible a VECERT, sin muestras, datos personales ni enlaces al material expuesto.",
+    "estado": "entregado",
+    "fichas": ["banco-de-machala-2026"],
+    "omision": "identidad"
+  },
+  {
+    "id": 3,
+    "fecha": "2026-12-30",
+    "entidad": "Superintendencia de Protección de Datos Personales (SPDP)",
+    "asunto": "Acceso a información pública sobre el requerimiento al Banco de Machala de mayo de 2026",
+    "texto": "Solicitamos por vía electrónica los documentos públicos sobre el requerimiento mencionado en la entrevista de La Hora del 6 de mayo. Pedimos el oficio con su número y fecha, la constancia de recepción y la versión pública de la respuesta del banco, el estado de las actuaciones, las conclusiones sobre una posible vulneración y, si corresponde, el acto de archivo o resolución.\n\nSi existe información reservada, solicitamos una versión pública y el fundamento de las restricciones. Excluimos datos de clientes y detalles sensibles. Pedimos confirmar la recepción y el número de trámite o indicar el canal y el procedimiento adecuados.",
+    "estado": "entregado",
+    "fichas": ["banco-de-machala-2026"],
+    "omision": "identidad",
+    "respuestas": [
+      {
+        "fecha": "2026-12-30",
+        "autorizada": true,
+        "asunto": "Solicitud de acceso a información pública sobre el requerimiento al Banco de Machala",
+        "texto": "La SPDP indicó que las consultas deben presentarse formalmente según los requisitos y lineamientos del trámite oficial. Así, la intendencia correspondiente podrá emitir una respuesta formal con fundamento jurídico."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "fecha": "2026-12-31",
+    "entidad": "Superintendencia de Protección de Datos Personales (SPDP)",
+    "asunto": "Seguimiento del pedido de información sobre el Banco de Machala",
+    "texto": "El 30 de diciembre solicitamos acceso a documentos públicos existentes sobre el requerimiento de mayo de 2026. ¿Quedó registrada la solicitud? De ser así, pedimos el número de trámite. Si debemos utilizar otro canal, agradeceríamos que se indique el medio oficial para solicitar información pública. Solicitamos únicamente versiones públicas, sin datos personales ni detalles sensibles.",
+    "estado": "entregado",
+    "fichas": ["banco-de-machala-2026"]
+  },
+  {
+    "id": 5,
+    "fecha": "2026-12-31",
+    "entidad": "Registro Civil de Ecuador",
+    "asunto": "Alcance de la evaluación de diciembre de 2026",
+    "texto": "La cronología recoge el pronunciamiento institucional que descarta una vulneración de datos. ¿La evaluación incluyó la posible extracción de fotografías y huellas? ¿Qué se ha podido descartar y qué sigue en investigación? Agradeceríamos una actualización oficial o una respuesta institucional que podamos citar, sin datos personales ni detalles de seguridad.",
+    "estado": "entregado",
+    "fichas": ["registro-civil-diciembre-2026"]
+  },
+  {
+    "id": 6,
+    "fecha": "2026-12-31",
+    "entidad": "VECERT Foundation",
+    "asunto": "Análisis del incidente de diciembre de 2026 en el Registro Civil de Ecuador",
+    "texto": "El Registro Civil descartó una vulneración de datos. ¿Qué pudo verificar VECERT de forma independiente? ¿Se confirmó la extracción de fotografías o huellas o sigue siendo una hipótesis? ¿Hay una actualización pública del análisis? Agradeceríamos un enlace público o una aclaración que podamos citar, sin muestras, datos personales ni detalles sensibles.",
+    "estado": "entregado",
+    "fichas": ["registro-civil-diciembre-2026"]
+  },
+  {
+    "id": 7,
+    "fecha": "2026-12-31",
+    "entidad": "Superintendencia de Protección de Datos Personales (SPDP)",
+    "asunto": "Seguimiento de las actuaciones de abril y mayo de 2026 sobre protección de datos",
+    "texto": "¿Hay resultados, resoluciones o comunicados públicos sobre las inspecciones relacionadas con registros vehiculares de la ANT e imágenes de cédulas del Registro Civil en mayo? Esta última consulta es independiente del incidente de diciembre.\n\nPreguntamos también por los requerimientos a CACPE Pastaza, la Universidad Agraria del Ecuador y el Mercado Mayorista de Ambato, y por la alerta sobre el proveedor Vimasistem y once cooperativas. Para cada caso, ¿se comprobó o descartó una exposición de datos personales o continúa la revisión? Agradeceríamos enlaces públicos aunque solo cubran parte de las consultas.",
+    "estado": "entregado",
+    "fichas": [
+      "ant-2026",
+      "registro-civil-2026",
+      "cacpe-pastaza-2026",
+      "universidad-agraria-2026",
+      "mercado-mayorista-ambato-2026",
+      "cooperativas-2026"
+    ],
+    "aviso": true,
+    "extractos": {
+      "ant-2026": "¿Hay resultados, resoluciones o comunicados públicos sobre las inspecciones relacionadas con registros vehiculares de la ANT? ¿Se comprobó o descartó una exposición de datos personales o continúa la revisión?",
+      "registro-civil-2026": "¿Hay resultados o comunicados sobre las inspecciones relacionadas con imágenes de cédulas del Registro Civil en mayo? ¿Se comprobó o descartó una exposición o continúa la revisión? Esta consulta es independiente del incidente de diciembre.",
+      "cacpe-pastaza-2026": "¿Hay resultados públicos sobre el requerimiento a CACPE Pastaza? ¿Se comprobó o descartó una exposición de datos personales o continúa la revisión?",
+      "universidad-agraria-2026": "¿Hay resultados públicos sobre el requerimiento a la Universidad Agraria del Ecuador? ¿Se comprobó o descartó una exposición de datos personales o continúa la revisión?",
+      "mercado-mayorista-ambato-2026": "¿Hay resultados públicos sobre el requerimiento al Mercado Mayorista de Ambato? ¿Se comprobó o descartó una exposición de datos personales o continúa la revisión?",
+      "cooperativas-2026": "¿Hay resultados públicos sobre la alerta de mayo sobre el proveedor Vimasistem y once cooperativas? ¿Se comprobó o descartó una exposición de datos personales o continúa la revisión?"
+    }
+  },
+  {
+    "id": 8,
+    "fecha": "2026-12-31",
+    "entidad": "Fiscalía General del Estado",
+    "asunto": "Consulta de prensa sobre tres investigaciones de privacidad en Ecuador",
+    "texto": "Solicitamos los últimos pronunciamientos públicos sobre tres investigaciones, respetando su reserva. ¿Se publicó alguna conclusión tras los allanamientos por presunta comercialización de información personal en el caso Databook en Quito en septiembre de 2019?\n\nEn el caso de Segura EP en Guayaquil de febrero de 2026, ¿se aclaró públicamente la presunta difusión de imágenes de videovigilancia? ¿Hay resultados públicos sobre la denuncia de julio de 2026 por presunta entrega de datos de familiares a una funeraria en el Centro de Ciencias Forenses de Santa Elena?",
+    "estado": "entregado",
+    "fichas": [
+      "databook-2019",
+      "segura-ep-2026",
+      "ciencias-forenses-santa-elena-2026"
+    ],
+    "aviso": true,
+    "extractos": {
+      "databook-2019": "¿Se publicó alguna conclusión tras los allanamientos por presunta comercialización de información personal en el caso Databook en Quito en septiembre de 2019?",
+      "segura-ep-2026": "En el caso de Segura EP en Guayaquil de febrero de 2026, ¿se aclaró públicamente la presunta difusión de imágenes de videovigilancia?",
+      "ciencias-forenses-santa-elena-2026": "¿Hay resultados públicos sobre la denuncia de julio de 2026 por presunta entrega de datos de familiares a una funeraria en el Centro de Ciencias Forenses de Santa Elena?"
+    }
+  },
+  {
+    "id": 9,
+    "fecha": "2026-12-31",
+    "entidad": "ECU 911",
+    "asunto": "Consulta sobre dos reportes de 2024 y 2026",
+    "texto": "Solicitamos la versión institucional sobre dos hechos distintos. En mayo de 2024 se anunció una investigación por reportes de familias contactadas por funerarias tras llamadas de emergencia. ¿Se determinó el origen de esa información?\n\nEn octubre de 2026 se difundió una alerta sobre audios de emergencias y videovigilancia. ¿Qué se pudo confirmar o descartar sobre un posible acceso no autorizado? ¿Existe una conclusión pública?",
+    "estado": "entregado",
+    "fichas": ["ecu-911-funerarias-2024", "ecu-911-octubre-2026"],
+    "aviso": true,
+    "extractos": {
+      "ecu-911-funerarias-2024": "En mayo de 2024 se anunció una investigación por reportes de familias contactadas por funerarias tras llamadas de emergencia. ¿Se determinó el origen de esa información?",
+      "ecu-911-octubre-2026": "En octubre de 2026 se difundió una alerta sobre audios de emergencias y videovigilancia. ¿Qué se pudo confirmar o descartar sobre un posible acceso no autorizado? ¿Existe una conclusión pública?"
+    }
+  },
+  {
+    "id": 10,
+    "fecha": "2026-12-31",
+    "entidad": "Ministerio de Salud Pública (MSP)",
+    "asunto": "Hospital General Guasmo Sur y posible difusión de información del personal en julio de 2025",
+    "texto": "Solicitamos trasladar la consulta al área de comunicación del hospital o del ministerio. Primicias recogió denuncias de amenazas a médicos y un testimonio sobre la posible circulación de un documento interno. ¿La revisión institucional permitió determinar si se difundió información del personal sin autorización? ¿Se publicó una conclusión o aclaración que podamos citar? Buscamos distinguir las amenazas de la posible exposición de datos.",
+    "estado": "rebotado",
+    "fichas": ["hospital-guasmo-sur-2025"],
+    "aviso": true
+  },
+  {
+    "id": 11,
+    "fecha": "2026-12-31",
+    "entidad": "Ministerio de Telecomunicaciones y de la Sociedad de la Información (MINTEL)",
+    "asunto": "Aviso del 29 de diciembre en el portal Código Postal Ecuador",
+    "texto": "Usuarios Digitales informó de una posible pantalla de verificación falsa en el portal. Solicitamos trasladar la consulta al equipo responsable. ¿Se confirmó la presencia de esa pantalla? ¿Se determinó si hubo exposición de información personal? Agradeceríamos cualquier aviso público de corrección u orientación para los usuarios.",
+    "estado": "enviado",
+    "fichas": ["codigo-postal-2026"],
+    "aviso": true
+  },
+  {
+    "id": 12,
+    "fecha": "2026-12-31",
+    "entidad": "Agrocalidad",
+    "asunto": "Consulta sobre la alerta de Agrocalidad del 28 de diciembre",
+    "texto": "VECERT difundió una alerta sobre una posible exposición de datos de contacto que atribuyó a Agrocalidad. El origen sigue sin confirmarse. ¿Pudo la entidad verificar o descartar que la información procedía de sus sistemas? ¿Hay una conclusión pública sobre el alcance o recomendaciones para los usuarios? Pedimos trasladar la consulta a comunicación si corresponde.",
+    "estado": "entregado",
+    "fichas": ["agrocalidad-2026"],
+    "aviso": true
+  },
+  {
+    "id": 13,
+    "fecha": "2026-12-31",
+    "entidad": "COSEDE",
+    "asunto": "Verificación de una alerta internacional del 29 de diciembre",
+    "texto": "VECERT mencionó a COSEDE entre varias organizaciones. Las cifras globales del informe no permiten establecer el alcance local. ¿Confirmó o descartó COSEDE que la alerta sobre posibles credenciales expuestas afectara a la institución? ¿Se identificó algún impacto en información personal? Solicitamos solo la conclusión pública de la revisión, sin información operativa.",
+    "estado": "entregado",
+    "fichas": ["cosede-2026"],
+    "aviso": true
+  },
+  {
+    "id": 14,
+    "fecha": "2026-12-31",
+    "entidad": "Municipio de Otavalo",
+    "asunto": "Solicitud de versión municipal sobre la alerta del 28 de diciembre en Otavalo",
+    "texto": "Usuarios Digitales advirtió de una posible consulta de información personal sin autorización en un servicio municipal. ¿Pudieron confirmar o descartar esa exposición y determinar si hubo accesos de terceros? ¿Hay algún aviso público sobre la revisión o las medidas adoptadas que se pueda compartir con la ciudadanía?",
+    "estado": "entregado",
+    "fichas": ["otavalo-2026"],
+    "aviso": true
+  },
+  {
+    "id": 15,
+    "fecha": "2026-12-31",
+    "entidad": "Millicom (Tigo Ecuador)",
+    "asunto": "Solicitud de versión de Tigo Ecuador sobre el reporte del 30 de diciembre",
+    "texto": "Solicitamos al equipo de prensa trasladar la consulta a Tigo Ecuador. VECERT publicó una alerta sobre una posible exposición de información de clientes. No hemos verificado de forma independiente la extracción ni las cifras. ¿Qué ha podido confirmar o descartar Tigo Ecuador? ¿Existe un comunicado público o alguna medida recomendada para los clientes en Ecuador?",
+    "estado": "entregado",
+    "fichas": ["tigo-movistar-2026"],
+    "aviso": true
+  },
+  {
+    "id": 16,
+    "fecha": "2026-12-31",
+    "entidad": "Primicias",
+    "asunto": "Seguimiento de la cobertura del caso Guasmo Sur de julio de 2025",
+    "texto": "La cobertura de Primicias sobre amenazas a médicos del Hospital General Guasmo Sur recogió un testimonio sobre la posible circulación de un documento con información del personal. ¿La redacción publicó algún seguimiento o recibió una respuesta institucional que se pueda citar para confirmar o descartar la difusión del documento? Agradeceríamos un enlace público. No pedimos identificar fuentes ni compartir el documento.",
+    "estado": "entregado",
+    "fichas": ["hospital-guasmo-sur-2025"],
+    "aviso": true
+  },
+  {
+    "id": 17,
+    "fecha": "2026-12-31",
+    "entidad": "VECERT Foundation",
+    "asunto": "Seguimiento de alertas del índice de VECERT sobre Ecuador entre 2025 y 2026",
+    "texto": "Al revisar el índice de alertas sobre Ecuador, buscamos distinguir los anuncios de los hechos verificados de forma independiente. ¿Qué se pudo verificar sobre el origen de la información? ¿Hay actualizaciones posteriores o enlaces públicos que podamos consultar?",
+    "estado": "entregado",
+    "general": true,
+    "fichas": [],
+    "aviso": true,
+    "omision": "referencias"
+  }
+]
